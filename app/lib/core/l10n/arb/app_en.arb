@@ -1,0 +1,64 @@
+{
+  "@@locale": "en",
+  "appTitle": "MindRush",
+  "navHome": "Home",
+  "navLeaderboard": "Leaderboard",
+  "navProfile": "Profile",
+  "placeholderComingSoon": "This screen arrives in a later milestone.",
+  "openGallery": "Component gallery",
+  "galleryTitle": "Components",
+  "gallerySectionButtons": "Buttons",
+  "gallerySectionAnswers": "Answer option",
+  "gallerySectionTimer": "Timer",
+  "gallerySectionXp": "Level / XP",
+  "gallerySectionPlayers": "Player rows",
+  "gallerySectionCategories": "Category cards",
+  "galleryInteractive": "Interactive: tap an answer",
+  "galleryRestart": "Restart",
+  "switchLanguage": "العربية",
+  "switchLanguageTooltip": "Switch language",
+  "toggleThemeTooltip": "Toggle light / dark theme",
+  "buttonPlayNow": "Play now",
+  "buttonStartMatch": "Start match",
+  "buttonLeaveRoom": "Leave room",
+  "buttonClaim": "Claim",
+  "answerLocked": "Locked",
+  "answerPending": "Will send when reconnected",
+  "answerCorrect": "Correct",
+  "answerCorrectAnswer": "Correct answer",
+  "answerWrong": "Wrong",
+  "answerSemantics": "Answer {key}: {text}. {status}",
+  "@answerSemantics": {
+    "placeholders": { "key": { "type": "String" }, "text": { "type": "String" }, "status": { "type": "String" } }
+  },
+  "timerSemantics": "{seconds, plural, =1{1 second left} other{{seconds} seconds left}}",
+  "@timerSemantics": {
+    "placeholders": { "seconds": { "type": "int" } }
+  },
+  "levelLabel": "Level {level}",
+  "@levelLabel": {
+    "placeholders": { "level": { "type": "int" } }
+  },
+  "xpProgress": "{current} / {total} XP",
+  "@xpProgress": {
+    "placeholders": { "current": { "type": "int", "format": "decimalPattern" }, "total": { "type": "int", "format": "decimalPattern" } }
+  },
+  "youBadge": "You",
+  "sampleCategoryScience": "Science",
+  "sampleCategoryHistory": "History",
+  "sampleCategoryFootball": "Football",
+  "sampleQuestionCount": "{count} questions",
+  "@sampleQuestionCount": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "sampleAnswerMercury": "Mercury",
+  "sampleAnswerJupiter": "Jupiter",
+  "sampleAnswerMars": "Mars",
+  "sampleAnswerVenus": "Venus",
+  "samplePlayerRania": "Rania Mansour",
+  "samplePlayerKarim": "Karim Odeh",
+  "samplePlayerLina": "Lina Haddad",
+  "samplePlayerYousef": "Yousef Nasser",
+  "answerKeys": "A,B,C,D",
+  "@answerKeys": { "description": "Comma-separated letters shown on the four answer options." }
+}
