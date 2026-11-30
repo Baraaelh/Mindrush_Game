@@ -367,6 +367,498 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A,B,C,D'**
   String get answerKeys;
+
+  /// No description provided for @homeWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome'**
+  String get homeWelcome;
+
+  /// No description provided for @homeGuestName.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest player'**
+  String get homeGuestName;
+
+  /// No description provided for @quickPlayOverline.
+  ///
+  /// In en, this message translates to:
+  /// **'Solo · {count} questions'**
+  String quickPlayOverline(int count);
+
+  /// No description provided for @quickPlayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Play'**
+  String get quickPlayTitle;
+
+  /// No description provided for @quickPlayBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Mixed categories, {seconds} seconds each. Beat your best streak.'**
+  String quickPlayBody(int seconds);
+
+  /// No description provided for @chooseCategoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Category'**
+  String get chooseCategoryTitle;
+
+  /// No description provided for @chooseCategorySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Solo, your pick'**
+  String get chooseCategorySubtitle;
+
+  /// No description provided for @privateRoomTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Private Room'**
+  String get privateRoomTitle;
+
+  /// No description provided for @privateRoomSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create or join with a code'**
+  String get privateRoomSubtitle;
+
+  /// No description provided for @comingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming in a later update.'**
+  String get comingSoon;
+
+  /// No description provided for @soloGameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Solo game'**
+  String get soloGameTitle;
+
+  /// No description provided for @pickCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a category'**
+  String get pickCategory;
+
+  /// No description provided for @pickCategorySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} questions, {seconds} seconds each.'**
+  String pickCategorySubtitle(int count, int seconds);
+
+  /// No description provided for @difficultyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Difficulty'**
+  String get difficultyLabel;
+
+  /// No description provided for @difficultyEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy'**
+  String get difficultyEasy;
+
+  /// No description provided for @difficultyMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get difficultyMedium;
+
+  /// No description provided for @difficultyHard.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard'**
+  String get difficultyHard;
+
+  /// No description provided for @categoryMixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Mixed'**
+  String get categoryMixed;
+
+  /// No description provided for @startButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get startButton;
+
+  /// No description provided for @startWithCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Start · {count} questions'**
+  String startWithCount(int count);
+
+  /// No description provided for @chooseCategoryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a category to start'**
+  String get chooseCategoryHint;
+
+  /// No description provided for @startSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{category} · {difficulty} · {seconds} s per question'**
+  String startSummary(String category, String difficulty, int seconds);
+
+  /// No description provided for @categoryGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'General Knowledge'**
+  String get categoryGeneral;
+
+  /// No description provided for @categoryGeneralDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'A bit of everything'**
+  String get categoryGeneralDesc;
+
+  /// No description provided for @categoryScience.
+  ///
+  /// In en, this message translates to:
+  /// **'Science'**
+  String get categoryScience;
+
+  /// No description provided for @categoryScienceDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Space, biology, physics'**
+  String get categoryScienceDesc;
+
+  /// No description provided for @categoryHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get categoryHistory;
+
+  /// No description provided for @categoryHistoryDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Empires, inventions, events'**
+  String get categoryHistoryDesc;
+
+  /// No description provided for @categoryGeography.
+  ///
+  /// In en, this message translates to:
+  /// **'Geography'**
+  String get categoryGeography;
+
+  /// No description provided for @categoryGeographyDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Countries, capitals, maps'**
+  String get categoryGeographyDesc;
+
+  /// No description provided for @categorySports.
+  ///
+  /// In en, this message translates to:
+  /// **'Sports'**
+  String get categorySports;
+
+  /// No description provided for @categorySportsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Records, teams, rules'**
+  String get categorySportsDesc;
+
+  /// No description provided for @categoryTechnology.
+  ///
+  /// In en, this message translates to:
+  /// **'Technology'**
+  String get categoryTechnology;
+
+  /// No description provided for @categoryTechnologyDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Gadgets, code, the web'**
+  String get categoryTechnologyDesc;
+
+  /// No description provided for @getReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Get ready'**
+  String get getReady;
+
+  /// No description provided for @nextUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Next up'**
+  String get nextUp;
+
+  /// No description provided for @questionXofY.
+  ///
+  /// In en, this message translates to:
+  /// **'Question {number} of {total}'**
+  String questionXofY(int number, int total);
+
+  /// No description provided for @secondsOnClock.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds} seconds on the clock'**
+  String secondsOnClock(int seconds);
+
+  /// No description provided for @scoreLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Score'**
+  String get scoreLabel;
+
+  /// No description provided for @tapToLock.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap an answer to lock it in'**
+  String get tapToLock;
+
+  /// No description provided for @feedbackCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct!'**
+  String get feedbackCorrect;
+
+  /// No description provided for @feedbackIncorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect'**
+  String get feedbackIncorrect;
+
+  /// No description provided for @feedbackTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'Time\'s up'**
+  String get feedbackTimeout;
+
+  /// No description provided for @answeredIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Answered in {seconds} s'**
+  String answeredIn(String seconds);
+
+  /// No description provided for @answerWas.
+  ///
+  /// In en, this message translates to:
+  /// **'The answer is {answer}'**
+  String answerWas(String answer);
+
+  /// No description provided for @nextQuestionIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Next question in {seconds}s'**
+  String nextQuestionIn(int seconds);
+
+  /// No description provided for @resultsIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Results in {seconds}s'**
+  String resultsIn(int seconds);
+
+  /// No description provided for @reportQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Report question'**
+  String get reportQuestion;
+
+  /// No description provided for @quitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave this game?'**
+  String get quitTitle;
+
+  /// No description provided for @quitBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your score for this game won\'t be saved.'**
+  String get quitBody;
+
+  /// No description provided for @quitConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get quitConfirm;
+
+  /// No description provided for @quitCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep playing'**
+  String get quitCancel;
+
+  /// No description provided for @closeTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get closeTooltip;
+
+  /// No description provided for @backTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get backTooltip;
+
+  /// No description provided for @reportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Report question'**
+  String get reportTitle;
+
+  /// No description provided for @reportBody.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s wrong with it? Your report goes to our content team.'**
+  String get reportBody;
+
+  /// No description provided for @reportReasonWrongAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'The answer is wrong'**
+  String get reportReasonWrongAnswer;
+
+  /// No description provided for @reportReasonUnclear.
+  ///
+  /// In en, this message translates to:
+  /// **'The question is unclear'**
+  String get reportReasonUnclear;
+
+  /// No description provided for @reportReasonTypo.
+  ///
+  /// In en, this message translates to:
+  /// **'Typo or translation error'**
+  String get reportReasonTypo;
+
+  /// No description provided for @reportReasonOffensive.
+  ///
+  /// In en, this message translates to:
+  /// **'Offensive or inappropriate'**
+  String get reportReasonOffensive;
+
+  /// No description provided for @reportReasonOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get reportReasonOther;
+
+  /// No description provided for @reportNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a note (optional)'**
+  String get reportNoteHint;
+
+  /// No description provided for @reportSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send report'**
+  String get reportSend;
+
+  /// No description provided for @reportThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks. We\'ll review this question.'**
+  String get reportThanks;
+
+  /// No description provided for @loadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get loadErrorTitle;
+
+  /// No description provided for @loadErrorBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load the questions. Try again.'**
+  String get loadErrorBody;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get tryAgain;
+
+  /// No description provided for @soloResultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Solo results'**
+  String get soloResultsTitle;
+
+  /// No description provided for @pointsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'points'**
+  String get pointsLabel;
+
+  /// No description provided for @yourBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Your best: {score}'**
+  String yourBest(String score);
+
+  /// No description provided for @newPersonalBest.
+  ///
+  /// In en, this message translates to:
+  /// **'New personal best'**
+  String get newPersonalBest;
+
+  /// No description provided for @yourAnswers.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers'**
+  String get yourAnswers;
+
+  /// No description provided for @correctOfTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{correct} of {total} correct'**
+  String correctOfTotal(int correct, int total);
+
+  /// No description provided for @statCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct'**
+  String get statCorrect;
+
+  /// No description provided for @statAvgTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg. answer time'**
+  String get statAvgTime;
+
+  /// No description provided for @statBestStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Best streak'**
+  String get statBestStreak;
+
+  /// No description provided for @secondsUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'s'**
+  String get secondsUnit;
+
+  /// No description provided for @homeButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get homeButton;
+
+  /// No description provided for @playAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Play again'**
+  String get playAgain;
+
+  /// No description provided for @changeCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Change category'**
+  String get changeCategory;
+
+  /// No description provided for @practiceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'XP and coins arrive with accounts in a later update.'**
+  String get practiceNote;
+
+  /// No description provided for @questionShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Q{number}'**
+  String questionShort(int number);
 }
 
 class _AppLocalizationsDelegate

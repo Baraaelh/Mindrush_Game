@@ -29,19 +29,46 @@
   "answerWrong": "Wrong",
   "answerSemantics": "Answer {key}: {text}. {status}",
   "@answerSemantics": {
-    "placeholders": { "key": { "type": "String" }, "text": { "type": "String" }, "status": { "type": "String" } }
+    "placeholders": {
+      "key": {
+        "type": "String"
+      },
+      "text": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
   },
   "timerSemantics": "{seconds, plural, =1{1 second left} other{{seconds} seconds left}}",
   "@timerSemantics": {
-    "placeholders": { "seconds": { "type": "int" } }
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
   },
   "levelLabel": "Level {level}",
   "@levelLabel": {
-    "placeholders": { "level": { "type": "int" } }
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
   },
   "xpProgress": "{current} / {total} XP",
   "@xpProgress": {
-    "placeholders": { "current": { "type": "int", "format": "decimalPattern" }, "total": { "type": "int", "format": "decimalPattern" } }
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
   },
   "youBadge": "You",
   "sampleCategoryScience": "Science",
@@ -49,7 +76,11 @@
   "sampleCategoryFootball": "Football",
   "sampleQuestionCount": "{count} questions",
   "@sampleQuestionCount": {
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "sampleAnswerMercury": "Mercury",
   "sampleAnswerJupiter": "Jupiter",
@@ -60,5 +91,202 @@
   "samplePlayerLina": "Lina Haddad",
   "samplePlayerYousef": "Yousef Nasser",
   "answerKeys": "A,B,C,D",
-  "@answerKeys": { "description": "Comma-separated letters shown on the four answer options." }
+  "@answerKeys": {
+    "description": "Comma-separated letters shown on the four answer options."
+  },
+  "homeWelcome": "Welcome",
+  "homeGuestName": "Guest player",
+  "quickPlayOverline": "Solo · {count} questions",
+  "@quickPlayOverline": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "quickPlayTitle": "Quick Play",
+  "quickPlayBody": "Mixed categories, {seconds} seconds each. Beat your best streak.",
+  "@quickPlayBody": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "chooseCategoryTitle": "Choose Category",
+  "chooseCategorySubtitle": "Solo, your pick",
+  "privateRoomTitle": "Private Room",
+  "privateRoomSubtitle": "Create or join with a code",
+  "comingSoon": "Coming in a later update.",
+  "soloGameTitle": "Solo game",
+  "pickCategory": "Pick a category",
+  "pickCategorySubtitle": "{count} questions, {seconds} seconds each.",
+  "@pickCategorySubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "difficultyLabel": "Difficulty",
+  "difficultyEasy": "Easy",
+  "difficultyMedium": "Medium",
+  "difficultyHard": "Hard",
+  "categoryMixed": "Mixed",
+  "startButton": "Start",
+  "startWithCount": "Start · {count} questions",
+  "@startWithCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chooseCategoryHint": "Choose a category to start",
+  "startSummary": "{category} · {difficulty} · {seconds} s per question",
+  "@startSummary": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "difficulty": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "categoryGeneral": "General Knowledge",
+  "categoryGeneralDesc": "A bit of everything",
+  "categoryScience": "Science",
+  "categoryScienceDesc": "Space, biology, physics",
+  "categoryHistory": "History",
+  "categoryHistoryDesc": "Empires, inventions, events",
+  "categoryGeography": "Geography",
+  "categoryGeographyDesc": "Countries, capitals, maps",
+  "categorySports": "Sports",
+  "categorySportsDesc": "Records, teams, rules",
+  "categoryTechnology": "Technology",
+  "categoryTechnologyDesc": "Gadgets, code, the web",
+  "getReady": "Get ready",
+  "nextUp": "Next up",
+  "questionXofY": "Question {number} of {total}",
+  "@questionXofY": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "secondsOnClock": "{seconds} seconds on the clock",
+  "@secondsOnClock": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreLabel": "Score",
+  "tapToLock": "Tap an answer to lock it in",
+  "feedbackCorrect": "Correct!",
+  "feedbackIncorrect": "Incorrect",
+  "feedbackTimeout": "Time's up",
+  "answeredIn": "Answered in {seconds} s",
+  "@answeredIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "answerWas": "The answer is {answer}",
+  "@answerWas": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "nextQuestionIn": "Next question in {seconds}s",
+  "@nextQuestionIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "resultsIn": "Results in {seconds}s",
+  "@resultsIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "reportQuestion": "Report question",
+  "quitTitle": "Leave this game?",
+  "quitBody": "Your score for this game won't be saved.",
+  "quitConfirm": "Leave",
+  "quitCancel": "Keep playing",
+  "closeTooltip": "Close",
+  "backTooltip": "Back",
+  "reportTitle": "Report question",
+  "reportBody": "What's wrong with it? Your report goes to our content team.",
+  "reportReasonWrongAnswer": "The answer is wrong",
+  "reportReasonUnclear": "The question is unclear",
+  "reportReasonTypo": "Typo or translation error",
+  "reportReasonOffensive": "Offensive or inappropriate",
+  "reportReasonOther": "Something else",
+  "reportNoteHint": "Add a note (optional)",
+  "reportSend": "Send report",
+  "reportThanks": "Thanks. We'll review this question.",
+  "loadErrorTitle": "Something went wrong",
+  "loadErrorBody": "We couldn't load the questions. Try again.",
+  "tryAgain": "Try again",
+  "soloResultsTitle": "Solo results",
+  "pointsLabel": "points",
+  "yourBest": "Your best: {score}",
+  "@yourBest": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "newPersonalBest": "New personal best",
+  "yourAnswers": "Your answers",
+  "correctOfTotal": "{correct} of {total} correct",
+  "@correctOfTotal": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "statCorrect": "Correct",
+  "statAvgTime": "Avg. answer time",
+  "statBestStreak": "Best streak",
+  "secondsUnit": "s",
+  "homeButton": "Home",
+  "playAgain": "Play again",
+  "changeCategory": "Change category",
+  "practiceNote": "XP and coins arrive with accounts in a later update.",
+  "questionShort": "Q{number}",
+  "@questionShort": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  }
 }

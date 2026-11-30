@@ -1,0 +1,847 @@
+{
+ "version": 1,
+ "locale": "ar",
+ "note": "SAMPLE development content. Replace via the content pipeline (BRD 4.5).",
+ "questions": [
+  {
+   "id": "gen-01",
+   "category": "general",
+   "difficulty": "easy",
+   "prompt": "كم يومًا في السنة الكبيسة؟",
+   "options": [
+    "366",
+    "365",
+    "364",
+    "367"
+   ],
+   "correctIndex": 0,
+   "explanation": "تُضاف إلى السنة الكبيسة 29 فبراير."
+  },
+  {
+   "id": "gen-02",
+   "category": "general",
+   "difficulty": "easy",
+   "prompt": "ما اللون الناتج عن خلط الأزرق والأصفر؟",
+   "options": [
+    "الأخضر",
+    "البنفسجي",
+    "البرتقالي",
+    "البني"
+   ],
+   "correctIndex": 0,
+   "explanation": "خلط الطلاء الأزرق والأصفر يعطي الأخضر."
+  },
+  {
+   "id": "gen-03",
+   "category": "general",
+   "difficulty": "easy",
+   "prompt": "كم ضلعًا للشكل السداسي؟",
+   "options": [
+    "6",
+    "5",
+    "8",
+    "7"
+   ],
+   "correctIndex": 0,
+   "explanation": "السداسي له ستة أضلاع وست زوايا."
+  },
+  {
+   "id": "gen-04",
+   "category": "general",
+   "difficulty": "easy",
+   "prompt": "كم عدد القارات في التقسيم الأكثر شيوعًا؟",
+   "options": [
+    "7",
+    "5",
+    "6",
+    "8"
+   ],
+   "correctIndex": 0,
+   "explanation": "أفريقيا وأنتاركتيكا وآسيا وأستراليا وأوروبا وأمريكا الشمالية وأمريكا الجنوبية."
+  },
+  {
+   "id": "gen-05",
+   "category": "general",
+   "difficulty": "medium",
+   "prompt": "كم دقيقة في اليوم؟",
+   "options": [
+    "1,440",
+    "1,240",
+    "1,140",
+    "1,640"
+   ],
+   "correctIndex": 0,
+   "explanation": "24 ساعة × 60 دقيقة = 1,440 دقيقة."
+  },
+  {
+   "id": "gen-06",
+   "category": "general",
+   "difficulty": "medium",
+   "prompt": "ما أكبر محيط على الأرض؟",
+   "options": [
+    "المحيط الهادئ",
+    "المحيط الأطلسي",
+    "المحيط الهندي",
+    "المحيط المتجمد الشمالي"
+   ],
+   "correctIndex": 0,
+   "explanation": "يغطي المحيط الهادئ نحو ثلث سطح الأرض."
+  },
+  {
+   "id": "gen-07",
+   "category": "general",
+   "difficulty": "medium",
+   "prompt": "ما أصلب مادة طبيعية؟",
+   "options": [
+    "الألماس",
+    "الكوارتز",
+    "الغرانيت",
+    "الحديد"
+   ],
+   "correctIndex": 0,
+   "explanation": "يحتل الألماس الدرجة 10، وهي الأعلى، على مقياس موس."
+  },
+  {
+   "id": "gen-08",
+   "category": "general",
+   "difficulty": "medium",
+   "prompt": "ما أصغر عدد أولي؟",
+   "options": [
+    "2",
+    "1",
+    "3",
+    "0"
+   ],
+   "correctIndex": 0,
+   "explanation": "العدد 2 هو العدد الأولي الزوجي الوحيد، والعدد 1 ليس أوليًا."
+  },
+  {
+   "id": "gen-09",
+   "category": "general",
+   "difficulty": "hard",
+   "prompt": "كم عظمة في جسم الإنسان البالغ؟",
+   "options": [
+    "206",
+    "212",
+    "198",
+    "230"
+   ],
+   "correctIndex": 0,
+   "explanation": "يولد الأطفال بعدد أكبر، ثم يلتحم بعضها مع النمو."
+  },
+  {
+   "id": "gen-10",
+   "category": "general",
+   "difficulty": "hard",
+   "prompt": "كم قلبًا للأخطبوط؟",
+   "options": [
+    "3",
+    "1",
+    "2",
+    "4"
+   ],
+   "correctIndex": 0,
+   "explanation": "قلبان يضخان الدم إلى الخياشيم، وقلب ثالث إلى باقي الجسم."
+  },
+  {
+   "id": "sci-01",
+   "category": "science",
+   "difficulty": "easy",
+   "prompt": "أي كوكب يُعرف بالكوكب الأحمر؟",
+   "options": [
+    "المريخ",
+    "الزهرة",
+    "المشتري",
+    "عطارد"
+   ],
+   "correctIndex": 0,
+   "explanation": "يأتي لون المريخ من غبار أكسيد الحديد."
+  },
+  {
+   "id": "sci-02",
+   "category": "science",
+   "difficulty": "easy",
+   "prompt": "أي غاز تمتصه النباتات من الهواء في عملية البناء الضوئي؟",
+   "options": [
+    "ثاني أكسيد الكربون",
+    "الأكسجين",
+    "النيتروجين",
+    "الهيدروجين"
+   ],
+   "correctIndex": 0,
+   "explanation": "تستخدم النباتات ثاني أكسيد الكربون والماء والضوء لصنع السكر وتطلق الأكسجين."
+  },
+  {
+   "id": "sci-03",
+   "category": "science",
+   "difficulty": "easy",
+   "prompt": "ما الصيغة الكيميائية للماء؟",
+   "options": [
+    "H₂O",
+    "CO₂",
+    "O₂",
+    "NaCl"
+   ],
+   "correctIndex": 0,
+   "explanation": "ذرتا هيدروجين وذرة أكسجين واحدة."
+  },
+  {
+   "id": "sci-04",
+   "category": "science",
+   "difficulty": "easy",
+   "prompt": "عند مستوى سطح البحر، عند أي درجة حرارة يغلي الماء؟",
+   "options": [
+    "100 °C",
+    "90 °C",
+    "120 °C",
+    "80 °C"
+   ],
+   "correctIndex": 0,
+   "explanation": "في المرتفعات يغلي الماء عند درجة أقل."
+  },
+  {
+   "id": "sci-05",
+   "category": "science",
+   "difficulty": "medium",
+   "prompt": "أيّ كوكب له أقصر يوم في مجموعتنا الشمسية؟",
+   "options": [
+    "المشتري",
+    "عطارد",
+    "المريخ",
+    "الزهرة"
+   ],
+   "correctIndex": 0,
+   "explanation": "يومُ المشتري أقصر من 10 ساعات."
+  },
+  {
+   "id": "sci-06",
+   "category": "science",
+   "difficulty": "medium",
+   "prompt": "ما الرمز الكيميائي للذهب؟",
+   "options": [
+    "Au",
+    "Ag",
+    "Gd",
+    "Go"
+   ],
+   "correctIndex": 0,
+   "explanation": "مأخوذ من الكلمة اللاتينية aurum."
+  },
+  {
+   "id": "sci-07",
+   "category": "science",
+   "difficulty": "medium",
+   "prompt": "أي عضو يفرز الإنسولين؟",
+   "options": [
+    "البنكرياس",
+    "الكبد",
+    "الكلية",
+    "المعدة"
+   ],
+   "correctIndex": 0,
+   "explanation": "يساعد الإنسولين الجسم على استخدام السكر من الطعام."
+  },
+  {
+   "id": "sci-08",
+   "category": "science",
+   "difficulty": "medium",
+   "prompt": "ما أقرب نجم إلى الأرض؟",
+   "options": [
+    "الشمس",
+    "بروكسيما قنطورس",
+    "الشعرى اليمانية",
+    "النجم القطبي"
+   ],
+   "correctIndex": 0,
+   "explanation": "الشمس نجم، ويليها بروكسيما قنطورس."
+  },
+  {
+   "id": "sci-09",
+   "category": "science",
+   "difficulty": "hard",
+   "prompt": "ما الغاز الذي يشكّل معظم الغلاف الجوي للأرض؟",
+   "options": [
+    "النيتروجين",
+    "الأكسجين",
+    "الأرغون",
+    "ثاني أكسيد الكربون"
+   ],
+   "correctIndex": 0,
+   "explanation": "يشكّل النيتروجين نحو 78% من الهواء."
+  },
+  {
+   "id": "sci-10",
+   "category": "science",
+   "difficulty": "hard",
+   "prompt": "كم يستغرق ضوء الشمس تقريبًا ليصل إلى الأرض؟",
+   "options": [
+    "نحو 8 دقائق",
+    "نحو 8 ثوانٍ",
+    "نحو ساعة",
+    "نحو يوم"
+   ],
+   "correctIndex": 0,
+   "explanation": "يقطع الضوء نحو 150 مليون كم في قرابة 8 دقائق و20 ثانية."
+  },
+  {
+   "id": "his-01",
+   "category": "history",
+   "difficulty": "easy",
+   "prompt": "في أي عام مشى الإنسان على القمر لأول مرة؟",
+   "options": [
+    "1969",
+    "1965",
+    "1972",
+    "1959"
+   ],
+   "correctIndex": 0,
+   "explanation": "هبطت أبولو 11 في 20 يوليو 1969."
+  },
+  {
+   "id": "his-02",
+   "category": "history",
+   "difficulty": "easy",
+   "prompt": "أي حضارة بنت أهرامات الجيزة؟",
+   "options": [
+    "المصريون القدماء",
+    "الرومان",
+    "الإغريق",
+    "الفرس"
+   ],
+   "correctIndex": 0,
+   "explanation": "بُنيت قبل نحو 4,500 عام."
+  },
+  {
+   "id": "his-03",
+   "category": "history",
+   "difficulty": "easy",
+   "prompt": "في أي عام انتهت الحرب العالمية الثانية؟",
+   "options": [
+    "1945",
+    "1939",
+    "1918",
+    "1950"
+   ],
+   "correctIndex": 0,
+   "explanation": "انتهت في أوروبا في مايو وفي آسيا في سبتمبر 1945."
+  },
+  {
+   "id": "his-04",
+   "category": "history",
+   "difficulty": "medium",
+   "prompt": "في أي مدينة كان بيت الحكمة، مركز العلم الكبير في العصر العباسي؟",
+   "options": [
+    "بغداد",
+    "القاهرة",
+    "دمشق",
+    "قرطبة"
+   ],
+   "correctIndex": 0,
+   "explanation": "ترجم العلماء فيه كتب العلوم والفلسفة وطوّروها."
+  },
+  {
+   "id": "his-05",
+   "category": "history",
+   "difficulty": "medium",
+   "prompt": "من حصل على أول براءة اختراع للهاتف عام 1876؟",
+   "options": [
+    "ألكسندر غراهام بيل",
+    "توماس إديسون",
+    "نيكولا تسلا",
+    "إسحاق نيوتن"
+   ],
+   "correctIndex": 0,
+   "explanation": "مُنحت براءة بيل في مارس 1876."
+  },
+  {
+   "id": "his-06",
+   "category": "history",
+   "difficulty": "medium",
+   "prompt": "أي إمبراطورية اتخذت القسطنطينية عاصمة لها بعد عام 1453؟",
+   "options": [
+    "الدولة العثمانية",
+    "الإمبراطورية الرومانية",
+    "الإمبراطورية الفارسية",
+    "الإمبراطورية المغولية"
+   ],
+   "correctIndex": 0,
+   "explanation": "عُرفت المدينة لاحقًا باسم إسطنبول."
+  },
+  {
+   "id": "his-07",
+   "category": "history",
+   "difficulty": "medium",
+   "prompt": "في أي عام سقط جدار برلين؟",
+   "options": [
+    "1989",
+    "1991",
+    "1985",
+    "1961"
+   ],
+   "correctIndex": 0,
+   "explanation": "فُتح في 9 نوفمبر 1989."
+  },
+  {
+   "id": "his-08",
+   "category": "history",
+   "difficulty": "hard",
+   "prompt": "من ألّف المقدّمة، إحدى أوائل الدراسات في التاريخ والمجتمع؟",
+   "options": [
+    "ابن خلدون",
+    "ابن سينا",
+    "الخوارزمي",
+    "ابن بطوطة"
+   ],
+   "correctIndex": 0,
+   "explanation": "أتمّها ابن خلدون عام 1377."
+  },
+  {
+   "id": "his-09",
+   "category": "history",
+   "difficulty": "hard",
+   "prompt": "كلمة \"خوارزمية\" مشتقة من اسم أي عالم؟",
+   "options": [
+    "الخوارزمي",
+    "البيروني",
+    "ابن رشد",
+    "الفارابي"
+   ],
+   "correctIndex": 0,
+   "explanation": "كُتب اسمه باللاتينية Algoritmi."
+  },
+  {
+   "id": "his-10",
+   "category": "history",
+   "difficulty": "hard",
+   "prompt": "أي رحّالة من طنجة جاب أفريقيا وآسيا في القرن الرابع عشر؟",
+   "options": [
+    "ابن بطوطة",
+    "ماركو بولو",
+    "ابن جبير",
+    "تشنغ خه"
+   ],
+   "correctIndex": 0,
+   "explanation": "استمرت رحلاته قرابة 30 عامًا."
+  },
+  {
+   "id": "geo-01",
+   "category": "geography",
+   "difficulty": "easy",
+   "prompt": "ما عاصمة اليابان؟",
+   "options": [
+    "طوكيو",
+    "كيوتو",
+    "أوساكا",
+    "سيول"
+   ],
+   "correctIndex": 0,
+   "explanation": "كانت كيوتو العاصمة لأكثر من ألف عام قبل طوكيو."
+  },
+  {
+   "id": "geo-02",
+   "category": "geography",
+   "difficulty": "easy",
+   "prompt": "ما أكبر دولة في العالم من حيث المساحة؟",
+   "options": [
+    "روسيا",
+    "كندا",
+    "الصين",
+    "الولايات المتحدة"
+   ],
+   "correctIndex": 0,
+   "explanation": "تمتد روسيا عبر 11 منطقة زمنية."
+  },
+  {
+   "id": "geo-03",
+   "category": "geography",
+   "difficulty": "easy",
+   "prompt": "ما أطول نهر في أفريقيا؟",
+   "options": [
+    "النيل",
+    "الكونغو",
+    "النيجر",
+    "الزمبيزي"
+   ],
+   "correctIndex": 0,
+   "explanation": "يجري النيل شمالًا ويصب في البحر المتوسط."
+  },
+  {
+   "id": "geo-04",
+   "category": "geography",
+   "difficulty": "medium",
+   "prompt": "ما عاصمة المغرب؟",
+   "options": [
+    "الرباط",
+    "الدار البيضاء",
+    "مراكش",
+    "فاس"
+   ],
+   "correctIndex": 0,
+   "explanation": "الدار البيضاء أكبر المدن، لكن الرباط هي العاصمة."
+  },
+  {
+   "id": "geo-05",
+   "category": "geography",
+   "difficulty": "medium",
+   "prompt": "ما عاصمة أستراليا؟",
+   "options": [
+    "كانبرا",
+    "سيدني",
+    "ملبورن",
+    "بيرث"
+   ],
+   "correctIndex": 0,
+   "explanation": "بُنيت كانبرا خصيصًا لتكون العاصمة."
+  },
+  {
+   "id": "geo-06",
+   "category": "geography",
+   "difficulty": "medium",
+   "prompt": "ما أكبر صحراء حارة في العالم؟",
+   "options": [
+    "الصحراء الكبرى",
+    "صحراء الجزيرة العربية",
+    "صحراء غوبي",
+    "صحراء كالاهاري"
+   ],
+   "correctIndex": 0,
+   "explanation": "تغطي الصحراء الكبرى جزءًا كبيرًا من شمال أفريقيا."
+  },
+  {
+   "id": "geo-07",
+   "category": "geography",
+   "difficulty": "medium",
+   "prompt": "يقع جبل إيفرست على الحدود بين نيبال وأي دولة؟",
+   "options": [
+    "الصين",
+    "الهند",
+    "بوتان",
+    "باكستان"
+   ],
+   "correctIndex": 0,
+   "explanation": "جانبه الشمالي في التبت بالصين."
+  },
+  {
+   "id": "geo-08",
+   "category": "geography",
+   "difficulty": "hard",
+   "prompt": "أي مضيق يفصل أفريقيا عن أوروبا عند أقرب نقطة بينهما؟",
+   "options": [
+    "مضيق جبل طارق",
+    "مضيق البوسفور",
+    "مضيق هرمز",
+    "باب المندب"
+   ],
+   "correctIndex": 0,
+   "explanation": "يبلغ عرضه نحو 14 كم عند أضيق نقطة."
+  },
+  {
+   "id": "geo-09",
+   "category": "geography",
+   "difficulty": "hard",
+   "prompt": "ما عاصمة كندا؟",
+   "options": [
+    "أوتاوا",
+    "تورونتو",
+    "فانكوفر",
+    "مونتريال"
+   ],
+   "correctIndex": 0,
+   "explanation": "تورونتو هي أكبر المدن."
+  },
+  {
+   "id": "geo-10",
+   "category": "geography",
+   "difficulty": "hard",
+   "prompt": "أي دولة يُقال غالبًا إنها تملك أكبر عدد من البحيرات؟",
+   "options": [
+    "كندا",
+    "فنلندا",
+    "روسيا",
+    "الولايات المتحدة"
+   ],
+   "correctIndex": 0,
+   "explanation": "وفق معظم الإحصاءات، في كندا بحيرات أكثر من بقية العالم مجتمعًا."
+  },
+  {
+   "id": "spo-01",
+   "category": "sports",
+   "difficulty": "easy",
+   "prompt": "كم لاعبًا لفريق كرة القدم داخل الملعب؟",
+   "options": [
+    "11",
+    "10",
+    "9",
+    "12"
+   ],
+   "correctIndex": 0,
+   "explanation": "عشرة لاعبين وحارس مرمى."
+  },
+  {
+   "id": "spo-02",
+   "category": "sports",
+   "difficulty": "easy",
+   "prompt": "كم مدة مباراة كرة القدم الأساسية من دون الوقت بدل الضائع؟",
+   "options": [
+    "90 دقيقة",
+    "80 دقيقة",
+    "100 دقيقة",
+    "120 دقيقة"
+   ],
+   "correctIndex": 0,
+   "explanation": "شوطان مدة كل منهما 45 دقيقة."
+  },
+  {
+   "id": "spo-03",
+   "category": "sports",
+   "difficulty": "easy",
+   "prompt": "في أي رياضة نرى التسديدة الساحقة (Slam Dunk)؟",
+   "options": [
+    "كرة السلة",
+    "الكرة الطائرة",
+    "التنس",
+    "كرة اليد"
+   ],
+   "correctIndex": 0,
+   "explanation": "يدفع اللاعب الكرة من أعلى داخل السلة."
+  },
+  {
+   "id": "spo-04",
+   "category": "sports",
+   "difficulty": "easy",
+   "prompt": "كم حلقة في العلم الأولمبي؟",
+   "options": [
+    "5",
+    "4",
+    "6",
+    "7"
+   ],
+   "correctIndex": 0,
+   "explanation": "ترمز إلى اتحاد القارات."
+  },
+  {
+   "id": "spo-05",
+   "category": "sports",
+   "difficulty": "medium",
+   "prompt": "أي دولة استضافت كأس العالم 2022؟",
+   "options": [
+    "قطر",
+    "روسيا",
+    "البرازيل",
+    "السعودية"
+   ],
+   "correctIndex": 0,
+   "explanation": "كانت أول بطولة كأس عالم تُقام في العالم العربي."
+  },
+  {
+   "id": "spo-06",
+   "category": "sports",
+   "difficulty": "medium",
+   "prompt": "أي دولة فازت بأول كأس عالم عام 1930؟",
+   "options": [
+    "الأوروغواي",
+    "البرازيل",
+    "الأرجنتين",
+    "إيطاليا"
+   ],
+   "correctIndex": 0,
+   "explanation": "استضافت الأوروغواي البطولة أيضًا."
+  },
+  {
+   "id": "spo-07",
+   "category": "sports",
+   "difficulty": "medium",
+   "prompt": "في التنس، ماذا تُسمّى النتيجة صفر؟",
+   "options": [
+    "Love",
+    "Nil",
+    "Zero",
+    "Duck"
+   ],
+   "correctIndex": 0,
+   "explanation": "\"Fifteen–love\" تعني 15–0."
+  },
+  {
+   "id": "spo-08",
+   "category": "sports",
+   "difficulty": "medium",
+   "prompt": "كم لاعبًا لكل فريق داخل ملعب كرة السلة؟",
+   "options": [
+    "5",
+    "6",
+    "7",
+    "4"
+   ],
+   "correctIndex": 0,
+   "explanation": "يمكن للفرق التبديل بحرية أثناء توقف اللعب."
+  },
+  {
+   "id": "spo-09",
+   "category": "sports",
+   "difficulty": "hard",
+   "prompt": "في أي عام أصبح المغرب أول منتخب أفريقي يبلغ نصف نهائي كأس العالم؟",
+   "options": [
+    "2022",
+    "2018",
+    "2014",
+    "2010"
+   ],
+   "correctIndex": 0,
+   "explanation": "بلغ نصف النهائي في قطر."
+  },
+  {
+   "id": "spo-10",
+   "category": "sports",
+   "difficulty": "hard",
+   "prompt": "ما أعلى رصيد ممكن في دورة واحدة في السنوكر العادي؟",
+   "options": [
+    "147",
+    "155",
+    "140",
+    "167"
+   ],
+   "correctIndex": 0,
+   "explanation": "15 كرة حمراء مع 15 سوداء، ثم كل الألوان."
+  },
+  {
+   "id": "tec-01",
+   "category": "technology",
+   "difficulty": "easy",
+   "prompt": "ماذا يعني \"www\" في عنوان الموقع؟",
+   "options": [
+    "World Wide Web",
+    "Wide Web World",
+    "World Web Wide",
+    "Web World Wide"
+   ],
+   "correctIndex": 0,
+   "explanation": "اقترح تيم بيرنرز-لي الويب عام 1989."
+  },
+  {
+   "id": "tec-02",
+   "category": "technology",
+   "difficulty": "easy",
+   "prompt": "كم بت في البايت الواحد؟",
+   "options": [
+    "8",
+    "4",
+    "16",
+    "10"
+   ],
+   "correctIndex": 0,
+   "explanation": "يمكن للبايت أن يمثل 256 قيمة مختلفة."
+  },
+  {
+   "id": "tec-03",
+   "category": "technology",
+   "difficulty": "easy",
+   "prompt": "ماذا يعني الاختصار \"AI\"؟",
+   "options": [
+    "الذكاء الاصطناعي",
+    "الواجهة المؤتمتة",
+    "الإنترنت المتقدم",
+    "المعلومات التطبيقية"
+   ],
+   "correctIndex": 0,
+   "explanation": "آلات تؤدي مهامًا تحتاج عادةً إلى ذكاء بشري."
+  },
+  {
+   "id": "tec-04",
+   "category": "technology",
+   "difficulty": "easy",
+   "prompt": "أي شركة تصنع هاتف آيفون؟",
+   "options": [
+    "آبل",
+    "سامسونج",
+    "جوجل",
+    "نوكيا"
+   ],
+   "correctIndex": 0,
+   "explanation": "صدر أول آيفون عام 2007."
+  },
+  {
+   "id": "tec-05",
+   "category": "technology",
+   "difficulty": "medium",
+   "prompt": "ماذا يعني الاختصار CPU؟",
+   "options": [
+    "وحدة المعالجة المركزية",
+    "وحدة الحاسوب الشخصي",
+    "أداة البرامج المركزية",
+    "أداة المعالجة الأساسية"
+   ],
+   "correctIndex": 0,
+   "explanation": "تنفّذ تعليمات الحاسوب."
+  },
+  {
+   "id": "tec-06",
+   "category": "technology",
+   "difficulty": "medium",
+   "prompt": "ماذا يعني الاختصار GPU؟",
+   "options": [
+    "وحدة معالجة الرسومات",
+    "وحدة المعالجة العامة",
+    "أداة البرامج الرسومية",
+    "وحدة المعالجة العالمية"
+   ],
+   "correctIndex": 0,
+   "explanation": "تُستخدم أيضًا على نطاق واسع لتدريب نماذج الذكاء الاصطناعي."
+  },
+  {
+   "id": "tec-07",
+   "category": "technology",
+   "difficulty": "medium",
+   "prompt": "ما لغة البرمجة المستخدمة لبناء تطبيقات Flutter؟",
+   "options": [
+    "Dart",
+    "Kotlin",
+    "Swift",
+    "JavaScript"
+   ],
+   "correctIndex": 0,
+   "explanation": "تطوّر جوجل كلًا من Flutter وDart."
+  },
+  {
+   "id": "tec-08",
+   "category": "technology",
+   "difficulty": "medium",
+   "prompt": "ماذا يعني الاختصار HTTP؟",
+   "options": [
+    "بروتوكول نقل النص التشعبي",
+    "بروتوكول نقل النص العالي",
+    "عملية إرسال النص التشعبي",
+    "بروتوكول نقل الأدوات المنزلية"
+   ],
+   "correctIndex": 0,
+   "explanation": "هو البروتوكول الذي تستخدمه المتصفحات لتحميل صفحات الويب."
+  },
+  {
+   "id": "tec-09",
+   "category": "technology",
+   "difficulty": "hard",
+   "prompt": "ما تمثيل العدد العشري 5 بالنظام الثنائي؟",
+   "options": [
+    "101",
+    "110",
+    "111",
+    "100"
+   ],
+   "correctIndex": 0,
+   "explanation": "4 + 0 + 1 = 5."
+  },
+  {
+   "id": "tec-10",
+   "category": "technology",
+   "difficulty": "hard",
+   "prompt": "من تُلقَّب غالبًا بأول مبرمجة حاسوب؟",
+   "options": [
+    "آدا لوفليس",
+    "غريس هوبر",
+    "ماري كوري",
+    "هيدي لامار"
+   ],
+   "correctIndex": 0,
+   "explanation": "كتبت خوارزمية للآلة التحليلية لبابيج عام 1843."
+  }
+ ]
+}

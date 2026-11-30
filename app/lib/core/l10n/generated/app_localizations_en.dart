@@ -167,4 +167,280 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get answerKeys => 'A,B,C,D';
+
+  @override
+  String get homeWelcome => 'Welcome';
+
+  @override
+  String get homeGuestName => 'Guest player';
+
+  @override
+  String quickPlayOverline(int count) {
+    return 'Solo · $count questions';
+  }
+
+  @override
+  String get quickPlayTitle => 'Quick Play';
+
+  @override
+  String quickPlayBody(int seconds) {
+    return 'Mixed categories, $seconds seconds each. Beat your best streak.';
+  }
+
+  @override
+  String get chooseCategoryTitle => 'Choose Category';
+
+  @override
+  String get chooseCategorySubtitle => 'Solo, your pick';
+
+  @override
+  String get privateRoomTitle => 'Private Room';
+
+  @override
+  String get privateRoomSubtitle => 'Create or join with a code';
+
+  @override
+  String get comingSoon => 'Coming in a later update.';
+
+  @override
+  String get soloGameTitle => 'Solo game';
+
+  @override
+  String get pickCategory => 'Pick a category';
+
+  @override
+  String pickCategorySubtitle(int count, int seconds) {
+    return '$count questions, $seconds seconds each.';
+  }
+
+  @override
+  String get difficultyLabel => 'Difficulty';
+
+  @override
+  String get difficultyEasy => 'Easy';
+
+  @override
+  String get difficultyMedium => 'Medium';
+
+  @override
+  String get difficultyHard => 'Hard';
+
+  @override
+  String get categoryMixed => 'Mixed';
+
+  @override
+  String get startButton => 'Start';
+
+  @override
+  String startWithCount(int count) {
+    return 'Start · $count questions';
+  }
+
+  @override
+  String get chooseCategoryHint => 'Choose a category to start';
+
+  @override
+  String startSummary(String category, String difficulty, int seconds) {
+    return '$category · $difficulty · $seconds s per question';
+  }
+
+  @override
+  String get categoryGeneral => 'General Knowledge';
+
+  @override
+  String get categoryGeneralDesc => 'A bit of everything';
+
+  @override
+  String get categoryScience => 'Science';
+
+  @override
+  String get categoryScienceDesc => 'Space, biology, physics';
+
+  @override
+  String get categoryHistory => 'History';
+
+  @override
+  String get categoryHistoryDesc => 'Empires, inventions, events';
+
+  @override
+  String get categoryGeography => 'Geography';
+
+  @override
+  String get categoryGeographyDesc => 'Countries, capitals, maps';
+
+  @override
+  String get categorySports => 'Sports';
+
+  @override
+  String get categorySportsDesc => 'Records, teams, rules';
+
+  @override
+  String get categoryTechnology => 'Technology';
+
+  @override
+  String get categoryTechnologyDesc => 'Gadgets, code, the web';
+
+  @override
+  String get getReady => 'Get ready';
+
+  @override
+  String get nextUp => 'Next up';
+
+  @override
+  String questionXofY(int number, int total) {
+    return 'Question $number of $total';
+  }
+
+  @override
+  String secondsOnClock(int seconds) {
+    return '$seconds seconds on the clock';
+  }
+
+  @override
+  String get scoreLabel => 'Score';
+
+  @override
+  String get tapToLock => 'Tap an answer to lock it in';
+
+  @override
+  String get feedbackCorrect => 'Correct!';
+
+  @override
+  String get feedbackIncorrect => 'Incorrect';
+
+  @override
+  String get feedbackTimeout => 'Time\'s up';
+
+  @override
+  String answeredIn(String seconds) {
+    return 'Answered in $seconds s';
+  }
+
+  @override
+  String answerWas(String answer) {
+    return 'The answer is $answer';
+  }
+
+  @override
+  String nextQuestionIn(int seconds) {
+    return 'Next question in ${seconds}s';
+  }
+
+  @override
+  String resultsIn(int seconds) {
+    return 'Results in ${seconds}s';
+  }
+
+  @override
+  String get reportQuestion => 'Report question';
+
+  @override
+  String get quitTitle => 'Leave this game?';
+
+  @override
+  String get quitBody => 'Your score for this game won\'t be saved.';
+
+  @override
+  String get quitConfirm => 'Leave';
+
+  @override
+  String get quitCancel => 'Keep playing';
+
+  @override
+  String get closeTooltip => 'Close';
+
+  @override
+  String get backTooltip => 'Back';
+
+  @override
+  String get reportTitle => 'Report question';
+
+  @override
+  String get reportBody =>
+      'What\'s wrong with it? Your report goes to our content team.';
+
+  @override
+  String get reportReasonWrongAnswer => 'The answer is wrong';
+
+  @override
+  String get reportReasonUnclear => 'The question is unclear';
+
+  @override
+  String get reportReasonTypo => 'Typo or translation error';
+
+  @override
+  String get reportReasonOffensive => 'Offensive or inappropriate';
+
+  @override
+  String get reportReasonOther => 'Something else';
+
+  @override
+  String get reportNoteHint => 'Add a note (optional)';
+
+  @override
+  String get reportSend => 'Send report';
+
+  @override
+  String get reportThanks => 'Thanks. We\'ll review this question.';
+
+  @override
+  String get loadErrorTitle => 'Something went wrong';
+
+  @override
+  String get loadErrorBody => 'We couldn\'t load the questions. Try again.';
+
+  @override
+  String get tryAgain => 'Try again';
+
+  @override
+  String get soloResultsTitle => 'Solo results';
+
+  @override
+  String get pointsLabel => 'points';
+
+  @override
+  String yourBest(String score) {
+    return 'Your best: $score';
+  }
+
+  @override
+  String get newPersonalBest => 'New personal best';
+
+  @override
+  String get yourAnswers => 'Your answers';
+
+  @override
+  String correctOfTotal(int correct, int total) {
+    return '$correct of $total correct';
+  }
+
+  @override
+  String get statCorrect => 'Correct';
+
+  @override
+  String get statAvgTime => 'Avg. answer time';
+
+  @override
+  String get statBestStreak => 'Best streak';
+
+  @override
+  String get secondsUnit => 's';
+
+  @override
+  String get homeButton => 'Home';
+
+  @override
+  String get playAgain => 'Play again';
+
+  @override
+  String get changeCategory => 'Change category';
+
+  @override
+  String get practiceNote =>
+      'XP and coins arrive with accounts in a later update.';
+
+  @override
+  String questionShort(int number) {
+    return 'Q$number';
+  }
 }

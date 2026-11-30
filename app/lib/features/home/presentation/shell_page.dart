@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 
 import '../../../app/routes/app_routes.dart';
@@ -5,6 +6,7 @@ import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/ui/material.dart';
 import '../../../shared/widgets/mr_button.dart';
+import 'home_page.dart';
 import 'shell_controller.dart';
 
 /// Root screen with bottom navigation (Home, Leaderboard, Profile).
@@ -25,7 +27,11 @@ class ShellPage extends GetView<ShellController> {
         body: SafeArea(
           child: IndexedStack(
             index: controller.index.value,
-            children: [for (final t in tabs) _PlaceholderTab(title: t.$1)],
+            children: [
+              const HomePage(),
+              _PlaceholderTab(title: tabs[1].$1),
+              _PlaceholderTab(title: tabs[2].$1),
+            ],
           ),
         ),
         bottomNavigationBar: NavigationBar(
@@ -67,13 +73,14 @@ class _PlaceholderTab extends StatelessWidget {
             style: t.body.copyWith(color: c.inkMuted),
           ),
           const Spacer(),
-          MrButton(
-            label: context.l10n.openGallery,
-            variant: MrButtonVariant.secondary,
-            icon: Icons.widgets_outlined,
-            expand: true,
-            onPressed: () => Get.toNamed<void>(AppRoutes.gallery),
-          ),
+          if (kDebugMode)
+            MrButton(
+              label: context.l10n.openGallery,
+              variant: MrButtonVariant.secondary,
+              icon: Icons.widgets_outlined,
+              expand: true,
+              onPressed: () => Get.toNamed<void>(AppRoutes.gallery),
+            ),
         ],
       ),
     );
