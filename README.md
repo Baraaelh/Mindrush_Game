@@ -9,7 +9,7 @@ English and Arabic (full RTL) at launch.
 |---|---|
 | `docs/MindRush_BRD_v1.2.docx` | Business requirements, architecture (section 10) and implementation rules (Appendix B). Source of truth. |
 | `design/` | Approved UI design export (HTML generated from design tokens). Folders: Foundations, Components, Screens (EN), Screens (AR), Screens (Light). |
-| `app/` | Flutter application (added from milestone M1). |
+| `app/` | Flutter application. See `app/README.md` for setup and conventions. |
 
 ## Milestones
 
