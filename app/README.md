@@ -17,6 +17,7 @@ flutter run
 | `flutter test` | Unit and widget tests. |
 | `flutter gen-l10n` | Regenerates `lib/core/l10n/generated/` after editing the ARB files. |
 | `dart run tool/generate_tokens.dart` | Regenerates color and dimension tokens from `../design/` after a design update. |
+| `python3 tool/question_bank_source.py` | Rebuilds `assets/questions/questions_{en,ar}.json` from the sample question source. |
 
 ## Structure (BRD section 10)
 
@@ -47,6 +48,13 @@ component in every state. The app-bar actions switch Arabic/RTL and light/dark.
 - Component states are enums whose names match the Figma variants (e.g. `AnswerState.correctReveal`).
 - Controllers, use cases and repositories get dependencies through constructors. `Get.put` / `Get.find` only in Bindings (and `GetView` in pages).
 - Domain code uses `Clock`, never `DateTime.now()`.
+
+## Solo game (M2)
+
+- `features/game/domain`: `MatchState` (sealed), `PublicQuestion` vs `Question` (the answer key never reaches the UI before reveal), `ScoringStrategy` (BRD 7: 100 + up to 50 speed bonus), `GameEngine` and `LocalGameEngine`.
+- The engine moves between phases on `tick()`, comparing the injected `Clock` with the current deadline. A timer calls it in the app; tests advance a `FakeClock`.
+- `LocalGameEngine` holds answer keys locally, so it grants no XP, coins or leaderboard score. Server-verified play comes with Firebase (M3 to M5).
+- Questions come from a bundled **sample** bank (60 per language, 10 per category). Personal bests and question reports are kept in memory for now.
 
 ## Notes
 

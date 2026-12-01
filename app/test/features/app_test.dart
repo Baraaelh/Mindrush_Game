@@ -30,7 +30,9 @@ void main() {
     await t.pumpWidget(MindRushApp(settings: AppSettingsController()));
     await t.pumpAndSettle();
 
-    await t.tap(find.text('Component gallery').first);
+    await t.tap(find.text('Profile'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Component gallery'));
     await t.pumpAndSettle();
 
     expect(find.byType(GalleryPage), findsOneWidget);
