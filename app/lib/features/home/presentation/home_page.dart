@@ -6,7 +6,10 @@ import '../../../core/ui/material.dart';
 import '../../../shared/widgets/mr_avatar.dart';
 import '../../../shared/widgets/mr_button.dart';
 import '../../../shared/widgets/mr_toast.dart';
+import '../../../shared/widgets/xp_bar.dart';
 import '../../game/domain/entities/game_config.dart';
+import '../../profile/domain/player_profile.dart';
+import '../../profile/presentation/profile_page.dart';
 import 'home_controller.dart';
 
 /// Home tab. Profile, coins, daily reward and leaderboard teaser join here
@@ -29,25 +32,50 @@ class HomePage extends GetView<HomeController> {
         MrSpace.s6,
       ),
       children: [
-        Row(
-          children: [
-            MrAvatar(avatar: AvatarKey.slash, size: 52, ring: c.primary400),
-            const SizedBox(width: MrSpace.s3),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.homeWelcome,
-                  style: t.caption.copyWith(color: c.inkMuted),
-                ),
-                Text(
-                  l10n.homeGuestName,
-                  style: t.titleMd.copyWith(color: c.ink),
+        Obx(() {
+          final p = controller.session.profile.value;
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  MrAvatar(
+                    avatar: p?.avatar ?? AvatarKey.slash,
+                    size: 52,
+                    ring: c.primary400,
+                  ),
+                  const SizedBox(width: MrSpace.s3),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l10n.homeWelcomeBack,
+                          style: t.caption.copyWith(color: c.inkMuted),
+                        ),
+                        Text(
+                          p?.displayName ?? l10n.homeGuestName,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: t.titleMd.copyWith(color: c.ink),
+                        ),
+                      ],
+                    ),
+                  ),
+                  if (p != null) CoinPill(coins: p.coins),
+                ],
+              ),
+              if (p != null) ...[
+                const SizedBox(height: MrSpace.s4),
+                XpBar(
+                  level: p.level,
+                  current: p.xp,
+                  total: xpForLevel(p.level),
                 ),
               ],
-            ),
-          ],
-        ),
+            ],
+          );
+        }),
         const SizedBox(height: MrSpace.s6),
         _QuickPlayCard(
           overline: l10n.quickPlayOverline(defaults.questionCount),

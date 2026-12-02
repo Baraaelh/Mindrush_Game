@@ -1,0 +1,125 @@
+# Firebase setup (milestone M3)
+
+The app needs a Firebase project for sign-in and profiles. These steps are done once, on your computer, with your own Google account. Until they are done the app shows a "Firebase setup needed" screen.
+
+Start with one **development** project. Staging and production projects (BRD 15) come before release.
+
+## 1. Create the project
+
+1. Open https://console.firebase.google.com and click **Create a project**.
+2. Name it, for example `mindrush-dev`. Google Analytics can stay off for now.
+
+## 2. Turn on sign-in methods
+
+**Build → Authentication → Get started → Sign-in method**, then enable:
+
+- **Anonymous** (guest play)
+- **Google** (choose a support email when asked)
+
+## 3. Create the Firestore database
+
+**Build → Firestore Database → Create database**
+
+- Location: pick one close to your players (it cannot be changed later).
+- Start in **production mode**. The real rules are deployed in step 6.
+
+## 4. Install the command-line tools
+
+Requires Node.js and the Flutter SDK.
+
+```bash
+npm install -g firebase-tools
+```
+
+```bash
+dart pub global activate flutterfire_cli
+```
+
+```bash
+firebase login
+```
+
+## 5. Connect the app
+
+From the repository root:
+
+```bash
+cd app
+```
+
+```bash
+flutterfire configure --project=mindrush-dev --platforms=android,ios
+```
+
+This generates and edits:
+
+- `app/lib/firebase_options.dart` (replaces the placeholder)
+- `app/android/app/google-services.json`
+- `app/ios/Runner/GoogleService-Info.plist`
+- the Android Gradle files (adds the Google services plugin)
+
+These files hold client configuration, not secrets, and are meant to be committed (BRD 15). Access is protected by the security rules and, later, App Check.
+
+### Android: register your SHA-1 fingerprint (required for Google sign-in)
+
+```bash
+cd android && ./gradlew signingReport
+```
+
+Copy the **SHA1** of the `debug` variant. In the Firebase console go to **Project settings → Your apps → Android app → Add fingerprint** and paste it. Then run `flutterfire configure` again so `google-services.json` includes the Google client.
+
+If Google sign-in fails with "serverClientId must be provided", the fingerprint or the web OAuth client is missing from `google-services.json`; repeat this step.
+
+### iOS: add the URL scheme (required for Google sign-in)
+
+Open `app/ios/Runner/GoogleService-Info.plist`, copy the value of `REVERSED_CLIENT_ID`, and add it to `app/ios/Runner/Info.plist`:
+
+```xml
+<key>CFBundleURLTypes</key>
+<array>
+  <dict>
+    <key>CFBundleURLSchemes</key>
+    <array>
+      <string>PASTE_REVERSED_CLIENT_ID_HERE</string>
+    </array>
+  </dict>
+</array>
+```
+
+## 6. Deploy the security rules
+
+From the repository root:
+
+```bash
+firebase use --add mindrush-dev
+```
+
+```bash
+firebase deploy --only firestore:rules
+```
+
+The rules live in `firebase/firestore.rules`. Every change to them should pass the rules tests first (below).
+
+## 7. Run the app
+
+```bash
+cd app && flutter run
+```
+
+You should see the splash screen, then onboarding. "Play as Guest" creates a profile; you can check it in the Firebase console under **Firestore → users**.
+
+## Rules tests (Firestore emulator)
+
+Requires Node.js and Java 11 or newer.
+
+```bash
+cd firebase/rules-tests && npm install
+```
+
+```bash
+npm test
+```
+
+## Cost note
+
+Everything in M3 fits in the free Spark plan. Milestone M4 (multiplayer) needs Cloud Functions, which require the pay-as-you-go **Blaze** plan; set a budget alert when you upgrade.

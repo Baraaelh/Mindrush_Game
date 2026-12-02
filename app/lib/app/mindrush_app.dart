@@ -1,12 +1,11 @@
 import 'package:get/get.dart';
 
-import '../core/clock/clock.dart';
 import '../core/config/app_settings_controller.dart';
 import '../core/l10n/delegates.dart';
 import '../core/l10n/generated/app_localizations.dart';
 import '../core/theme/app_theme.dart';
 import '../core/ui/material.dart';
-import '../features/game/domain/repositories/question_repository.dart';
+import 'app_services.dart';
 import 'bindings/initial_binding.dart';
 import 'routes/app_pages.dart';
 import 'routes/app_routes.dart';
@@ -14,16 +13,16 @@ import 'routes/app_routes.dart';
 class MindRushApp extends StatelessWidget {
   const MindRushApp({
     required this.settings,
-    this.clock,
-    this.questions,
+    required this.services,
+    this.navigateOnSession = true,
     super.key,
   });
 
   final AppSettingsController settings;
+  final AppServices services;
 
-  /// Test overrides.
-  final Clock? clock;
-  final QuestionRepository? questions;
+  /// Tests can turn off session-driven navigation.
+  final bool navigateOnSession;
 
   @override
   Widget build(BuildContext context) {
@@ -34,10 +33,10 @@ class MindRushApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         initialBinding: InitialBinding(
           settings: settings,
-          clock: clock,
-          questions: questions,
+          services: services,
+          navigate: navigateOnSession,
         ),
-        initialRoute: AppRoutes.shell,
+        initialRoute: AppRoutes.splash,
         getPages: AppPages.pages,
         locale: settings.locale.value,
         supportedLocales: AppLocalizations.supportedLocales,

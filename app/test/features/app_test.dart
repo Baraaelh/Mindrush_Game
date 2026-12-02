@@ -5,12 +5,21 @@ import 'package:mindrush/core/config/app_settings_controller.dart';
 import 'package:mindrush/core/ui/material.dart';
 import 'package:mindrush/features/gallery/presentation/gallery_page.dart';
 
+import '../helpers/fakes.dart';
+
 void main() {
   tearDown(Get.reset);
 
   testWidgets('shell shows tabs and switches to Arabic RTL', (t) async {
     final settings = AppSettingsController();
-    await t.pumpWidget(MindRushApp(settings: settings));
+    await t.pumpWidget(
+      MindRushApp(
+        settings: settings,
+        services: fakeServices(
+          auth: FakeAuthRepository(signedIn: signedInGuest),
+        ),
+      ),
+    );
     await t.pumpAndSettle();
 
     expect(find.text('Home'), findsWidgets);
@@ -27,10 +36,17 @@ void main() {
   });
 
   testWidgets('opens the component gallery', (t) async {
-    await t.pumpWidget(MindRushApp(settings: AppSettingsController()));
+    await t.pumpWidget(
+      MindRushApp(
+        settings: AppSettingsController(),
+        services: fakeServices(
+          auth: FakeAuthRepository(signedIn: signedInGuest),
+        ),
+      ),
+    );
     await t.pumpAndSettle();
 
-    await t.tap(find.text('Profile'));
+    await t.tap(find.text('Leaderboard'));
     await t.pumpAndSettle();
     await t.tap(find.text('Component gallery'));
     await t.pumpAndSettle();
