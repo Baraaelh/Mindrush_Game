@@ -2,7 +2,7 @@
 
 ## Setup
 
-Requires the Flutter stable SDK (developed with Flutter 3.50 / Dart 3.14).
+Requires the Flutter stable SDK (developed with Flutter 3.50 / Dart 3.14) and a Firebase project. Follow [`docs/firebase-setup.md`](../docs/firebase-setup.md) once; until then the app shows a "Firebase setup needed" screen.
 
 ```bash
 flutter pub get
@@ -55,6 +55,13 @@ component in every state. The app-bar actions switch Arabic/RTL and light/dark.
 - The engine moves between phases on `tick()`, comparing the injected `Clock` with the current deadline. A timer calls it in the app; tests advance a `FakeClock`.
 - `LocalGameEngine` holds answer keys locally, so it grants no XP, coins or leaderboard score. Server-verified play comes with Firebase (M3 to M5).
 - Questions come from a bundled **sample** bank (60 per language, 10 per category). Personal bests and question reports are kept in memory for now.
+
+## Accounts and profile (M3)
+
+- `features/auth`: `AuthRepository` (guest via anonymous auth, Google, link guest to Google, sign out, delete) with `FirebaseAuthRepository`. `SessionController` follows auth state, creates the starting profile on first sign-in and routes between onboarding and the app.
+- `features/profile`: `users/{uid}` via `FirestoreProfileRepository`. Clients may change only name, avatar and locale; `firebase/firestore.rules` enforces that, with emulator tests in `firebase/rules-tests`.
+- `core/config`: settings (language, theme, sound, music, haptics) persist on the device with `shared_preferences`; solo personal bests too.
+- `AppServices` bundles every data source. Tests build it with fakes from `test/helpers/fakes.dart`.
 
 ## Notes
 

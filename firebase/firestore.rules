@@ -1,0 +1,71 @@
+rules_version = '2';
+
+// MindRush Firestore rules (BRD 10.4, 11).
+// Principle: clients may only write fields they own and that cannot affect
+// fairness. Level, XP, coins, stats, scores and leaderboards are written by
+// trusted backend code (Cloud Functions, admin SDK), which bypasses rules.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    // Mirrors DisplayName in the app: 3-16 letters (any script, with marks),
+    // digits or single spaces; no leading or trailing space.
+    function validName(name) {
+      return name is string
+        && name.size() >= 3 && name.size() <= 16
+        && name.matches('^[\\p{L}\\p{M}\\p{N}]+( [\\p{L}\\p{M}\\p{N}]+)*$');
+    }
+
+    function validAvatar(key) {
+      return key in ['slash', 'wave', 'peak', 'orbit', 'grid', 'hex'];
+    }
+
+    function validLocale(locale) {
+      return locale == null || locale in ['en', 'ar'];
+    }
+
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+
+      // The starting profile: exact fields, zeroed progression.
+      allow create: if isOwner(uid)
+        && request.resource.data.keys().hasOnly([
+             'displayName', 'avatarKey', 'locale', 'level', 'xp', 'coins',
+             'stats', 'createdAt'])
+        && request.resource.data.keys().hasAll([
+             'displayName', 'avatarKey', 'level', 'xp', 'coins', 'stats',
+             'createdAt'])
+        && validName(request.resource.data.displayName)
+        && validAvatar(request.resource.data.avatarKey)
+        && validLocale(request.resource.data.get('locale', null))
+        && request.resource.data.level == 1
+        && request.resource.data.xp == 0
+        && request.resource.data.coins == 0
+        && request.resource.data.stats == {'gamesPlayed': 0, 'wins': 0, 'bestScore': 0}
+        && request.resource.data.createdAt == request.time;
+
+      // Only cosmetic, self-describing fields can change.
+      allow update: if isOwner(uid)
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['displayName', 'avatarKey', 'locale'])
+        && validName(request.resource.data.displayName)
+        && validAvatar(request.resource.data.avatarKey)
+        && validLocale(request.resource.data.get('locale', null));
+
+      // Account deletion (BRD 11).
+      allow delete: if isOwner(uid);
+    }
+
+    // Everything else is closed until a milestone opens it explicitly.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -10,6 +10,7 @@ import 'package:mindrush/features/game/presentation/game_page.dart';
 import 'package:mindrush/features/game/presentation/solo_results_page.dart';
 import 'package:mindrush/features/home/presentation/home_page.dart';
 
+import '../../helpers/fakes.dart' as helpers;
 import 'fakes.dart';
 
 Question _q(int i) => Question(
@@ -46,11 +47,15 @@ void main() {
     await t.pumpWidget(
       MindRushApp(
         settings: AppSettingsController(),
-        clock: clock,
-        questions: FakeQuestionRepository([_q(1), _q(2), _q(3)]),
+        services: helpers.fakeServices(
+          auth: helpers.FakeAuthRepository(signedIn: helpers.signedInGuest),
+          clock: clock,
+          questions: FakeQuestionRepository([_q(1), _q(2), _q(3)]),
+        ),
       ),
     );
     await t.pump();
+    await t.pump(const Duration(milliseconds: 600));
   }
 
   testWidgets('quick play: countdown, answer, timeouts, results, replay', (

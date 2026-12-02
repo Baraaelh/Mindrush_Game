@@ -443,4 +443,285 @@ class AppLocalizationsEn extends AppLocalizations {
   String questionShort(int number) {
     return 'Q$number';
   }
+
+  @override
+  String get splashTagline => 'Think fast. Win faster.';
+
+  @override
+  String get splashLoading => 'Loading…';
+
+  @override
+  String get splashErrorTitle => 'Couldn\'t load your profile';
+
+  @override
+  String get connectionErrorBody => 'Check your connection and try again.';
+
+  @override
+  String get onboardingHeadline =>
+      'Fast trivia battles.\n15 seconds to prove it.';
+
+  @override
+  String get onboardingBody =>
+      'Play solo or challenge friends with a room code.';
+
+  @override
+  String get playAsGuest => 'Play as Guest';
+
+  @override
+  String get continueWithGoogle => 'Continue with Google';
+
+  @override
+  String get connectingGoogle => 'Connecting to Google…';
+
+  @override
+  String get signInCancelledTitle => 'Sign-in cancelled';
+
+  @override
+  String get signInCancelledBody =>
+      'No problem. Try again, or play as a guest and sign in later.';
+
+  @override
+  String get signInErrorTitle => 'Couldn\'t sign in with Google';
+
+  @override
+  String get guestErrorTitle => 'Couldn\'t start a guest session';
+
+  @override
+  String get providerDisabledBody => 'This sign-in method isn\'t enabled yet.';
+
+  @override
+  String get legalNotice =>
+      'By continuing you agree to the Terms and Privacy Policy.';
+
+  @override
+  String get homeWelcomeBack => 'Welcome back';
+
+  @override
+  String get profileTitle => 'Profile';
+
+  @override
+  String get settingsTooltip => 'Settings';
+
+  @override
+  String get editNameTooltip => 'Edit nickname';
+
+  @override
+  String get changeAvatarTooltip => 'Change avatar';
+
+  @override
+  String get nameHelper =>
+      '3–16 characters. Letters, numbers and spaces. Shown on leaderboards.';
+
+  @override
+  String get nameInvalid => 'Use 3–16 letters, numbers or spaces.';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get statsTitle => 'Stats';
+
+  @override
+  String get statGamesPlayed => 'Games played';
+
+  @override
+  String get statWins => 'Wins';
+
+  @override
+  String get statBestScore => 'Best score';
+
+  @override
+  String get statsNote => 'Stats update from online matches.';
+
+  @override
+  String get guestBannerTitle => 'Playing as a guest';
+
+  @override
+  String get guestBannerBody =>
+      'Link a Google account to keep your progress on any device.';
+
+  @override
+  String get linkGoogle => 'Link Google account';
+
+  @override
+  String get linkSuccess => 'Google account linked.';
+
+  @override
+  String get linkInUseTitle => 'This Google account is already used';
+
+  @override
+  String get linkInUseBody =>
+      'It belongs to another MindRush account. Switch to it? Your guest progress on this device will be lost.';
+
+  @override
+  String get switchAccount => 'Switch account';
+
+  @override
+  String get avatarSheetTitle => 'Choose an avatar';
+
+  @override
+  String get saveFailed =>
+      'Couldn\'t save. Check your connection and try again.';
+
+  @override
+  String get genericError => 'Something went wrong. Try again.';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsGame => 'Game';
+
+  @override
+  String get settingsGeneral => 'General';
+
+  @override
+  String get settingsAccount => 'Account';
+
+  @override
+  String get soundEffects => 'Sound effects';
+
+  @override
+  String get music => 'Music';
+
+  @override
+  String get haptics => 'Haptics';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get languageSheetBody =>
+      'The whole app switches to this language and reading direction.';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get privacy => 'Privacy';
+
+  @override
+  String get helpSupport => 'Help & support';
+
+  @override
+  String get signedInWithGoogle => 'Signed in with Google';
+
+  @override
+  String get guestAccount => 'Guest account';
+
+  @override
+  String get signOut => 'Sign out';
+
+  @override
+  String get deleteAccount => 'Delete account';
+
+  @override
+  String get deleteTitle => 'Delete your account?';
+
+  @override
+  String get deleteBody =>
+      'This permanently removes your profile, XP, coins, avatars and leaderboard history. It can\'t be undone.';
+
+  @override
+  String get keepAccount => 'Keep my account';
+
+  @override
+  String get guestSignOutTitle => 'Sign out of the guest account?';
+
+  @override
+  String get guestSignOutBody =>
+      'Guest progress can\'t be recovered after signing out. Link Google first to keep it.';
+
+  @override
+  String versionLabel(String version) {
+    return 'MindRush v$version';
+  }
+
+  @override
+  String get privacyWhatWeStore => 'What we store';
+
+  @override
+  String get privacyProfileTitle => 'Your profile';
+
+  @override
+  String get privacyProfileBody =>
+      'Nickname, avatar and level. Your nickname is shown on leaderboards and in rooms.';
+
+  @override
+  String get privacyActivityTitle => 'Game activity';
+
+  @override
+  String get privacyActivityBody =>
+      'Scores, XP and coins, so your progress is saved.';
+
+  @override
+  String get privacyGoogleTitle => 'Google sign-in';
+
+  @override
+  String get privacyGoogleBody =>
+      'Only your email and name, if you sign in with Google. Guests share none.';
+
+  @override
+  String get privacyDocuments => 'Documents';
+
+  @override
+  String get privacyPolicy => 'Privacy Policy';
+
+  @override
+  String get termsOfService => 'Terms of Service';
+
+  @override
+  String get privacyYourData => 'Your data';
+
+  @override
+  String get deleteAccountAndData => 'Delete account and data';
+
+  @override
+  String get helpCommon => 'Common questions';
+
+  @override
+  String get faqRoomQ => 'How do I join a friend\'s room?';
+
+  @override
+  String get faqRoomA =>
+      'Private rooms arrive in a coming update. You\'ll enter the 6-character code your friend shares.';
+
+  @override
+  String get faqCoinsQ => 'How do I earn coins?';
+
+  @override
+  String get faqCoinsA =>
+      'Coins come from online matches and daily rewards, arriving in a coming update.';
+
+  @override
+  String get faqOfflineQ => 'What happens if I lose connection?';
+
+  @override
+  String get faqOfflineA =>
+      'In a match, the round keeps going. If you\'re back before time\'s up, your answer still counts.';
+
+  @override
+  String get faqProgressQ => 'My progress is missing';
+
+  @override
+  String get faqProgressA =>
+      'Guest progress stays on one device. Link a Google account from Settings to keep it everywhere.';
+
+  @override
+  String get stillNeedHelp => 'Still need help?';
+
+  @override
+  String get helpReplyTime => 'Our team usually replies within a day.';
+
+  @override
+  String get contactSupport => 'Contact support';
+
+  @override
+  String get onboardingTeaser => 'Which planet has the shortest day?';
+
+  @override
+  String get linkShort => 'Link';
 }

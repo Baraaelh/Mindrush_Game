@@ -454,4 +454,280 @@ class AppLocalizationsAr extends AppLocalizations {
   String questionShort(int number) {
     return 'س$number';
   }
+
+  @override
+  String get splashTagline => 'فكّر بسرعة. اربح أسرع.';
+
+  @override
+  String get splashLoading => 'جارٍ التحميل…';
+
+  @override
+  String get splashErrorTitle => 'تعذّر تحميل ملفك';
+
+  @override
+  String get connectionErrorBody => 'تحقّق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get onboardingHeadline => 'معارك أسئلة سريعة.\n15 ثانية لتثبت نفسك.';
+
+  @override
+  String get onboardingBody => 'العب وحدك أو تحدَّ أصدقاءك برمز غرفة.';
+
+  @override
+  String get playAsGuest => 'العب كضيف';
+
+  @override
+  String get continueWithGoogle => 'المتابعة باستخدام Google';
+
+  @override
+  String get connectingGoogle => 'جارٍ الاتصال بـ Google…';
+
+  @override
+  String get signInCancelledTitle => 'أُلغي تسجيل الدخول';
+
+  @override
+  String get signInCancelledBody =>
+      'لا مشكلة. حاول مرة أخرى، أو العب كضيف وسجّل الدخول لاحقًا.';
+
+  @override
+  String get signInErrorTitle => 'تعذّر تسجيل الدخول بـ Google';
+
+  @override
+  String get guestErrorTitle => 'تعذّر بدء جلسة الضيف';
+
+  @override
+  String get providerDisabledBody => 'طريقة تسجيل الدخول هذه غير مفعّلة بعد.';
+
+  @override
+  String get legalNotice => 'بالمتابعة، أنت توافق على الشروط وسياسة الخصوصية.';
+
+  @override
+  String get homeWelcomeBack => 'أهلًا بعودتك';
+
+  @override
+  String get profileTitle => 'الملف الشخصي';
+
+  @override
+  String get settingsTooltip => 'الإعدادات';
+
+  @override
+  String get editNameTooltip => 'تعديل الاسم';
+
+  @override
+  String get changeAvatarTooltip => 'تغيير الصورة الرمزية';
+
+  @override
+  String get nameHelper =>
+      'من 3 إلى 16 حرفًا. أحرف وأرقام ومسافات. يظهر في لوحات المتصدرين.';
+
+  @override
+  String get nameInvalid => 'استخدم من 3 إلى 16 حرفًا أو رقمًا أو مسافة.';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get save => 'حفظ';
+
+  @override
+  String get statsTitle => 'الإحصاءات';
+
+  @override
+  String get statGamesPlayed => 'مباريات لُعبت';
+
+  @override
+  String get statWins => 'انتصارات';
+
+  @override
+  String get statBestScore => 'أفضل نتيجة';
+
+  @override
+  String get statsNote => 'تتحدّث الإحصاءات من المباريات عبر الإنترنت.';
+
+  @override
+  String get guestBannerTitle => 'تلعب كضيف';
+
+  @override
+  String get guestBannerBody => 'اربط حساب Google لتحتفظ بتقدّمك على أي جهاز.';
+
+  @override
+  String get linkGoogle => 'ربط حساب Google';
+
+  @override
+  String get linkSuccess => 'تم ربط حساب Google.';
+
+  @override
+  String get linkInUseTitle => 'حساب Google هذا مستخدم بالفعل';
+
+  @override
+  String get linkInUseBody =>
+      'إنه مرتبط بحساب آخر في مايند رش. هل تريد الانتقال إليه؟ سيُفقد تقدّمك كضيف على هذا الجهاز.';
+
+  @override
+  String get switchAccount => 'تبديل الحساب';
+
+  @override
+  String get avatarSheetTitle => 'اختر صورة رمزية';
+
+  @override
+  String get saveFailed => 'تعذّر الحفظ. تحقّق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get genericError => 'حدث خطأ ما. حاول مرة أخرى.';
+
+  @override
+  String get settingsTitle => 'الإعدادات';
+
+  @override
+  String get settingsGame => 'اللعبة';
+
+  @override
+  String get settingsGeneral => 'عام';
+
+  @override
+  String get settingsAccount => 'الحساب';
+
+  @override
+  String get soundEffects => 'المؤثرات الصوتية';
+
+  @override
+  String get music => 'الموسيقى';
+
+  @override
+  String get haptics => 'الاهتزاز';
+
+  @override
+  String get language => 'اللغة';
+
+  @override
+  String get languageSheetBody =>
+      'يتحوّل التطبيق كله إلى هذه اللغة واتجاه القراءة.';
+
+  @override
+  String get done => 'تم';
+
+  @override
+  String get privacy => 'الخصوصية';
+
+  @override
+  String get helpSupport => 'المساعدة والدعم';
+
+  @override
+  String get signedInWithGoogle => 'مسجّل الدخول بـ Google';
+
+  @override
+  String get guestAccount => 'حساب ضيف';
+
+  @override
+  String get signOut => 'تسجيل الخروج';
+
+  @override
+  String get deleteAccount => 'حذف الحساب';
+
+  @override
+  String get deleteTitle => 'حذف حسابك؟';
+
+  @override
+  String get deleteBody =>
+      'سيؤدي هذا إلى حذف ملفك ونقاط خبرتك وعملاتك وصورك الرمزية وسجلّك في لوحات المتصدرين نهائيًا. لا يمكن التراجع عن ذلك.';
+
+  @override
+  String get keepAccount => 'الإبقاء على حسابي';
+
+  @override
+  String get guestSignOutTitle => 'تسجيل الخروج من حساب الضيف؟';
+
+  @override
+  String get guestSignOutBody =>
+      'لا يمكن استعادة تقدّم الضيف بعد تسجيل الخروج. اربط حساب Google أولًا لتحتفظ به.';
+
+  @override
+  String versionLabel(String version) {
+    return 'مايند رش v$version';
+  }
+
+  @override
+  String get privacyWhatWeStore => 'ما نحفظه';
+
+  @override
+  String get privacyProfileTitle => 'ملفك الشخصي';
+
+  @override
+  String get privacyProfileBody =>
+      'الاسم والصورة الرمزية والمستوى. يظهر اسمك في لوحات المتصدرين وفي الغرف.';
+
+  @override
+  String get privacyActivityTitle => 'نشاط اللعب';
+
+  @override
+  String get privacyActivityBody =>
+      'النتائج ونقاط الخبرة والعملات، ليُحفظ تقدّمك.';
+
+  @override
+  String get privacyGoogleTitle => 'تسجيل الدخول بـ Google';
+
+  @override
+  String get privacyGoogleBody =>
+      'بريدك واسمك فقط إذا سجّلت الدخول بـ Google. الضيوف لا يشاركون أي شيء.';
+
+  @override
+  String get privacyDocuments => 'المستندات';
+
+  @override
+  String get privacyPolicy => 'سياسة الخصوصية';
+
+  @override
+  String get termsOfService => 'شروط الخدمة';
+
+  @override
+  String get privacyYourData => 'بياناتك';
+
+  @override
+  String get deleteAccountAndData => 'حذف الحساب والبيانات';
+
+  @override
+  String get helpCommon => 'أسئلة شائعة';
+
+  @override
+  String get faqRoomQ => 'كيف أنضم إلى غرفة صديقي؟';
+
+  @override
+  String get faqRoomA =>
+      'الغرف الخاصة قادمة في تحديث قريب. ستُدخل الرمز المكوّن من 6 خانات الذي يرسله صديقك.';
+
+  @override
+  String get faqCoinsQ => 'كيف أكسب العملات؟';
+
+  @override
+  String get faqCoinsA =>
+      'تأتي العملات من المباريات عبر الإنترنت والمكافآت اليومية، وهي قادمة في تحديث قريب.';
+
+  @override
+  String get faqOfflineQ => 'ماذا يحدث إذا انقطع الاتصال؟';
+
+  @override
+  String get faqOfflineA =>
+      'في المباراة، تستمر الجولة. إذا عدت قبل انتهاء الوقت، تُحتسب إجابتك.';
+
+  @override
+  String get faqProgressQ => 'تقدّمي مفقود';
+
+  @override
+  String get faqProgressA =>
+      'تقدّم الضيف يبقى على جهاز واحد. اربط حساب Google من الإعدادات لتحتفظ به في كل مكان.';
+
+  @override
+  String get stillNeedHelp => 'ما زلت بحاجة إلى مساعدة؟';
+
+  @override
+  String get helpReplyTime => 'يردّ فريقنا عادةً خلال يوم.';
+
+  @override
+  String get contactSupport => 'تواصل مع الدعم';
+
+  @override
+  String get onboardingTeaser => 'أيّ كوكب له أقصر يوم؟';
+
+  @override
+  String get linkShort => 'ربط';
 }

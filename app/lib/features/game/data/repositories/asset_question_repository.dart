@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:math';
 
 import 'package:flutter/services.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../core/errors/failure.dart';
 import '../../../../core/errors/result.dart';
@@ -129,5 +130,26 @@ class InMemoryBestScoreRepository implements BestScoreRepository {
   Future<void> save(String modeKey, int score) async {
     final current = _best[modeKey];
     if (current == null || score > current) _best[modeKey] = score;
+  }
+}
+
+/// Personal bests stored on the device. Local practice scores are not
+/// server-verified, so they stay local and never feed leaderboards.
+class PrefsBestScoreRepository implements BestScoreRepository {
+  PrefsBestScoreRepository(this._prefs);
+
+  final SharedPreferences _prefs;
+
+  static String _key(String modeKey) => 'best.$modeKey';
+
+  @override
+  Future<int?> best(String modeKey) async => _prefs.getInt(_key(modeKey));
+
+  @override
+  Future<void> save(String modeKey, int score) async {
+    final current = _prefs.getInt(_key(modeKey));
+    if (current == null || score > current) {
+      await _prefs.setInt(_key(modeKey), score);
+    }
   }
 }

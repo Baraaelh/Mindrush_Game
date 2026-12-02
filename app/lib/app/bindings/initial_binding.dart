@@ -3,37 +3,58 @@ import 'package:get/get.dart';
 import '../../core/clock/clock.dart';
 import '../../core/config/app_settings_controller.dart';
 import '../../core/events/domain_event.dart';
-import '../../features/game/data/repositories/asset_question_repository.dart';
-import '../../features/game/data/repositories/local_report_repository.dart';
+import '../../features/auth/domain/auth_repository.dart';
+import '../../features/auth/presentation/session_controller.dart';
 import '../../features/game/domain/repositories/question_repository.dart';
 import '../../features/game/domain/repositories/report_repository.dart';
 import '../../features/game/presentation/game_feedback_service.dart';
+import '../../features/profile/domain/profile_repository.dart';
+import '../app_services.dart';
 
 /// App-lifetime dependencies. This and the other Bindings are the only places
 /// that register objects with GetX; everything else receives dependencies
 /// through constructors (BRD 10.1).
-///
-/// Optional overrides let tests swap the clock and data sources.
 class InitialBinding extends Bindings {
-  InitialBinding({required this.settings, this.clock, this.questions});
+  InitialBinding({
+    required this.settings,
+    required this.services,
+    this.navigate = true,
+  });
 
   final AppSettingsController settings;
-  final Clock? clock;
-  final QuestionRepository? questions;
+  final AppServices services;
+
+  /// Tests can turn off session-driven navigation.
+  final bool navigate;
 
   @override
   void dependencies() {
     final events = EventBus();
     Get
       ..put<AppSettingsController>(settings, permanent: true)
-      ..put<Clock>(clock ?? ServerSyncedClock(), permanent: true)
+      ..put<AppServices>(services, permanent: true)
+      ..put<Clock>(services.clock, permanent: true)
       ..put<EventBus>(events, permanent: true)
-      ..put<QuestionRepository>(
-        questions ?? AssetQuestionRepository(),
+      ..put<AuthRepository>(services.auth, permanent: true)
+      ..put<ProfileRepository>(services.profiles, permanent: true)
+      ..put<QuestionRepository>(services.questions, permanent: true)
+      ..put<BestScoreRepository>(services.bestScores, permanent: true)
+      ..put<ReportRepository>(services.reports, permanent: true)
+      ..put<GameFeedbackService>(
+        GameFeedbackService(
+          events,
+          hapticsEnabled: () => settings.hapticsEnabled.value,
+        ),
         permanent: true,
       )
-      ..put<BestScoreRepository>(InMemoryBestScoreRepository(), permanent: true)
-      ..put<ReportRepository>(LocalReportRepository(), permanent: true)
-      ..put<GameFeedbackService>(GameFeedbackService(events), permanent: true);
+      ..put<SessionController>(
+        SessionController(
+          auth: services.auth,
+          profiles: services.profiles,
+          settings: settings,
+          navigate: navigate,
+        ),
+        permanent: true,
+      );
   }
 }

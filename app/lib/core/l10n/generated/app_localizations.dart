@@ -859,6 +859,528 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Q{number}'**
   String questionShort(int number);
+
+  /// No description provided for @splashTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Think fast. Win faster.'**
+  String get splashTagline;
+
+  /// No description provided for @splashLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading…'**
+  String get splashLoading;
+
+  /// No description provided for @splashErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your profile'**
+  String get splashErrorTitle;
+
+  /// No description provided for @connectionErrorBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get connectionErrorBody;
+
+  /// No description provided for @onboardingHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast trivia battles.\n15 seconds to prove it.'**
+  String get onboardingHeadline;
+
+  /// No description provided for @onboardingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Play solo or challenge friends with a room code.'**
+  String get onboardingBody;
+
+  /// No description provided for @playAsGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Play as Guest'**
+  String get playAsGuest;
+
+  /// No description provided for @continueWithGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get continueWithGoogle;
+
+  /// No description provided for @connectingGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting to Google…'**
+  String get connectingGoogle;
+
+  /// No description provided for @signInCancelledTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in cancelled'**
+  String get signInCancelledTitle;
+
+  /// No description provided for @signInCancelledBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No problem. Try again, or play as a guest and sign in later.'**
+  String get signInCancelledBody;
+
+  /// No description provided for @signInErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t sign in with Google'**
+  String get signInErrorTitle;
+
+  /// No description provided for @guestErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t start a guest session'**
+  String get guestErrorTitle;
+
+  /// No description provided for @providerDisabledBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This sign-in method isn\'t enabled yet.'**
+  String get providerDisabledBody;
+
+  /// No description provided for @legalNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'By continuing you agree to the Terms and Privacy Policy.'**
+  String get legalNotice;
+
+  /// No description provided for @homeWelcomeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get homeWelcomeBack;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profileTitle;
+
+  /// No description provided for @settingsTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTooltip;
+
+  /// No description provided for @editNameTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit nickname'**
+  String get editNameTooltip;
+
+  /// No description provided for @changeAvatarTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Change avatar'**
+  String get changeAvatarTooltip;
+
+  /// No description provided for @nameHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'3–16 characters. Letters, numbers and spaces. Shown on leaderboards.'**
+  String get nameHelper;
+
+  /// No description provided for @nameInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Use 3–16 letters, numbers or spaces.'**
+  String get nameInvalid;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @statsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stats'**
+  String get statsTitle;
+
+  /// No description provided for @statGamesPlayed.
+  ///
+  /// In en, this message translates to:
+  /// **'Games played'**
+  String get statGamesPlayed;
+
+  /// No description provided for @statWins.
+  ///
+  /// In en, this message translates to:
+  /// **'Wins'**
+  String get statWins;
+
+  /// No description provided for @statBestScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Best score'**
+  String get statBestScore;
+
+  /// No description provided for @statsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Stats update from online matches.'**
+  String get statsNote;
+
+  /// No description provided for @guestBannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Playing as a guest'**
+  String get guestBannerTitle;
+
+  /// No description provided for @guestBannerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Link a Google account to keep your progress on any device.'**
+  String get guestBannerBody;
+
+  /// No description provided for @linkGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Link Google account'**
+  String get linkGoogle;
+
+  /// No description provided for @linkSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Google account linked.'**
+  String get linkSuccess;
+
+  /// No description provided for @linkInUseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This Google account is already used'**
+  String get linkInUseTitle;
+
+  /// No description provided for @linkInUseBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It belongs to another MindRush account. Switch to it? Your guest progress on this device will be lost.'**
+  String get linkInUseBody;
+
+  /// No description provided for @switchAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch account'**
+  String get switchAccount;
+
+  /// No description provided for @avatarSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an avatar'**
+  String get avatarSheetTitle;
+
+  /// No description provided for @saveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save. Check your connection and try again.'**
+  String get saveFailed;
+
+  /// No description provided for @genericError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get genericError;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Game'**
+  String get settingsGame;
+
+  /// No description provided for @settingsGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get settingsGeneral;
+
+  /// No description provided for @settingsAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get settingsAccount;
+
+  /// No description provided for @soundEffects.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound effects'**
+  String get soundEffects;
+
+  /// No description provided for @music.
+  ///
+  /// In en, this message translates to:
+  /// **'Music'**
+  String get music;
+
+  /// No description provided for @haptics.
+  ///
+  /// In en, this message translates to:
+  /// **'Haptics'**
+  String get haptics;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// No description provided for @languageSheetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The whole app switches to this language and reading direction.'**
+  String get languageSheetBody;
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// No description provided for @privacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get privacy;
+
+  /// No description provided for @helpSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Help & support'**
+  String get helpSupport;
+
+  /// No description provided for @signedInWithGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in with Google'**
+  String get signedInWithGoogle;
+
+  /// No description provided for @guestAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest account'**
+  String get guestAccount;
+
+  /// No description provided for @signOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get signOut;
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get deleteAccount;
+
+  /// No description provided for @deleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account?'**
+  String get deleteTitle;
+
+  /// No description provided for @deleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently removes your profile, XP, coins, avatars and leaderboard history. It can\'t be undone.'**
+  String get deleteBody;
+
+  /// No description provided for @keepAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep my account'**
+  String get keepAccount;
+
+  /// No description provided for @guestSignOutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out of the guest account?'**
+  String get guestSignOutTitle;
+
+  /// No description provided for @guestSignOutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest progress can\'t be recovered after signing out. Link Google first to keep it.'**
+  String get guestSignOutBody;
+
+  /// No description provided for @versionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'MindRush v{version}'**
+  String versionLabel(String version);
+
+  /// No description provided for @privacyWhatWeStore.
+  ///
+  /// In en, this message translates to:
+  /// **'What we store'**
+  String get privacyWhatWeStore;
+
+  /// No description provided for @privacyProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile'**
+  String get privacyProfileTitle;
+
+  /// No description provided for @privacyProfileBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nickname, avatar and level. Your nickname is shown on leaderboards and in rooms.'**
+  String get privacyProfileBody;
+
+  /// No description provided for @privacyActivityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Game activity'**
+  String get privacyActivityTitle;
+
+  /// No description provided for @privacyActivityBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Scores, XP and coins, so your progress is saved.'**
+  String get privacyActivityBody;
+
+  /// No description provided for @privacyGoogleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Google sign-in'**
+  String get privacyGoogleTitle;
+
+  /// No description provided for @privacyGoogleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Only your email and name, if you sign in with Google. Guests share none.'**
+  String get privacyGoogleBody;
+
+  /// No description provided for @privacyDocuments.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents'**
+  String get privacyDocuments;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get privacyPolicy;
+
+  /// No description provided for @termsOfService.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Service'**
+  String get termsOfService;
+
+  /// No description provided for @privacyYourData.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data'**
+  String get privacyYourData;
+
+  /// No description provided for @deleteAccountAndData.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account and data'**
+  String get deleteAccountAndData;
+
+  /// No description provided for @helpCommon.
+  ///
+  /// In en, this message translates to:
+  /// **'Common questions'**
+  String get helpCommon;
+
+  /// No description provided for @faqRoomQ.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I join a friend\'s room?'**
+  String get faqRoomQ;
+
+  /// No description provided for @faqRoomA.
+  ///
+  /// In en, this message translates to:
+  /// **'Private rooms arrive in a coming update. You\'ll enter the 6-character code your friend shares.'**
+  String get faqRoomA;
+
+  /// No description provided for @faqCoinsQ.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I earn coins?'**
+  String get faqCoinsQ;
+
+  /// No description provided for @faqCoinsA.
+  ///
+  /// In en, this message translates to:
+  /// **'Coins come from online matches and daily rewards, arriving in a coming update.'**
+  String get faqCoinsA;
+
+  /// No description provided for @faqOfflineQ.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens if I lose connection?'**
+  String get faqOfflineQ;
+
+  /// No description provided for @faqOfflineA.
+  ///
+  /// In en, this message translates to:
+  /// **'In a match, the round keeps going. If you\'re back before time\'s up, your answer still counts.'**
+  String get faqOfflineA;
+
+  /// No description provided for @faqProgressQ.
+  ///
+  /// In en, this message translates to:
+  /// **'My progress is missing'**
+  String get faqProgressQ;
+
+  /// No description provided for @faqProgressA.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest progress stays on one device. Link a Google account from Settings to keep it everywhere.'**
+  String get faqProgressA;
+
+  /// No description provided for @stillNeedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Still need help?'**
+  String get stillNeedHelp;
+
+  /// No description provided for @helpReplyTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Our team usually replies within a day.'**
+  String get helpReplyTime;
+
+  /// No description provided for @contactSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact support'**
+  String get contactSupport;
+
+  /// No description provided for @onboardingTeaser.
+  ///
+  /// In en, this message translates to:
+  /// **'Which planet has the shortest day?'**
+  String get onboardingTeaser;
+
+  /// No description provided for @linkShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Link'**
+  String get linkShort;
 }
 
 class _AppLocalizationsDelegate

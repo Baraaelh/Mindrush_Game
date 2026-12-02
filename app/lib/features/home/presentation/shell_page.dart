@@ -6,6 +6,7 @@ import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/ui/material.dart';
 import '../../../shared/widgets/mr_button.dart';
+import '../../profile/presentation/profile_page.dart';
 import 'home_page.dart';
 import 'shell_controller.dart';
 
@@ -30,7 +31,7 @@ class ShellPage extends GetView<ShellController> {
             children: [
               const HomePage(),
               _PlaceholderTab(title: tabs[1].$1),
-              _PlaceholderTab(title: tabs[2].$1),
+              const ProfilePage(),
             ],
           ),
         ),
