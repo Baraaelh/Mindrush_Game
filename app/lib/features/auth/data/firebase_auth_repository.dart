@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:firebase_auth/firebase_auth.dart' as fb;
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:google_sign_in/google_sign_in.dart';
 
 import '../../../core/errors/failure.dart';
@@ -9,14 +10,30 @@ import '../domain/app_user.dart';
 import '../domain/auth_repository.dart';
 
 /// Firebase Authentication with anonymous (guest) and Google sign-in.
+///
+/// Mobile uses the google_sign_in plugin (native account picker). The web
+/// uses Firebase's Google popup instead: google_sign_in's `authenticate()`
+/// is not available on the web, and the popup needs no extra OAuth setup.
 class FirebaseAuthRepository implements AuthRepository {
-  FirebaseAuthRepository({fb.FirebaseAuth? auth, GoogleSignIn? google})
-    : _auth = auth ?? fb.FirebaseAuth.instance,
-      _google = google ?? GoogleSignIn.instance;
+  FirebaseAuthRepository({
+    fb.FirebaseAuth? auth,
+    GoogleSignIn? google,
+    bool? isWeb,
+  }) : _auth = auth ?? fb.FirebaseAuth.instance,
+       _googleOverride = google,
+       _isWeb = isWeb ?? kIsWeb;
 
   final fb.FirebaseAuth _auth;
-  final GoogleSignIn _google;
+  final GoogleSignIn? _googleOverride;
+  final bool _isWeb;
   Future<void>? _googleInit;
+
+  // Resolved lazily: the plugin is never touched on the web.
+  GoogleSignIn get _google => _googleOverride ?? GoogleSignIn.instance;
+
+  static fb.GoogleAuthProvider get _webProvider =>
+      fb.GoogleAuthProvider()
+        ..setCustomParameters({'prompt': 'select_account'});
 
   @override
   Stream<AppUser?> authStateChanges() => _auth.userChanges().map(_map);
@@ -32,8 +49,9 @@ class FirebaseAuthRepository implements AuthRepository {
 
   @override
   Future<Result<AppUser>> signInWithGoogle() => _run(() async {
-    final credential = await _googleCredential();
-    final cred = await _auth.signInWithCredential(credential);
+    final cred = _isWeb
+        ? await _auth.signInWithPopup(_webProvider)
+        : await _auth.signInWithCredential(await _googleCredential());
     return _map(cred.user)!;
   });
 
@@ -41,15 +59,16 @@ class FirebaseAuthRepository implements AuthRepository {
   Future<Result<AppUser>> linkGoogle() => _run(() async {
     final user = _auth.currentUser;
     if (user == null) throw fb.FirebaseAuthException(code: 'no-current-user');
-    final credential = await _googleCredential();
-    final cred = await user.linkWithCredential(credential);
+    final cred = _isWeb
+        ? await user.linkWithPopup(_webProvider)
+        : await user.linkWithCredential(await _googleCredential());
     await cred.user?.reload();
     return _map(_auth.currentUser ?? cred.user)!;
   });
 
   @override
   Future<Result<void>> signOut() => _run(() async {
-    if (_isGoogle(_auth.currentUser)) {
+    if (!_isWeb && _isGoogle(_auth.currentUser)) {
       await _ensureGoogle();
       await _google.signOut();
     }
@@ -65,10 +84,14 @@ class FirebaseAuthRepository implements AuthRepository {
     } on fb.FirebaseAuthException catch (e) {
       if (e.code != 'requires-recent-login' || !_isGoogle(user)) rethrow;
       // Google accounts can confirm again in place, then retry.
-      await user.reauthenticateWithCredential(await _googleCredential());
+      if (_isWeb) {
+        await user.reauthenticateWithPopup(_webProvider);
+      } else {
+        await user.reauthenticateWithCredential(await _googleCredential());
+      }
       await user.delete();
     }
-    if (_isGoogle(user)) await _google.signOut();
+    if (!_isWeb && _isGoogle(user)) await _google.signOut();
   });
 
   Future<void> _ensureGoogle() => _googleInit ??= _google.initialize();
@@ -117,6 +140,15 @@ class FirebaseAuthRepository implements AuthRepository {
     } on fb.FirebaseAuthException catch (e, st) {
       return switch (e.code) {
         'network-request-failed' => const Err(NetworkFailure()),
+        // Web popup closed or replaced by the user.
+        'popup-closed-by-user' ||
+        'cancelled-popup-request' ||
+        'user-cancelled' => const Err(
+          RejectedFailure(AuthErrorCodes.cancelled),
+        ),
+        'popup-blocked' => const Err(
+          RejectedFailure(AuthErrorCodes.popupBlocked),
+        ),
         'credential-already-in-use' ||
         'email-already-in-use' ||
         'account-exists-with-different-credential' => const Err(

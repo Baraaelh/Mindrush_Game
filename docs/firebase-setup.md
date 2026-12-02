@@ -48,7 +48,7 @@ cd app
 ```
 
 ```bash
-flutterfire configure --project=mindrush-dev --platforms=android,ios
+flutterfire configure --project=mindrush-dev --platforms=android,ios,web
 ```
 
 This generates and edits:
@@ -56,6 +56,7 @@ This generates and edits:
 - `app/lib/firebase_options.dart` (replaces the placeholder)
 - `app/android/app/google-services.json`
 - `app/ios/Runner/GoogleService-Info.plist`
+- a Firebase **web app** registration (its config goes into `firebase_options.dart`)
 - the Android Gradle files (adds the Google services plugin)
 
 These files hold client configuration, not secrets, and are meant to be committed (BRD 15). Access is protected by the security rules and, later, App Check.
@@ -85,6 +86,16 @@ Open `app/ios/Runner/GoogleService-Info.plist`, copy the value of `REVERSED_CLIE
   </dict>
 </array>
 ```
+
+### Web
+
+Nothing extra is needed for local testing: Google sign-in on the web uses Firebase's popup, and `localhost` is an authorized domain by default.
+
+```bash
+cd app && flutter run -d chrome
+```
+
+If the browser blocks the sign-in popup, the app says so; allow pop-ups for the site. When the web app is hosted on a real domain, add that domain under **Authentication → Settings → Authorized domains**.
 
 ## 6. Deploy the security rules
 

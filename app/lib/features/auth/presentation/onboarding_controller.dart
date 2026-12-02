@@ -13,6 +13,7 @@ enum OnboardingNotice {
   googleFailed,
   guestFailed,
   providerDisabled,
+  popupBlocked,
 }
 
 /// Sign-in buttons. On success SessionController takes over and navigates.
@@ -47,6 +48,8 @@ class OnboardingController extends GetxController {
       notice.value = switch (failure) {
         RejectedFailure(code: AuthErrorCodes.cancelled) =>
           OnboardingNotice.googleCancelled,
+        RejectedFailure(code: AuthErrorCodes.popupBlocked) =>
+          OnboardingNotice.popupBlocked,
         _ when _isDisabled(failure) => OnboardingNotice.providerDisabled,
         _ => OnboardingNotice.googleFailed,
       };

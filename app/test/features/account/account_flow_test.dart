@@ -65,6 +65,14 @@ void main() {
     expect(find.byType(HomePage), findsOneWidget);
   });
 
+  testWidgets('blocked popup (web) explains what to do', (t) async {
+    final (auth, _) = await launch(t);
+    auth.nextFailure = const RejectedFailure(AuthErrorCodes.popupBlocked);
+    await t.tap(find.text('Continue with Google'));
+    await settle(t);
+    expect(find.text('Sign-in window blocked'), findsOneWidget);
+  });
+
   testWidgets('edit nickname validates and saves', (t) async {
     final (_, profiles) = await launch(t, signedIn: true);
     await t.tap(find.text('Profile'));

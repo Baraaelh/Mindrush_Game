@@ -75,6 +75,11 @@ class OnboardingPage extends GetView<OnboardingController> {
                         body: l10n.connectionErrorBody,
                         tone: InlineMessageTone.error,
                       ),
+                      OnboardingNotice.popupBlocked => InlineMessage(
+                        title: l10n.popupBlockedTitle,
+                        body: l10n.popupBlockedBody,
+                        tone: InlineMessageTone.error,
+                      ),
                       OnboardingNotice.providerDisabled => InlineMessage(
                         title: l10n.signInErrorTitle,
                         body: l10n.providerDisabledBody,
