@@ -28,12 +28,19 @@ class GamePage extends GetView<GameController> {
     final l10n = context.l10n;
     final c = context.mrColors;
     final t = context.mrText;
+    final multiplayer = controller.multiplayer;
     final leave = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: c.surface100,
-        title: Text(l10n.quitTitle, style: t.titleMd.copyWith(color: c.ink)),
-        content: Text(l10n.quitBody, style: t.body.copyWith(color: c.inkMuted)),
+        title: Text(
+          multiplayer ? l10n.leaveMatchTitle : l10n.quitTitle,
+          style: t.titleMd.copyWith(color: c.ink),
+        ),
+        content: Text(
+          multiplayer ? l10n.leaveMatchBody : l10n.quitBody,
+          style: t.body.copyWith(color: c.inkMuted),
+        ),
         actionsAlignment: MainAxisAlignment.end,
         actions: [
           MrButton(
@@ -50,7 +57,7 @@ class GamePage extends GetView<GameController> {
         ],
       ),
     );
-    if (leave ?? false) Get.back<void>();
+    if (leave ?? false) await controller.quit();
   }
 
   @override
@@ -191,7 +198,7 @@ class _GameplayView extends GetView<GameController> {
                     AnswerOption(
                       keyLabel: keys[i],
                       text: q.options[i],
-                      state: _answerState(i, reveal),
+                      state: _answerState(i, reveal, s),
                       onTap: () => controller.select(i),
                     ),
                     const SizedBox(height: MrSpace.s3),
@@ -202,7 +209,10 @@ class _GameplayView extends GetView<GameController> {
           ),
           Padding(
             padding: const EdgeInsetsDirectional.only(start: MrSpace.s1),
-            child: reveal == null
+            child:
+                reveal == null && s is QuestionActive && s.selectedIndex != null
+                ? _LockedFooter(state: s)
+                : reveal == null
                 ? Padding(
                     padding: const EdgeInsetsDirectional.symmetric(
                       vertical: MrSpace.s4,
@@ -220,8 +230,14 @@ class _GameplayView extends GetView<GameController> {
     );
   }
 
-  static AnswerState _answerState(int i, Reveal? r) {
-    if (r == null) return AnswerState.idle;
+  static AnswerState _answerState(int i, Reveal? r, MatchState s) {
+    if (r == null) {
+      if (s is QuestionActive && s.selectedIndex != null) {
+        if (i != s.selectedIndex) return AnswerState.disabled;
+        return s.pendingSend ? AnswerState.pending : AnswerState.selected;
+      }
+      return AnswerState.idle;
+    }
     if (i == r.correctIndex) {
       return r.selectedIndex == i
           ? AnswerState.correct
@@ -229,6 +245,69 @@ class _GameplayView extends GetView<GameController> {
     }
     if (i == r.selectedIndex) return AnswerState.incorrect;
     return AnswerState.disabled;
+  }
+}
+
+/// Multiplayer: answer sent (or pending), waiting for the others.
+class _LockedFooter extends StatelessWidget {
+  const _LockedFooter({required this.state});
+
+  final QuestionActive state;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final c = context.mrColors;
+    final t = context.mrText;
+    final pending = state.pendingSend;
+    final progress = state.playerCount == null
+        ? null
+        : l10n.answeredOfPlayers(state.answeredCount ?? 0, state.playerCount!);
+    return Padding(
+      padding: const EdgeInsetsDirectional.symmetric(vertical: MrSpace.s3),
+      child: Container(
+        padding: const EdgeInsetsDirectional.all(MrSpace.s4),
+        decoration: BoxDecoration(
+          color: c.surface200,
+          borderRadius: BorderRadius.circular(MrRadius.lg),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                color: c.primaryTint,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                pending ? Icons.schedule_rounded : Icons.lock_outline_rounded,
+                color: c.primary300,
+                size: 20,
+              ),
+            ),
+            const SizedBox(width: MrSpace.s3),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.answerLockedTitle,
+                    style: t.titleMd.copyWith(color: c.ink),
+                  ),
+                  Text(
+                    pending
+                        ? l10n.sendingAnswer
+                        : [l10n.waitingOthers, ?progress].join(' · '),
+                    style: t.caption.copyWith(color: c.inkMuted),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
 

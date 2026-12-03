@@ -63,6 +63,25 @@ service cloud.firestore {
       allow delete: if isOwner(uid);
     }
 
+    // Multiplayer rooms (M4). Every write goes through Cloud Functions;
+    // clients can only read rooms they are in. Answer keys (private/),
+    // submitted answers (answers/) and code lookups (roomCodes/) stay
+    // server-only, so nobody can see the correct answer before the reveal.
+    function isRoomMember(roomId) {
+      return signedIn()
+        && exists(/databases/$(database)/documents/rooms/$(roomId)/members/$(request.auth.uid));
+    }
+
+    match /rooms/{roomId} {
+      allow read: if isRoomMember(roomId);
+      allow write: if false;
+
+      match /members/{uid} {
+        allow read: if isRoomMember(roomId);
+        allow write: if false;
+      }
+    }
+
     // Everything else is closed until a milestone opens it explicitly.
     match /{document=**} {
       allow read, write: if false;

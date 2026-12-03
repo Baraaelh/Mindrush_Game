@@ -11,7 +11,10 @@ import 'package:mindrush/features/game/data/repositories/local_report_repository
 import 'package:mindrush/features/game/domain/repositories/question_repository.dart';
 import 'package:mindrush/features/profile/domain/player_profile.dart';
 import 'package:mindrush/features/profile/domain/profile_repository.dart';
+import 'package:mindrush/features/rooms/domain/rooms_repository.dart';
 import 'package:mindrush/shared/widgets/mr_avatar.dart';
+
+import 'fake_rooms.dart';
 
 /// Scriptable auth: set [nextResult] to make the next sign-in fail.
 class FakeAuthRepository implements AuthRepository {
@@ -188,14 +191,24 @@ AppServices fakeServices({
   InMemoryProfileRepository? profiles,
   QuestionRepository? questions,
   Clock? clock,
-}) => AppServices(
-  auth: auth ?? FakeAuthRepository(),
-  profiles: profiles ?? InMemoryProfileRepository(),
-  questions: questions ?? AssetQuestionRepository(),
-  bestScores: InMemoryBestScoreRepository(),
-  reports: LocalReportRepository(),
-  clock: clock ?? FakeClock(DateTime.utc(2026)),
-  appVersion: '1.0.0',
-);
+  RoomsRepository? rooms,
+}) {
+  final c = clock ?? FakeClock(DateTime.utc(2026));
+  return AppServices(
+    auth: auth ?? FakeAuthRepository(),
+    profiles: profiles ?? InMemoryProfileRepository(),
+    questions: questions ?? AssetQuestionRepository(),
+    bestScores: InMemoryBestScoreRepository(),
+    reports: LocalReportRepository(),
+    clock: c,
+    rooms:
+        rooms ??
+        FakeRoomsRepository(
+          clock: c is FakeClock ? c : FakeClock(DateTime.utc(2026)),
+          myUid: auth?.currentUser?.uid ?? 'me',
+        ),
+    appVersion: '1.0.0',
+  );
+}
 
 const signedInGuest = AppUser(uid: 'guest-x', provider: AuthProvider.anonymous);

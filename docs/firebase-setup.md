@@ -131,6 +131,52 @@ cd firebase/rules-tests && npm install
 npm test
 ```
 
+## Multiplayer rooms (M4): Cloud Functions
+
+Rooms run on Cloud Functions in `functions/` (TypeScript). The server owns phases, deadlines, answer keys and scores; the app only listens and sends answers.
+
+### Try rooms locally first (free, no Blaze needed)
+
+Requires Node.js 22 and Java 11 or newer.
+
+```bash
+cd functions && npm install && npm run build
+```
+
+From the repository root, start the emulators:
+
+```bash
+firebase emulators:start --only auth,firestore,functions
+```
+
+In another terminal, run the app against them. On Chrome:
+
+```bash
+cd app && flutter run -d chrome --dart-define=USE_EMULATORS=true
+```
+
+On an Android emulator, add `--dart-define=EMULATOR_HOST=10.0.2.2`. Open two browser windows (or Chrome and the Android emulator) to play against yourself. Emulator accounts and data are separate from the real project and reset when the emulators stop.
+
+### Deploy to the real project
+
+1. **Upgrade to Blaze.** Firebase console → the plan badge at the bottom left (**Spark**) → **Upgrade** → **Blaze**. Add a budget alert (for example 5 USD) when asked. Development traffic normally stays inside the free tier.
+2. **Check the region.** `functions/src/config.ts` (`REGION`) and `app/lib/core/config/backend_config.dart` (`functionsRegion`) are both `europe-west1`. If your Firestore database is elsewhere (Firestore → the location shown at the top), set both to the nearest Cloud Functions region and keep them identical.
+3. **Deploy functions and rules** from the repository root:
+
+```bash
+firebase deploy --only functions,firestore:rules
+```
+
+The first deploy enables the required Google Cloud APIs and can take a few minutes. `submitAnswer` and `advanceRound` keep one warm instance each (`minInstances: 1`) so answers are fast; this has a small monthly cost. Set `warm: false` in `functions/src/index.ts` to turn it off while testing.
+
+### Backend tests
+
+```bash
+cd functions && npm test
+```
+
+Unit tests run in Node; integration tests start the Auth, Firestore and Functions emulators and play real matches with shortened timers.
+
 ## Cost note
 
-Everything in M3 fits in the free Spark plan. Milestone M4 (multiplayer) needs Cloud Functions, which require the pay-as-you-go **Blaze** plan; set a budget alert when you upgrade.
+M3 fits in the free Spark plan. Deploying the M4 Cloud Functions requires the pay-as-you-go **Blaze** plan (local emulator testing does not); set a budget alert when you upgrade.

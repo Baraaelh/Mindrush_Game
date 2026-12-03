@@ -851,7 +851,7 @@ abstract class AppLocalizations {
   /// No description provided for @practiceNote.
   ///
   /// In en, this message translates to:
-  /// **'XP and coins arrive with accounts in a later update.'**
+  /// **'XP and coins arrive in a later update.'**
   String get practiceNote;
 
   /// No description provided for @questionShort.
@@ -1393,6 +1393,444 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Allow pop-ups for this site in your browser, then try again.'**
   String get popupBlockedBody;
+
+  /// No description provided for @privateRoomSheetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Play with friends using a short room code.'**
+  String get privateRoomSheetBody;
+
+  /// No description provided for @createRoomTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Room'**
+  String get createRoomTitle;
+
+  /// No description provided for @createRoomSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the rules, get a code, invite friends'**
+  String get createRoomSubtitle;
+
+  /// No description provided for @joinRoomTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Join Room'**
+  String get joinRoomTitle;
+
+  /// No description provided for @joinRoomSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-character code from a friend'**
+  String get joinRoomSubtitle;
+
+  /// No description provided for @roomSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Room settings'**
+  String get roomSettingsTitle;
+
+  /// No description provided for @roomSettingsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re the host. You can start the match once at least one friend is ready.'**
+  String get roomSettingsBody;
+
+  /// No description provided for @numberOfQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of questions'**
+  String get numberOfQuestions;
+
+  /// No description provided for @secondsEach.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds} seconds each'**
+  String secondsEach(int seconds);
+
+  /// No description provided for @categoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get categoryLabel;
+
+  /// No description provided for @categoryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'One category or a mix'**
+  String get categoryHint;
+
+  /// No description provided for @maxPlayers.
+  ///
+  /// In en, this message translates to:
+  /// **'Max players'**
+  String get maxPlayers;
+
+  /// No description provided for @maxPlayersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{min} to {max}, including you'**
+  String maxPlayersHint(int min, int max);
+
+  /// No description provided for @createRoomButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Create room'**
+  String get createRoomButton;
+
+  /// No description provided for @decrease.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease'**
+  String get decrease;
+
+  /// No description provided for @increase.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase'**
+  String get increase;
+
+  /// No description provided for @roomCreatedOverline.
+  ///
+  /// In en, this message translates to:
+  /// **'Room created'**
+  String get roomCreatedOverline;
+
+  /// No description provided for @inviteFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite your friends'**
+  String get inviteFriends;
+
+  /// No description provided for @inviteFriendsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Share this code. Friends enter it under Join Room.'**
+  String get inviteFriendsBody;
+
+  /// No description provided for @questionsChip.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} questions'**
+  String questionsChip(int count);
+
+  /// No description provided for @upToPlayers.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {count} players'**
+  String upToPlayers(int count);
+
+  /// No description provided for @codeValidity.
+  ///
+  /// In en, this message translates to:
+  /// **'Works until the match starts or the room closes.'**
+  String get codeValidity;
+
+  /// No description provided for @copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get copy;
+
+  /// No description provided for @share.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get share;
+
+  /// No description provided for @codeCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Code copied'**
+  String get codeCopied;
+
+  /// No description provided for @goToLobby.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to lobby'**
+  String get goToLobby;
+
+  /// No description provided for @shareMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Join my MindRush room! Code: {code}'**
+  String shareMessage(String code);
+
+  /// No description provided for @enterRoomCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter room code'**
+  String get enterRoomCode;
+
+  /// No description provided for @enterRoomCodeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your friend for the 6-character code.'**
+  String get enterRoomCodeBody;
+
+  /// No description provided for @roomCodeField.
+  ///
+  /// In en, this message translates to:
+  /// **'Room code'**
+  String get roomCodeField;
+
+  /// No description provided for @joinButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Join room'**
+  String get joinButton;
+
+  /// No description provided for @joining.
+  ///
+  /// In en, this message translates to:
+  /// **'Joining…'**
+  String get joining;
+
+  /// No description provided for @errNotFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No room found with this code'**
+  String get errNotFoundTitle;
+
+  /// No description provided for @errNotFoundBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the code with your friend and try again.'**
+  String get errNotFoundBody;
+
+  /// No description provided for @errFullTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This room is full'**
+  String get errFullTitle;
+
+  /// No description provided for @errFullBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All spots are taken. Ask the host to make space, or start your own room.'**
+  String get errFullBody;
+
+  /// No description provided for @errExpiredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This room has expired'**
+  String get errExpiredTitle;
+
+  /// No description provided for @errExpiredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The host closed it or it was inactive too long. Ask your friend for a new code.'**
+  String get errExpiredBody;
+
+  /// No description provided for @errStartedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This match has already started'**
+  String get errStartedTitle;
+
+  /// No description provided for @errStartedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Players can\'t join mid-match. Ask the host to invite you to the rematch, or create your own room.'**
+  String get errStartedBody;
+
+  /// No description provided for @lobbyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lobby'**
+  String get lobbyTitle;
+
+  /// No description provided for @roomCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Room code'**
+  String get roomCodeLabel;
+
+  /// No description provided for @playersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Players'**
+  String get playersTitle;
+
+  /// No description provided for @hostBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Host'**
+  String get hostBadge;
+
+  /// No description provided for @ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get ready;
+
+  /// No description provided for @notReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Not ready'**
+  String get notReady;
+
+  /// No description provided for @waitingForPlayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for a player…'**
+  String get waitingForPlayer;
+
+  /// No description provided for @startMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Start match'**
+  String get startMatch;
+
+  /// No description provided for @imReady.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m ready'**
+  String get imReady;
+
+  /// No description provided for @cancelReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Not ready'**
+  String get cancelReady;
+
+  /// No description provided for @leaveRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave room'**
+  String get leaveRoom;
+
+  /// No description provided for @waitingForReady.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Waiting for 1 player to get ready} other{Waiting for {count} players to get ready}}'**
+  String waitingForReady(int count);
+
+  /// No description provided for @needOneFriend.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite at least one friend to start'**
+  String get needOneFriend;
+
+  /// No description provided for @everyoneReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone\'s ready · {count}/{max}'**
+  String everyoneReady(int count, int max);
+
+  /// No description provided for @hostStartsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The match starts when the host taps Start'**
+  String get hostStartsHint;
+
+  /// No description provided for @waitingForHost.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for {name} to start…'**
+  String waitingForHost(String name);
+
+  /// No description provided for @answerLockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer locked'**
+  String get answerLockedTitle;
+
+  /// No description provided for @waitingOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the other players…'**
+  String get waitingOthers;
+
+  /// No description provided for @answeredOfPlayers.
+  ///
+  /// In en, this message translates to:
+  /// **'{answered} of {total} answered'**
+  String answeredOfPlayers(int answered, int total);
+
+  /// No description provided for @gotItRight.
+  ///
+  /// In en, this message translates to:
+  /// **'{correct} of {total} got it right'**
+  String gotItRight(int correct, int total);
+
+  /// No description provided for @sendingAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer will send as soon as you\'re back'**
+  String get sendingAnswer;
+
+  /// No description provided for @leaveMatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the match?'**
+  String get leaveMatchTitle;
+
+  /// No description provided for @leaveMatchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll leave the room. The others keep playing.'**
+  String get leaveMatchBody;
+
+  /// No description provided for @matchResultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Match Results'**
+  String get matchResultsTitle;
+
+  /// No description provided for @playersCountChip.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} players'**
+  String playersCountChip(int count);
+
+  /// No description provided for @yourResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Your result'**
+  String get yourResult;
+
+  /// No description provided for @rankOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{rank} of {total}'**
+  String rankOf(String rank, int total);
+
+  /// No description provided for @correctOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{correct} / {total} correct'**
+  String correctOf(int correct, int total);
+
+  /// No description provided for @rematch.
+  ///
+  /// In en, this message translates to:
+  /// **'Rematch'**
+  String get rematch;
+
+  /// No description provided for @rematchWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the host to start a rematch…'**
+  String get rematchWaiting;
+
+  /// No description provided for @roomGoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Room no longer available'**
+  String get roomGoneTitle;
+
+  /// No description provided for @roomGoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The room was closed. You can join another room or play solo.'**
+  String get roomGoneBody;
+
+  /// No description provided for @backToHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Home'**
+  String get backToHome;
 }
 
 class _AppLocalizationsDelegate

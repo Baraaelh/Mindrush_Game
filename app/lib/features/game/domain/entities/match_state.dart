@@ -1,4 +1,5 @@
 import 'game_config.dart';
+import 'match_standing.dart';
 import 'question.dart';
 import 'solo_result.dart';
 
@@ -40,7 +41,21 @@ final class QuestionActive extends MatchState {
     required this.deadline,
     required this.score,
     required this.history,
+    this.selectedIndex,
+    this.pendingSend = false,
+    this.answeredCount,
+    this.playerCount,
   });
+
+  /// Multiplayer: the player's locked choice while waiting for the others.
+  final int? selectedIndex;
+
+  /// Multiplayer: the choice could not be sent yet (offline); retrying.
+  final bool pendingSend;
+
+  /// Multiplayer: how many players answered so far, and how many play.
+  final int? answeredCount;
+  final int? playerCount;
 
   /// Zero-based.
   final int index;
@@ -73,7 +88,13 @@ final class Reveal extends MatchState {
     required this.nextAt,
     required this.history,
     required this.limit,
+    this.correctCount,
+    this.playerCount,
   });
+
+  /// Multiplayer: how many players got this round right, out of how many.
+  final int? correctCount;
+  final int? playerCount;
 
   /// Time allowed for this question.
   final Duration limit;
@@ -106,6 +127,11 @@ final class Reveal extends MatchState {
 }
 
 final class MatchFinished extends MatchState {
-  const MatchFinished(this.result);
+  const MatchFinished(this.result, {this.standings});
+
+  /// The local player's own rounds.
   final SoloResult result;
+
+  /// Multiplayer only: everyone's final ranking.
+  final List<MatchStanding>? standings;
 }

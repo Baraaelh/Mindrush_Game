@@ -9,6 +9,7 @@ import '../../features/game/domain/repositories/question_repository.dart';
 import '../../features/game/domain/repositories/report_repository.dart';
 import '../../features/game/presentation/game_feedback_service.dart';
 import '../../features/profile/domain/profile_repository.dart';
+import '../../features/rooms/domain/rooms_repository.dart';
 import '../app_services.dart';
 
 /// App-lifetime dependencies. This and the other Bindings are the only places
@@ -40,6 +41,7 @@ class InitialBinding extends Bindings {
       ..put<QuestionRepository>(services.questions, permanent: true)
       ..put<BestScoreRepository>(services.bestScores, permanent: true)
       ..put<ReportRepository>(services.reports, permanent: true)
+      ..put<RoomsRepository>(services.rooms, permanent: true)
       ..put<GameFeedbackService>(
         GameFeedbackService(
           events,

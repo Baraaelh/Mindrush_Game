@@ -7,11 +7,16 @@ import '../../features/game/presentation/category_select_page.dart';
 import '../../features/game/presentation/game_page.dart';
 import '../../features/game/presentation/solo_results_page.dart';
 import '../../features/home/presentation/shell_page.dart';
+import '../../features/rooms/presentation/create_room_page.dart';
+import '../../features/rooms/presentation/join_room_page.dart';
+import '../../features/rooms/presentation/lobby_page.dart';
+import '../../features/rooms/presentation/match_results_page.dart';
 import '../../features/settings/presentation/info_pages.dart';
 import '../../features/settings/presentation/settings_page.dart';
 import '../bindings/account_bindings.dart';
 import '../bindings/gallery_binding.dart';
 import '../bindings/game_bindings.dart';
+import '../bindings/room_bindings.dart';
 import '../bindings/shell_binding.dart';
 import 'app_routes.dart';
 
@@ -59,5 +64,23 @@ abstract final class AppPages {
       binding: SettingsBinding(),
     ),
     GetPage(name: AppRoutes.help, page: () => const HelpPage()),
+    GetPage(
+      name: AppRoutes.createRoom,
+      page: () => const CreateRoomPage(),
+      binding: CreateRoomBinding(),
+    ),
+    GetPage(
+      name: AppRoutes.joinRoom,
+      page: () => const JoinRoomPage(),
+      binding: JoinRoomBinding(),
+    ),
+    // Room screens get their RoomSessionController from enterRoom().
+    GetPage(name: AppRoutes.lobby, page: () => const LobbyPage()),
+    GetPage(
+      name: AppRoutes.roomGame,
+      page: () => const GamePage(),
+      binding: RoomGameBinding(),
+    ),
+    GetPage(name: AppRoutes.roomResults, page: () => const MatchResultsPage()),
   ];
 }
