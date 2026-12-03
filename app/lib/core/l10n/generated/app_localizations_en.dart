@@ -724,4 +724,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get linkShort => 'Link';
+
+  @override
+  String get popupBlockedTitle => 'Sign-in window blocked';
+
+  @override
+  String get popupBlockedBody =>
+      'Allow pop-ups for this site in your browser, then try again.';
 }

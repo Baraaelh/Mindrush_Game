@@ -7,6 +7,9 @@ abstract final class AuthErrorCodes {
   static const credentialInUse = 'credential-already-in-use';
   static const providerDisabled = 'provider-disabled';
   static const requiresRecentLogin = 'requires-recent-login';
+
+  /// Web only: the browser blocked the Google sign-in popup.
+  static const popupBlocked = 'popup-blocked';
 }
 
 abstract interface class AuthRepository {

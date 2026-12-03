@@ -1,0 +1,10 @@
+# IDE files (each developer's own)
+.idea/
+.vscode/
+*.iml
+
+# Firebase CLI
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log

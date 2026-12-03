@@ -730,4 +730,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get linkShort => 'ربط';
+
+  @override
+  String get popupBlockedTitle => 'نافذة تسجيل الدخول محجوبة';
+
+  @override
+  String get popupBlockedBody =>
+      'اسمح بالنوافذ المنبثقة لهذا الموقع في متصفحك، ثم حاول مرة أخرى.';
 }

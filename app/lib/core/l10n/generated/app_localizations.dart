@@ -1381,6 +1381,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Link'**
   String get linkShort;
+
+  /// No description provided for @popupBlockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in window blocked'**
+  String get popupBlockedTitle;
+
+  /// No description provided for @popupBlockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow pop-ups for this site in your browser, then try again.'**
+  String get popupBlockedBody;
 }
 
 class _AppLocalizationsDelegate

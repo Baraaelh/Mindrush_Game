@@ -382,5 +382,7 @@
   "helpReplyTime": "Our team usually replies within a day.",
   "contactSupport": "Contact support",
   "onboardingTeaser": "Which planet has the shortest day?",
-  "linkShort": "Link"
+  "linkShort": "Link",
+  "popupBlockedTitle": "Sign-in window blocked",
+  "popupBlockedBody": "Allow pop-ups for this site in your browser, then try again."
 }

@@ -213,5 +213,7 @@
   "helpReplyTime": "يردّ فريقنا عادةً خلال يوم.",
   "contactSupport": "تواصل مع الدعم",
   "onboardingTeaser": "أيّ كوكب له أقصر يوم؟",
-  "linkShort": "ربط"
+  "linkShort": "ربط",
+  "popupBlockedTitle": "نافذة تسجيل الدخول محجوبة",
+  "popupBlockedBody": "اسمح بالنوافذ المنبثقة لهذا الموقع في متصفحك، ثم حاول مرة أخرى."
 }
