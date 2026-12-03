@@ -436,8 +436,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get changeCategory => 'Change category';
 
   @override
-  String get practiceNote =>
-      'XP and coins arrive with accounts in a later update.';
+  String get practiceNote => 'XP and coins arrive in a later update.';
 
   @override
   String questionShort(int number) {
@@ -731,4 +730,264 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get popupBlockedBody =>
       'Allow pop-ups for this site in your browser, then try again.';
+
+  @override
+  String get privateRoomSheetBody =>
+      'Play with friends using a short room code.';
+
+  @override
+  String get createRoomTitle => 'Create Room';
+
+  @override
+  String get createRoomSubtitle => 'Set the rules, get a code, invite friends';
+
+  @override
+  String get joinRoomTitle => 'Join Room';
+
+  @override
+  String get joinRoomSubtitle => 'Enter the 6-character code from a friend';
+
+  @override
+  String get roomSettingsTitle => 'Room settings';
+
+  @override
+  String get roomSettingsBody =>
+      'You\'re the host. You can start the match once at least one friend is ready.';
+
+  @override
+  String get numberOfQuestions => 'Number of questions';
+
+  @override
+  String secondsEach(int seconds) {
+    return '$seconds seconds each';
+  }
+
+  @override
+  String get categoryLabel => 'Category';
+
+  @override
+  String get categoryHint => 'One category or a mix';
+
+  @override
+  String get maxPlayers => 'Max players';
+
+  @override
+  String maxPlayersHint(int min, int max) {
+    return '$min to $max, including you';
+  }
+
+  @override
+  String get createRoomButton => 'Create room';
+
+  @override
+  String get decrease => 'Decrease';
+
+  @override
+  String get increase => 'Increase';
+
+  @override
+  String get roomCreatedOverline => 'Room created';
+
+  @override
+  String get inviteFriends => 'Invite your friends';
+
+  @override
+  String get inviteFriendsBody =>
+      'Share this code. Friends enter it under Join Room.';
+
+  @override
+  String questionsChip(int count) {
+    return '$count questions';
+  }
+
+  @override
+  String upToPlayers(int count) {
+    return 'Up to $count players';
+  }
+
+  @override
+  String get codeValidity => 'Works until the match starts or the room closes.';
+
+  @override
+  String get copy => 'Copy';
+
+  @override
+  String get share => 'Share';
+
+  @override
+  String get codeCopied => 'Code copied';
+
+  @override
+  String get goToLobby => 'Go to lobby';
+
+  @override
+  String shareMessage(String code) {
+    return 'Join my MindRush room! Code: $code';
+  }
+
+  @override
+  String get enterRoomCode => 'Enter room code';
+
+  @override
+  String get enterRoomCodeBody => 'Ask your friend for the 6-character code.';
+
+  @override
+  String get roomCodeField => 'Room code';
+
+  @override
+  String get joinButton => 'Join room';
+
+  @override
+  String get joining => 'Joining…';
+
+  @override
+  String get errNotFoundTitle => 'No room found with this code';
+
+  @override
+  String get errNotFoundBody =>
+      'Check the code with your friend and try again.';
+
+  @override
+  String get errFullTitle => 'This room is full';
+
+  @override
+  String get errFullBody =>
+      'All spots are taken. Ask the host to make space, or start your own room.';
+
+  @override
+  String get errExpiredTitle => 'This room has expired';
+
+  @override
+  String get errExpiredBody =>
+      'The host closed it or it was inactive too long. Ask your friend for a new code.';
+
+  @override
+  String get errStartedTitle => 'This match has already started';
+
+  @override
+  String get errStartedBody =>
+      'Players can\'t join mid-match. Ask the host to invite you to the rematch, or create your own room.';
+
+  @override
+  String get lobbyTitle => 'Lobby';
+
+  @override
+  String get roomCodeLabel => 'Room code';
+
+  @override
+  String get playersTitle => 'Players';
+
+  @override
+  String get hostBadge => 'Host';
+
+  @override
+  String get ready => 'Ready';
+
+  @override
+  String get notReady => 'Not ready';
+
+  @override
+  String get waitingForPlayer => 'Waiting for a player…';
+
+  @override
+  String get startMatch => 'Start match';
+
+  @override
+  String get imReady => 'I\'m ready';
+
+  @override
+  String get cancelReady => 'Not ready';
+
+  @override
+  String get leaveRoom => 'Leave room';
+
+  @override
+  String waitingForReady(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Waiting for $count players to get ready',
+      one: 'Waiting for 1 player to get ready',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get needOneFriend => 'Invite at least one friend to start';
+
+  @override
+  String everyoneReady(int count, int max) {
+    return 'Everyone\'s ready · $count/$max';
+  }
+
+  @override
+  String get hostStartsHint => 'The match starts when the host taps Start';
+
+  @override
+  String waitingForHost(String name) {
+    return 'Waiting for $name to start…';
+  }
+
+  @override
+  String get answerLockedTitle => 'Answer locked';
+
+  @override
+  String get waitingOthers => 'Waiting for the other players…';
+
+  @override
+  String answeredOfPlayers(int answered, int total) {
+    return '$answered of $total answered';
+  }
+
+  @override
+  String gotItRight(int correct, int total) {
+    return '$correct of $total got it right';
+  }
+
+  @override
+  String get sendingAnswer => 'Your answer will send as soon as you\'re back';
+
+  @override
+  String get leaveMatchTitle => 'Leave the match?';
+
+  @override
+  String get leaveMatchBody =>
+      'You\'ll leave the room. The others keep playing.';
+
+  @override
+  String get matchResultsTitle => 'Match Results';
+
+  @override
+  String playersCountChip(int count) {
+    return '$count players';
+  }
+
+  @override
+  String get yourResult => 'Your result';
+
+  @override
+  String rankOf(String rank, int total) {
+    return '$rank of $total';
+  }
+
+  @override
+  String correctOf(int correct, int total) {
+    return '$correct / $total correct';
+  }
+
+  @override
+  String get rematch => 'Rematch';
+
+  @override
+  String get rematchWaiting => 'Waiting for the host to start a rematch…';
+
+  @override
+  String get roomGoneTitle => 'Room no longer available';
+
+  @override
+  String get roomGoneBody =>
+      'The room was closed. You can join another room or play solo.';
+
+  @override
+  String get backToHome => 'Back to Home';
 }

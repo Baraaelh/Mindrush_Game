@@ -63,6 +63,13 @@ component in every state. The app-bar actions switch Arabic/RTL and light/dark.
 - `core/config`: settings (language, theme, sound, music, haptics) persist on the device with `shared_preferences`; solo personal bests too.
 - `AppServices` bundles every data source. Tests build it with fakes from `test/helpers/fakes.dart`.
 
+## Multiplayer rooms (M4)
+
+- `features/rooms/domain`: `Room`, `RoomMember`, `RoomsRepository`, and `RemoteGameEngine`, which projects the server's room state into the same `MatchState` the solo game uses. It sends answers (retrying while offline) and asks the server to advance once a deadline passes.
+- `features/rooms/data`: `FirebaseRoomsRepository` calls the Cloud Functions and listens to `rooms/{id}` and its members. Every response carries the server time, which keeps `ServerSyncedClock` aligned.
+- `RoomSessionController` lives while you are in a room and moves everyone between lobby, game and results as the server changes the phase.
+- Run against local emulators with `--dart-define=USE_EMULATORS=true` (see `docs/firebase-setup.md`).
+
 ## Notes
 
 - **Material import.** Flutter 3.47+ moved Material to `package:material_ui`, but GetX 4.7.x still uses `package:flutter/material.dart`, and the two define incompatible types. All code imports `lib/core/ui/material.dart`, so switching later is a one-line change once GetX supports `material_ui`.

@@ -11,6 +11,7 @@ English and Arabic (full RTL) at launch.
 | `design/` | Approved UI design export (HTML generated from design tokens). Folders: Foundations, Components, Screens (EN), Screens (AR), Screens (Light). |
 | `app/` | Flutter application. See `app/README.md` for setup and conventions. |
 | `firebase/` | Firestore security rules, indexes and rules tests (emulator). |
+| `functions/` | Cloud Functions (TypeScript): multiplayer rooms, server-side scoring. |
 | `docs/firebase-setup.md` | One-time Firebase project setup. |
 
 ## Milestones

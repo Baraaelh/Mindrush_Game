@@ -17,7 +17,15 @@ class GameController extends GetxController {
     required this._reports,
     required this._clock,
     this.navigateOnFinish = true,
+    this.multiplayer = false,
+    this.onQuit,
   });
+
+  /// Room match: quitting leaves the room; results come from the room.
+  final bool multiplayer;
+
+  /// Replaces the default "go back" when the player quits.
+  final Future<void> Function()? onQuit;
 
   final GameEngine _engine;
   final ReportRepository _reports;
@@ -66,6 +74,15 @@ class GameController extends GetxController {
   }
 
   void select(int index) => _engine.submitAnswer(index);
+
+  Future<void> quit() async {
+    final custom = onQuit;
+    if (custom != null) {
+      await custom();
+    } else {
+      Get.back<void>();
+    }
+  }
 
   Future<void> report(
     String questionId,

@@ -280,7 +280,7 @@
   "homeButton": "Home",
   "playAgain": "Play again",
   "changeCategory": "Change category",
-  "practiceNote": "XP and coins arrive with accounts in a later update.",
+  "practiceNote": "XP and coins arrive in a later update.",
   "questionShort": "Q{number}",
   "@questionShort": {
     "placeholders": {
@@ -384,5 +384,187 @@
   "onboardingTeaser": "Which planet has the shortest day?",
   "linkShort": "Link",
   "popupBlockedTitle": "Sign-in window blocked",
-  "popupBlockedBody": "Allow pop-ups for this site in your browser, then try again."
+  "popupBlockedBody": "Allow pop-ups for this site in your browser, then try again.",
+  "privateRoomSheetBody": "Play with friends using a short room code.",
+  "createRoomTitle": "Create Room",
+  "createRoomSubtitle": "Set the rules, get a code, invite friends",
+  "joinRoomTitle": "Join Room",
+  "joinRoomSubtitle": "Enter the 6-character code from a friend",
+  "roomSettingsTitle": "Room settings",
+  "roomSettingsBody": "You're the host. You can start the match once at least one friend is ready.",
+  "numberOfQuestions": "Number of questions",
+  "secondsEach": "{seconds} seconds each",
+  "@secondsEach": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "categoryLabel": "Category",
+  "categoryHint": "One category or a mix",
+  "maxPlayers": "Max players",
+  "maxPlayersHint": "{min} to {max}, including you",
+  "@maxPlayersHint": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "createRoomButton": "Create room",
+  "decrease": "Decrease",
+  "increase": "Increase",
+  "roomCreatedOverline": "Room created",
+  "inviteFriends": "Invite your friends",
+  "inviteFriendsBody": "Share this code. Friends enter it under Join Room.",
+  "questionsChip": "{count} questions",
+  "@questionsChip": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "upToPlayers": "Up to {count} players",
+  "@upToPlayers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "codeValidity": "Works until the match starts or the room closes.",
+  "copy": "Copy",
+  "share": "Share",
+  "codeCopied": "Code copied",
+  "goToLobby": "Go to lobby",
+  "shareMessage": "Join my MindRush room! Code: {code}",
+  "@shareMessage": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "enterRoomCode": "Enter room code",
+  "enterRoomCodeBody": "Ask your friend for the 6-character code.",
+  "roomCodeField": "Room code",
+  "joinButton": "Join room",
+  "joining": "Joining…",
+  "errNotFoundTitle": "No room found with this code",
+  "errNotFoundBody": "Check the code with your friend and try again.",
+  "errFullTitle": "This room is full",
+  "errFullBody": "All spots are taken. Ask the host to make space, or start your own room.",
+  "errExpiredTitle": "This room has expired",
+  "errExpiredBody": "The host closed it or it was inactive too long. Ask your friend for a new code.",
+  "errStartedTitle": "This match has already started",
+  "errStartedBody": "Players can't join mid-match. Ask the host to invite you to the rematch, or create your own room.",
+  "lobbyTitle": "Lobby",
+  "roomCodeLabel": "Room code",
+  "playersTitle": "Players",
+  "hostBadge": "Host",
+  "ready": "Ready",
+  "notReady": "Not ready",
+  "waitingForPlayer": "Waiting for a player…",
+  "startMatch": "Start match",
+  "imReady": "I'm ready",
+  "cancelReady": "Not ready",
+  "leaveRoom": "Leave room",
+  "waitingForReady": "{count, plural, =1{Waiting for 1 player to get ready} other{Waiting for {count} players to get ready}}",
+  "@waitingForReady": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "needOneFriend": "Invite at least one friend to start",
+  "everyoneReady": "Everyone's ready · {count}/{max}",
+  "@everyoneReady": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "hostStartsHint": "The match starts when the host taps Start",
+  "waitingForHost": "Waiting for {name} to start…",
+  "@waitingForHost": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "answerLockedTitle": "Answer locked",
+  "waitingOthers": "Waiting for the other players…",
+  "answeredOfPlayers": "{answered} of {total} answered",
+  "@answeredOfPlayers": {
+    "placeholders": {
+      "answered": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "gotItRight": "{correct} of {total} got it right",
+  "@gotItRight": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "sendingAnswer": "Your answer will send as soon as you're back",
+  "leaveMatchTitle": "Leave the match?",
+  "leaveMatchBody": "You'll leave the room. The others keep playing.",
+  "matchResultsTitle": "Match Results",
+  "playersCountChip": "{count} players",
+  "@playersCountChip": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "yourResult": "Your result",
+  "rankOf": "{rank} of {total}",
+  "@rankOf": {
+    "placeholders": {
+      "rank": {
+        "type": "String"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "correctOf": "{correct} / {total} correct",
+  "@correctOf": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "rematch": "Rematch",
+  "rematchWaiting": "Waiting for the host to start a rematch…",
+  "roomGoneTitle": "Room no longer available",
+  "roomGoneBody": "The room was closed. You can join another room or play solo.",
+  "backToHome": "Back to Home"
 }

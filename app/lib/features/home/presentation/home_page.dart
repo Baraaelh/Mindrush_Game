@@ -5,11 +5,11 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/ui/material.dart';
 import '../../../shared/widgets/mr_avatar.dart';
 import '../../../shared/widgets/mr_button.dart';
-import '../../../shared/widgets/mr_toast.dart';
 import '../../../shared/widgets/xp_bar.dart';
 import '../../game/domain/entities/game_config.dart';
 import '../../profile/domain/player_profile.dart';
 import '../../profile/presentation/profile_page.dart';
+import '../../rooms/presentation/private_room_sheet.dart';
 import 'home_controller.dart';
 
 /// Home tab. Profile, coins, daily reward and leaderboard teaser join here
@@ -104,11 +104,7 @@ class HomePage extends GetView<HomeController> {
                   cyan: true,
                   title: l10n.privateRoomTitle,
                   subtitle: l10n.privateRoomSubtitle,
-                  onTap: () => showMrToast(
-                    context,
-                    l10n.comingSoon,
-                    icon: Icons.schedule_rounded,
-                  ),
+                  onTap: () => showPrivateRoomSheet(context),
                 ),
               ),
             ],

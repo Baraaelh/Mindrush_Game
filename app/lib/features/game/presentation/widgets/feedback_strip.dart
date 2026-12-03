@@ -21,7 +21,9 @@ class FeedbackStrip extends StatelessWidget {
       RoundOutcome.incorrect => (l10n.feedbackIncorrect, Icons.close_rounded),
       RoundOutcome.timeout => (l10n.feedbackTimeout, Icons.timer_outlined),
     };
-    final subtitle = correct
+    final subtitle = reveal.playerCount != null
+        ? l10n.gotItRight(reveal.correctCount ?? 0, reveal.playerCount!)
+        : correct && reveal.responseTime != null
         ? l10n.answeredIn(formatSeconds(reveal.responseTime!))
         : l10n.answerWas(reveal.question.options[reveal.correctIndex]);
     final accent = correct ? c.success : c.error;

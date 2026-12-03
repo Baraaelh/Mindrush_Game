@@ -447,8 +447,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get changeCategory => 'تغيير الفئة';
 
   @override
-  String get practiceNote =>
-      'نقاط الخبرة والعملات تأتي مع الحسابات في تحديث لاحق.';
+  String get practiceNote => 'نقاط الخبرة والعملات تأتي في تحديث لاحق.';
 
   @override
   String questionShort(int number) {
@@ -737,4 +736,263 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get popupBlockedBody =>
       'اسمح بالنوافذ المنبثقة لهذا الموقع في متصفحك، ثم حاول مرة أخرى.';
+
+  @override
+  String get privateRoomSheetBody => 'العب مع أصدقائك برمز غرفة قصير.';
+
+  @override
+  String get createRoomTitle => 'إنشاء غرفة';
+
+  @override
+  String get createRoomSubtitle => 'حدّد القواعد واحصل على رمز وادعُ أصدقاءك';
+
+  @override
+  String get joinRoomTitle => 'الانضمام إلى غرفة';
+
+  @override
+  String get joinRoomSubtitle => 'أدخل الرمز المكوّن من 6 خانات من صديقك';
+
+  @override
+  String get roomSettingsTitle => 'إعدادات الغرفة';
+
+  @override
+  String get roomSettingsBody =>
+      'أنت المضيف. يمكنك بدء المباراة عندما يكون صديق واحد على الأقل جاهزًا.';
+
+  @override
+  String get numberOfQuestions => 'عدد الأسئلة';
+
+  @override
+  String secondsEach(int seconds) {
+    return '$seconds ثانية لكل سؤال';
+  }
+
+  @override
+  String get categoryLabel => 'الفئة';
+
+  @override
+  String get categoryHint => 'فئة واحدة أو مزيج';
+
+  @override
+  String get maxPlayers => 'أقصى عدد للاعبين';
+
+  @override
+  String maxPlayersHint(int min, int max) {
+    return 'من $min إلى $max، وأنت منهم';
+  }
+
+  @override
+  String get createRoomButton => 'إنشاء الغرفة';
+
+  @override
+  String get decrease => 'إنقاص';
+
+  @override
+  String get increase => 'زيادة';
+
+  @override
+  String get roomCreatedOverline => 'تم إنشاء الغرفة';
+
+  @override
+  String get inviteFriends => 'ادعُ أصدقاءك';
+
+  @override
+  String get inviteFriendsBody =>
+      'شارك هذا الرمز. يُدخله أصدقاؤك من خيار الانضمام إلى غرفة.';
+
+  @override
+  String questionsChip(int count) {
+    return '$count أسئلة';
+  }
+
+  @override
+  String upToPlayers(int count) {
+    return 'حتى $count لاعبين';
+  }
+
+  @override
+  String get codeValidity => 'يعمل حتى تبدأ المباراة أو تُغلق الغرفة.';
+
+  @override
+  String get copy => 'نسخ';
+
+  @override
+  String get share => 'مشاركة';
+
+  @override
+  String get codeCopied => 'تم نسخ الرمز';
+
+  @override
+  String get goToLobby => 'إلى غرفة الانتظار';
+
+  @override
+  String shareMessage(String code) {
+    return 'انضم إلى غرفتي في مايند رش! الرمز: $code';
+  }
+
+  @override
+  String get enterRoomCode => 'أدخل رمز الغرفة';
+
+  @override
+  String get enterRoomCodeBody => 'اطلب من صديقك الرمز المكوّن من 6 خانات.';
+
+  @override
+  String get roomCodeField => 'رمز الغرفة';
+
+  @override
+  String get joinButton => 'انضم إلى الغرفة';
+
+  @override
+  String get joining => 'جارٍ الانضمام…';
+
+  @override
+  String get errNotFoundTitle => 'لا توجد غرفة بهذا الرمز';
+
+  @override
+  String get errNotFoundBody => 'تأكّد من الرمز مع صديقك وحاول مرة أخرى.';
+
+  @override
+  String get errFullTitle => 'هذه الغرفة ممتلئة';
+
+  @override
+  String get errFullBody =>
+      'كل الأماكن مشغولة. اطلب من المضيف إفساح مكان، أو أنشئ غرفتك.';
+
+  @override
+  String get errExpiredTitle => 'انتهت صلاحية هذه الغرفة';
+
+  @override
+  String get errExpiredBody =>
+      'أغلقها المضيف أو بقيت دون نشاط مدة طويلة. اطلب رمزًا جديدًا من صديقك.';
+
+  @override
+  String get errStartedTitle => 'بدأت هذه المباراة بالفعل';
+
+  @override
+  String get errStartedBody =>
+      'لا يمكن الانضمام أثناء المباراة. اطلب من المضيف دعوتك إلى الجولة التالية، أو أنشئ غرفتك.';
+
+  @override
+  String get lobbyTitle => 'غرفة الانتظار';
+
+  @override
+  String get roomCodeLabel => 'رمز الغرفة';
+
+  @override
+  String get playersTitle => 'اللاعبون';
+
+  @override
+  String get hostBadge => 'المضيف';
+
+  @override
+  String get ready => 'جاهز';
+
+  @override
+  String get notReady => 'غير جاهز';
+
+  @override
+  String get waitingForPlayer => 'بانتظار لاعب…';
+
+  @override
+  String get startMatch => 'ابدأ المباراة';
+
+  @override
+  String get imReady => 'أنا جاهز';
+
+  @override
+  String get cancelReady => 'إلغاء الجاهزية';
+
+  @override
+  String get leaveRoom => 'مغادرة الغرفة';
+
+  @override
+  String waitingForReady(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'بانتظار جاهزية $count لاعبًا',
+      few: 'بانتظار جاهزية $count لاعبين',
+      two: 'بانتظار جاهزية لاعبَين',
+      one: 'بانتظار جاهزية لاعب واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get needOneFriend => 'ادعُ صديقًا واحدًا على الأقل لتبدأ';
+
+  @override
+  String everyoneReady(int count, int max) {
+    return 'الجميع جاهزون · $count/$max';
+  }
+
+  @override
+  String get hostStartsHint => 'تبدأ المباراة عندما يضغط المضيف «ابدأ»';
+
+  @override
+  String waitingForHost(String name) {
+    return 'بانتظار أن يبدأ $name…';
+  }
+
+  @override
+  String get answerLockedTitle => 'تم تثبيت الإجابة';
+
+  @override
+  String get waitingOthers => 'بانتظار بقية اللاعبين…';
+
+  @override
+  String answeredOfPlayers(int answered, int total) {
+    return 'أجاب $answered من $total';
+  }
+
+  @override
+  String gotItRight(int correct, int total) {
+    return '$correct من $total أجابوا بشكل صحيح';
+  }
+
+  @override
+  String get sendingAnswer => 'ستُرسل إجابتك فور عودتك';
+
+  @override
+  String get leaveMatchTitle => 'مغادرة المباراة؟';
+
+  @override
+  String get leaveMatchBody => 'ستغادر الغرفة، ويكمل الآخرون اللعب.';
+
+  @override
+  String get matchResultsTitle => 'نتائج المباراة';
+
+  @override
+  String playersCountChip(int count) {
+    return '$count لاعبين';
+  }
+
+  @override
+  String get yourResult => 'نتيجتك';
+
+  @override
+  String rankOf(String rank, int total) {
+    return 'المركز $rank من $total';
+  }
+
+  @override
+  String correctOf(int correct, int total) {
+    return '$correct / $total صحيحة';
+  }
+
+  @override
+  String get rematch => 'مباراة أخرى';
+
+  @override
+  String get rematchWaiting => 'بانتظار أن يبدأ المضيف مباراة أخرى…';
+
+  @override
+  String get roomGoneTitle => 'الغرفة لم تعد متاحة';
+
+  @override
+  String get roomGoneBody =>
+      'أُغلقت الغرفة. يمكنك الانضمام إلى غرفة أخرى أو اللعب وحدك.';
+
+  @override
+  String get backToHome => 'العودة إلى الرئيسية';
 }
