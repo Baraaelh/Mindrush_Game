@@ -121,7 +121,7 @@ You should see the splash screen, then onboarding. "Play as Guest" creates a pro
 
 ## Rules tests (Firestore emulator)
 
-Requires Node.js and Java 11 or newer.
+Requires Node.js and Java 21 or newer.
 
 ```bash
 cd firebase/rules-tests && npm install
@@ -137,7 +137,7 @@ Rooms run on Cloud Functions in `functions/` (TypeScript). The server owns phase
 
 ### Try rooms locally first (free, no Blaze needed)
 
-Requires Node.js 22 and Java 11 or newer.
+Requires Node.js 22 or newer and Java 21 or newer (Android Studio's bundled Java in `Android Studio\jbr` usually works).
 
 ```bash
 cd functions && npm install && npm run build
