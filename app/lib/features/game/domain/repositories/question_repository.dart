@@ -15,6 +15,12 @@ abstract interface class QuestionRepository {
   });
 }
 
+/// The whole bundled bank for a language, in authoring order (unshuffled).
+/// Multiplayer rooms resolve their question plan against it.
+abstract interface class QuestionBank {
+  Future<List<Question>> all(String languageCode);
+}
+
 /// Stores the best solo score per mode.
 abstract interface class BestScoreRepository {
   Future<int?> best(String modeKey);
