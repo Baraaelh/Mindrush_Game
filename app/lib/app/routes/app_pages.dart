@@ -14,6 +14,7 @@ import '../../features/rooms/presentation/lobby_page.dart';
 import '../../features/rooms/presentation/match_results_page.dart';
 import '../../features/settings/presentation/info_pages.dart';
 import '../../features/settings/presentation/settings_page.dart';
+import '../../features/shop/presentation/shop_page.dart';
 import '../bindings/account_bindings.dart';
 import '../bindings/gallery_binding.dart';
 import '../bindings/game_bindings.dart';
@@ -36,6 +37,8 @@ abstract final class AppPages {
     ),
     // Uses the RewardsController that ShellBinding registers.
     GetPage(name: AppRoutes.missions, page: () => const MissionsPage()),
+    // Uses the ShopController that ShellBinding registers.
+    GetPage(name: AppRoutes.shop, page: () => const ShopPage()),
     GetPage(
       name: AppRoutes.gallery,
       page: () => const GalleryPage(),

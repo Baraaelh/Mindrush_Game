@@ -687,5 +687,82 @@
       }
     }
   },
-  "claimFailed": "Couldn't claim. Try again."
+  "claimFailed": "Couldn't claim. Try again.",
+  "shopTitle": "Shop",
+  "shopTooltip": "Open the shop",
+  "shopAvatars": "Avatars",
+  "shopFrames": "Frames",
+  "shopYourLook": "Your look",
+  "shopPickHint": "Tap an item to preview it",
+  "shopEquipped": "Equipped",
+  "shopEquip": "Equip",
+  "shopOwned": "Owned",
+  "shopFree": "Free",
+  "shopPrice": "{price} coins",
+  "@shopPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "shopBuyFor": "Unlock for {price}",
+  "@shopBuyFor": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "shopBuy": "Unlock",
+  "shopNeedMore": "Need {missing} more coins",
+  "@shopNeedMore": {
+    "placeholders": {
+      "missing": {
+        "type": "String"
+      }
+    }
+  },
+  "shopConfirmTitle": "Unlock {name}?",
+  "@shopConfirmTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shopConfirmBody": "{price} coins will come off your balance.",
+  "@shopConfirmBody": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "shopUnlocked": "{name} unlocked",
+  "@shopUnlocked": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shopOffline": "You're offline. Connect to buy.",
+  "shopFailed": "Couldn't complete the purchase. Try again.",
+  "avatarName": "{key, select, slash{Bolt} wave{Wave} peak{Peak} orbit{Orbit} grid{Grid} hex{Hex} nova{Nova} pulse{Pulse} comet{Comet} prism{Prism} atom{Atom} crown{Crown} other{?}}",
+  "@avatarName": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "frameName": "{key, select, none{No frame} violet{Violet} cyan{Cyan} ember{Ember} gold{Gold} aurora{Aurora} spectrum{Spectrum} other{?}}",
+  "@frameName": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  }
 }

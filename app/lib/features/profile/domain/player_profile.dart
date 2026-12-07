@@ -11,7 +11,7 @@ class PlayerStats {
 
 /// The player's profile document (`users/{uid}`, BRD 10.4).
 ///
-/// The player edits [displayName], [avatar] and [locale]. XP, coins, stats
+/// The player edits [displayName], [avatar], [frame] and [locale]. XP, coins, stats
 /// and the daily counters change only together with a reward document, as
 /// firestore.rules require (M5).
 class PlayerProfile {
@@ -25,6 +25,8 @@ class PlayerProfile {
     this.locale,
     this.daily = const DailyStreak(),
     this.today = const DayProgress(),
+    this.frame = FrameKey.none,
+    this.unlocked = const [],
   });
 
   final String uid;
@@ -41,6 +43,11 @@ class PlayerProfile {
   /// Mission counters of the day stored; use [DayProgress.forDay] to read.
   final DayProgress today;
 
+  final FrameKey frame;
+
+  /// Shop item ids bought with coins (`avatar:nova`, `frame:gold`).
+  final List<String> unlocked;
+
   LevelProgress get progress => Leveling.fromTotal(totalXp);
   int get level => progress.level;
 
@@ -51,16 +58,21 @@ class PlayerProfile {
     String? displayName,
     AvatarKey? avatar,
     String? locale,
+    FrameKey? frame,
+    int? coins,
+    List<String>? unlocked,
   }) => PlayerProfile(
     uid: uid,
     displayName: displayName ?? this.displayName,
     avatar: avatar ?? this.avatar,
     totalXp: totalXp,
-    coins: coins,
+    coins: coins ?? this.coins,
     stats: stats,
     locale: locale ?? this.locale,
     daily: daily,
     today: today,
+    frame: frame ?? this.frame,
+    unlocked: unlocked ?? this.unlocked,
   );
 }
 

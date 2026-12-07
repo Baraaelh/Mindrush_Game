@@ -2089,6 +2089,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t claim. Try again.'**
   String get claimFailed;
+
+  /// No description provided for @shopTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop'**
+  String get shopTitle;
+
+  /// No description provided for @shopTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the shop'**
+  String get shopTooltip;
+
+  /// No description provided for @shopAvatars.
+  ///
+  /// In en, this message translates to:
+  /// **'Avatars'**
+  String get shopAvatars;
+
+  /// No description provided for @shopFrames.
+  ///
+  /// In en, this message translates to:
+  /// **'Frames'**
+  String get shopFrames;
+
+  /// No description provided for @shopYourLook.
+  ///
+  /// In en, this message translates to:
+  /// **'Your look'**
+  String get shopYourLook;
+
+  /// No description provided for @shopPickHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap an item to preview it'**
+  String get shopPickHint;
+
+  /// No description provided for @shopEquipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Equipped'**
+  String get shopEquipped;
+
+  /// No description provided for @shopEquip.
+  ///
+  /// In en, this message translates to:
+  /// **'Equip'**
+  String get shopEquip;
+
+  /// No description provided for @shopOwned.
+  ///
+  /// In en, this message translates to:
+  /// **'Owned'**
+  String get shopOwned;
+
+  /// No description provided for @shopFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get shopFree;
+
+  /// No description provided for @shopPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} coins'**
+  String shopPrice(String price);
+
+  /// No description provided for @shopBuyFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock for {price}'**
+  String shopBuyFor(String price);
+
+  /// No description provided for @shopBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock'**
+  String get shopBuy;
+
+  /// No description provided for @shopNeedMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Need {missing} more coins'**
+  String shopNeedMore(String missing);
+
+  /// No description provided for @shopConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock {name}?'**
+  String shopConfirmTitle(String name);
+
+  /// No description provided for @shopConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} coins will come off your balance.'**
+  String shopConfirmBody(String price);
+
+  /// No description provided for @shopUnlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} unlocked'**
+  String shopUnlocked(String name);
+
+  /// No description provided for @shopOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline. Connect to buy.'**
+  String get shopOffline;
+
+  /// No description provided for @shopFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t complete the purchase. Try again.'**
+  String get shopFailed;
+
+  /// No description provided for @avatarName.
+  ///
+  /// In en, this message translates to:
+  /// **'{key, select, slash{Bolt} wave{Wave} peak{Peak} orbit{Orbit} grid{Grid} hex{Hex} nova{Nova} pulse{Pulse} comet{Comet} prism{Prism} atom{Atom} crown{Crown} other{?}}'**
+  String avatarName(String key);
+
+  /// No description provided for @frameName.
+  ///
+  /// In en, this message translates to:
+  /// **'{key, select, none{No frame} violet{Violet} cyan{Cyan} ember{Ember} gold{Gold} aurora{Aurora} spectrum{Spectrum} other{?}}'**
+  String frameName(String key);
 }
 
 class _AppLocalizationsDelegate

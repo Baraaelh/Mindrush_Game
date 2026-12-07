@@ -7,9 +7,11 @@ import '../../features/home/presentation/home_controller.dart';
 import '../../features/home/presentation/shell_controller.dart';
 import '../../features/leaderboard/domain/leaderboard.dart';
 import '../../features/leaderboard/presentation/leaderboard_controller.dart';
+import '../../features/profile/domain/profile_repository.dart';
 import '../../features/profile/presentation/profile_controller.dart';
 import '../../features/rewards/domain/progression_repository.dart';
 import '../../features/rewards/presentation/rewards_controller.dart';
+import '../../features/shop/presentation/shop_controller.dart';
 
 class ShellBinding extends Bindings {
   @override
@@ -40,6 +42,13 @@ class ShellBinding extends Bindings {
           leaderboard: Get.find<LeaderboardController>(),
           shell: Get.find<ShellController>(),
         ),
+      )
+      ..lazyPut<ShopController>(
+        () => ShopController(
+          session: Get.find<SessionController>(),
+          profiles: Get.find<ProfileRepository>(),
+        ),
+        fenix: true,
       )
       ..lazyPut<ProfileController>(
         () => ProfileController(session: Get.find<SessionController>()),

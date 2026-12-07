@@ -14,6 +14,7 @@ import 'package:mindrush/features/profile/domain/player_profile.dart';
 import 'package:mindrush/features/profile/domain/profile_repository.dart';
 import 'package:mindrush/features/rewards/domain/progression_repository.dart';
 import 'package:mindrush/features/rooms/domain/rooms_repository.dart';
+import 'package:mindrush/features/shop/domain/cosmetics.dart';
 import 'package:mindrush/shared/widgets/mr_avatar.dart';
 
 import 'fake_progression.dart';
@@ -171,6 +172,7 @@ class InMemoryProfileRepository implements ProfileRepository {
     String uid, {
     String? displayName,
     AvatarKey? avatar,
+    FrameKey? frame,
     String? locale,
   }) async {
     final f = _fail();
@@ -178,9 +180,30 @@ class InMemoryProfileRepository implements ProfileRepository {
     docs[uid] = docs[uid]!.copyWith(
       displayName: displayName,
       avatar: avatar,
+      frame: frame,
       locale: locale,
     );
     _changes.add(uid);
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<void>> unlock(String uid, ShopItem item) async {
+    final f = _fail();
+    if (f != null) return f;
+    final p = docs[uid]!;
+    if (p.unlocked.contains(item.id)) {
+      return const Err(RejectedFailure('already-owned'));
+    }
+    if (p.coins < item.price) {
+      return const Err(RejectedFailure('not-enough-coins'));
+    }
+    put(
+      p.copyWith(
+        coins: p.coins - item.price,
+        unlocked: [...p.unlocked, item.id],
+      ),
+    );
     return const Ok(null);
   }
 

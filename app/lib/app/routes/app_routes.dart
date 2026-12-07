@@ -9,6 +9,7 @@ abstract final class AppRoutes {
   static const results = '/results';
   static const settings = '/settings';
   static const missions = '/missions';
+  static const shop = '/shop';
   static const privacy = '/privacy';
   static const help = '/help';
   static const createRoom = '/room/create';

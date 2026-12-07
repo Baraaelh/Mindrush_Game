@@ -12,6 +12,7 @@ class PlayerRow extends StatelessWidget {
     required this.meta,
     required this.score,
     required this.avatar,
+    this.frame = FrameKey.none,
     this.isMe = false,
     this.flat = false,
     super.key,
@@ -24,6 +25,7 @@ class PlayerRow extends StatelessWidget {
   final String meta;
   final int score;
   final AvatarKey avatar;
+  final FrameKey frame;
   final bool isMe;
 
   /// Transparent background (rows inside a card).
@@ -87,6 +89,7 @@ class PlayerRow extends StatelessWidget {
           const SizedBox(width: MrSpace.s3),
           MrAvatar(
             avatar: avatar,
+            frame: frame,
             ring: rank == 1 ? c.coin : (isMe ? c.primary400 : null),
           ),
           const SizedBox(width: MrSpace.s3),

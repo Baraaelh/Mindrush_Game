@@ -129,6 +129,7 @@ class FirestoreProgressionRepository implements ProgressionRepository {
       tx.set(_entry(uid), {
         'name': profile.displayName,
         'avatarKey': profile.avatar.name,
+        'frameKey': profile.frame.name,
         'totalXp': totalXp,
         'score': asInt(old['score']) + plan.score,
         'week': week,

@@ -4,7 +4,6 @@ import 'package:get/get.dart';
 
 import '../../../core/errors/failure.dart';
 import '../../../core/errors/result.dart';
-import '../../../shared/widgets/mr_avatar.dart';
 import '../../auth/domain/auth_repository.dart';
 import '../../auth/presentation/session_controller.dart';
 import '../domain/display_name.dart';
@@ -45,9 +44,6 @@ class ProfileController extends GetxController {
     if (r is Ok) editingName.value = false;
     return r.failureOrNull;
   }
-
-  Future<Failure?> setAvatar(AvatarKey avatar) async =>
-      (await session.updateProfile(avatar: avatar)).failureOrNull;
 
   Future<LinkOutcome> linkGoogle() async {
     if (linking.value) return LinkOutcome.failed;

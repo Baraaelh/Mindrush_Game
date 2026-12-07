@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 
+import '../../../app/routes/app_routes.dart';
 import '../../../core/errors/result.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_theme.dart';
@@ -50,7 +51,11 @@ class MissionsPage extends GetView<RewardsController> {
                       style: t.titleMd.copyWith(color: c.ink),
                     ),
                   ),
-                  if (p != null) CoinPill(coins: p.coins),
+                  if (p != null)
+                    CoinPill(
+                      coins: p.coins,
+                      onTap: () => Get.toNamed<void>(AppRoutes.shop),
+                    ),
                 ],
               ),
               const SizedBox(height: MrSpace.s4),

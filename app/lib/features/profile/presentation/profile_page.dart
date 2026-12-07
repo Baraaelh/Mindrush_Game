@@ -16,7 +16,7 @@ import '../domain/player_profile.dart';
 import 'link_google_flow.dart';
 import 'profile_controller.dart';
 
-/// Profile tab. Achievements and Customize arrive with progression (M5).
+/// Profile tab. The avatar and the coin balance open the shop.
 class ProfilePage extends GetView<ProfileController> {
   const ProfilePage({super.key});
 
@@ -45,7 +45,10 @@ class ProfilePage extends GetView<ProfileController> {
                   style: t.titleMd.copyWith(color: c.ink),
                 ),
               ),
-              CoinPill(coins: p.coins),
+              CoinPill(
+                coins: p.coins,
+                onTap: () => Get.toNamed<void>(AppRoutes.shop),
+              ),
               MrIconButton(
                 icon: Icons.settings_outlined,
                 tooltip: l10n.settingsTooltip,
@@ -57,8 +60,9 @@ class ProfilePage extends GetView<ProfileController> {
           Center(
             child: _AvatarWithBadge(
               avatar: p.avatar,
+              frame: p.frame,
               tooltip: l10n.changeAvatarTooltip,
-              onTap: () => _pickAvatar(context, p.avatar),
+              onTap: () => Get.toNamed<void>(AppRoutes.shop),
             ),
           ),
           const SizedBox(height: MrSpace.s4),
@@ -124,71 +128,18 @@ class ProfilePage extends GetView<ProfileController> {
       );
     });
   }
-
-  Future<void> _pickAvatar(BuildContext context, AvatarKey current) async {
-    final l10n = context.l10n;
-    final c = context.mrColors;
-    final picked = await showModalBottomSheet<AvatarKey>(
-      context: context,
-      backgroundColor: c.surface100,
-      showDragHandle: true,
-      builder: (ctx) => Padding(
-        padding: const EdgeInsetsDirectional.fromSTEB(
-          MrSpace.s5,
-          0,
-          MrSpace.s5,
-          MrSpace.s6,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              l10n.avatarSheetTitle,
-              style: ctx.mrText.titleLg.copyWith(color: c.ink),
-            ),
-            const SizedBox(height: MrSpace.s4),
-            Wrap(
-              spacing: MrSpace.s4,
-              runSpacing: MrSpace.s4,
-              alignment: WrapAlignment.center,
-              children: [
-                for (final a in AvatarKey.values)
-                  Semantics(
-                    button: true,
-                    selected: a == current,
-                    child: InkWell(
-                      customBorder: const CircleBorder(),
-                      onTap: () => Navigator.of(ctx).pop(a),
-                      child: MrAvatar(
-                        avatar: a,
-                        size: 72,
-                        ring: a == current ? c.primary400 : null,
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-    if (picked == null || picked == current) return;
-    final failure = await controller.setAvatar(picked);
-    if (failure != null && context.mounted) {
-      showMrToast(context, l10n.saveFailed, icon: Icons.error_outline_rounded);
-    }
-  }
 }
 
 class _AvatarWithBadge extends StatelessWidget {
   const _AvatarWithBadge({
     required this.avatar,
+    required this.frame,
     required this.tooltip,
     required this.onTap,
   });
 
   final AvatarKey avatar;
+  final FrameKey frame;
   final String tooltip;
   final VoidCallback onTap;
 
@@ -205,7 +156,12 @@ class _AvatarWithBadge extends StatelessWidget {
           onTap: onTap,
           child: Stack(
             children: [
-              MrAvatar(avatar: avatar, size: 104, ring: c.primary400),
+              MrAvatar(
+                avatar: avatar,
+                frame: frame,
+                size: 104,
+                ring: c.primary400,
+              ),
               PositionedDirectional(
                 end: 0,
                 bottom: 0,
@@ -375,14 +331,17 @@ class _GuestBanner extends StatelessWidget {
 
 /// Coin balance pill.
 class CoinPill extends StatelessWidget {
-  const CoinPill({required this.coins, super.key});
+  const CoinPill({required this.coins, this.onTap, super.key});
 
   final int coins;
+
+  /// Opens the shop where coins are spent.
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final c = context.mrColors;
-    return Container(
+    final pill = Container(
       height: 36,
       padding: const EdgeInsetsDirectional.fromSTEB(6, 0, MrSpace.s3, 0),
       decoration: BoxDecoration(
@@ -404,6 +363,17 @@ class CoinPill extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+    if (onTap == null) return pill;
+    return Semantics(
+      button: true,
+      label: context.l10n.shopTooltip,
+      child: InkWell(
+        key: const Key('coin-pill'),
+        borderRadius: BorderRadius.circular(MrRadius.pill),
+        onTap: onTap,
+        child: pill,
       ),
     );
   }

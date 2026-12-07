@@ -1,5 +1,7 @@
 import 'package:get/get.dart';
 
+import '../../../app/routes/app_routes.dart';
+
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/ui/material.dart';
@@ -45,6 +47,7 @@ class HomePage extends GetView<HomeController> {
                 children: [
                   MrAvatar(
                     avatar: p?.avatar ?? AvatarKey.slash,
+                    frame: p?.frame ?? FrameKey.none,
                     size: 52,
                     ring: c.primary400,
                   ),
@@ -66,7 +69,11 @@ class HomePage extends GetView<HomeController> {
                       ],
                     ),
                   ),
-                  if (p != null) CoinPill(coins: p.coins),
+                  if (p != null)
+                    CoinPill(
+                      coins: p.coins,
+                      onTap: () => Get.toNamed<void>(AppRoutes.shop),
+                    ),
                 ],
               ),
               if (p != null) ...[
@@ -178,6 +185,7 @@ class HomePage extends GetView<HomeController> {
                   meta: l10n.levelLabel(top[i].level),
                   score: top[i].score,
                   avatar: top[i].avatar,
+                  frame: top[i].frame,
                   isMe: top[i].uid == board.myUid,
                 ),
                 const SizedBox(height: MrSpace.s2),
@@ -189,6 +197,7 @@ class HomePage extends GetView<HomeController> {
                   meta: l10n.levelLabel(me.level),
                   score: me.score,
                   avatar: me.avatar,
+                  frame: me.frame,
                   isMe: true,
                 ),
             ],

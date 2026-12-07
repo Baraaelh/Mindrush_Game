@@ -1,5 +1,6 @@
 import '../../../core/errors/result.dart';
 import '../../../shared/widgets/mr_avatar.dart';
+import '../../shop/domain/cosmetics.dart';
 import 'player_profile.dart';
 
 abstract interface class ProfileRepository {
@@ -18,8 +19,13 @@ abstract interface class ProfileRepository {
     String uid, {
     String? displayName,
     AvatarKey? avatar,
+    FrameKey? frame,
     String? locale,
   });
+
+  /// Buys [item] with coins. Fails with `RejectedFailure('not-enough-coins')`
+  /// or `RejectedFailure('already-owned')`.
+  Future<Result<void>> unlock(String uid, ShopItem item);
 
   Future<Result<void>> delete(String uid);
 }

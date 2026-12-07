@@ -86,6 +86,7 @@ class FirestoreLeaderboardRepository implements LeaderboardRepository {
         tx.update(ref, {
           'name': profile.displayName,
           'avatarKey': profile.avatar.name,
+          'frameKey': profile.frame.name,
           'totalXp': profile.totalXp,
           'updatedAt': FieldValue.serverTimestamp(),
         });
@@ -103,6 +104,7 @@ class FirestoreLeaderboardRepository implements LeaderboardRepository {
     uid: uid,
     name: m['name'] as String? ?? 'Player',
     avatar: AvatarKey.values.asNameMap()[m['avatarKey']] ?? AvatarKey.slash,
+    frame: FrameKey.values.asNameMap()[m['frameKey']] ?? FrameKey.none,
     totalXp: m['totalXp'] is num ? (m['totalXp'] as num).toInt() : 0,
     score: m[scoreField] is num ? (m[scoreField] as num).toInt() : 0,
   );

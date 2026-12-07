@@ -11,6 +11,7 @@ import '../../leaderboard/domain/leaderboard.dart';
 import '../../profile/domain/display_name.dart';
 import '../../profile/domain/player_profile.dart';
 import '../../profile/domain/profile_repository.dart';
+import '../../shop/domain/cosmetics.dart';
 import '../domain/app_user.dart';
 import '../domain/auth_repository.dart';
 
@@ -100,7 +101,8 @@ class SessionController extends GetxController {
         _random,
         _settings.isArabic ? 'لاعب' : 'Player',
       ),
-      avatar: AvatarKey.values[_random.nextInt(AvatarKey.values.length)],
+      avatar:
+          Cosmetics.freeAvatars[_random.nextInt(Cosmetics.freeAvatars.length)],
       locale: _settings.locale.value.languageCode,
     );
     _creating = false;
@@ -156,18 +158,20 @@ class SessionController extends GetxController {
   Future<Result<void>> updateProfile({
     String? displayName,
     AvatarKey? avatar,
+    FrameKey? frame,
   }) async {
     final uid = user.value!.uid;
     final r = await _profiles.update(
       uid,
       displayName: displayName,
       avatar: avatar,
+      frame: frame,
     );
     final p = profile.value;
     if (r is Ok && p != null && leaderboard != null) {
       unawaited(
         leaderboard!.syncProfile(
-          p.copyWith(displayName: displayName, avatar: avatar),
+          p.copyWith(displayName: displayName, avatar: avatar, frame: frame),
         ),
       );
     }
