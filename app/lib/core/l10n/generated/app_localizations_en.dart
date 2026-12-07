@@ -990,4 +990,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backToHome => 'Back to Home';
+
+  @override
+  String get chooseNameTitle => 'What should we call you?';
+
+  @override
+  String get chooseNameBody =>
+      'Your name shows in rooms and on leaderboards. You can change it later in Profile.';
+
+  @override
+  String get later => 'Later';
 }

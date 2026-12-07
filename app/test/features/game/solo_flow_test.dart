@@ -69,6 +69,8 @@ void main() {
     await t.pump(const Duration(milliseconds: 400));
     expect(find.byType(GamePage), findsOneWidget);
     expect(find.text('Get ready'), findsOneWidget);
+    // The countdown is centered horizontally.
+    expect(t.getCenter(find.text('Get ready')).dx, closeTo(390 / 2, 1));
 
     await advance(t, const Duration(seconds: 3));
     expect(find.text('Prompt 1'), findsOneWidget);

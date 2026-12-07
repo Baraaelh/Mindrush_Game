@@ -1831,6 +1831,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back to Home'**
   String get backToHome;
+
+  /// No description provided for @chooseNameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What should we call you?'**
+  String get chooseNameTitle;
+
+  /// No description provided for @chooseNameBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name shows in rooms and on leaderboards. You can change it later in Profile.'**
+  String get chooseNameBody;
+
+  /// No description provided for @later.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get later;
 }
 
 class _AppLocalizationsDelegate

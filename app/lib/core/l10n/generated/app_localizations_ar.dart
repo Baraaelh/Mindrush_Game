@@ -995,4 +995,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get backToHome => 'العودة إلى الرئيسية';
+
+  @override
+  String get chooseNameTitle => 'ما اسمك؟';
+
+  @override
+  String get chooseNameBody =>
+      'يظهر اسمك في الغرف ولوحات المتصدرين، ويمكنك تغييره لاحقًا من صفحة حسابك.';
+
+  @override
+  String get later => 'لاحقًا';
 }

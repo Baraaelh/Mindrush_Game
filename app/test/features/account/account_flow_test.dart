@@ -41,8 +41,17 @@ void main() {
     await settle(t);
 
     expect(find.byType(HomePage), findsOneWidget);
-    final name = profiles.docs.values.single.displayName;
-    expect(find.text(name), findsOneWidget);
+    // New guests are asked for a nickname once.
+    expect(find.text('What should we call you?'), findsOneWidget);
+    await t.enterText(find.byType(TextField), 'ab');
+    await t.pump();
+    expect(find.text('Use 3–16 letters, numbers or spaces.'), findsOneWidget);
+    await t.enterText(find.byType(TextField), 'Lina 7');
+    await t.pump();
+    await t.tap(find.text('Save'));
+    await settle(t);
+    expect(profiles.docs.values.single.displayName, 'Lina 7');
+    expect(find.text('Lina 7'), findsOneWidget);
     expect(find.text('Level 1'), findsOneWidget);
   });
 
@@ -63,6 +72,11 @@ void main() {
     await t.tap(find.text('Try again'));
     await settle(t);
     expect(find.byType(HomePage), findsOneWidget);
+    expect(
+      find.text('What should we call you?'),
+      findsNothing,
+      reason: 'Google gives a name',
+    );
   });
 
   testWidgets('blocked popup (web) explains what to do', (t) async {
