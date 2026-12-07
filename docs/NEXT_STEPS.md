@@ -12,7 +12,7 @@ Handoff note so any session can continue where the last one stopped.
 | M4 Private rooms (free plan, Firestore only) | Merged |
 | M5 XP, coins, missions, leaderboard | Merged |
 | Coin shop (avatars, frames) | Merged |
-| Host handover when the host disappears | PR open (branch `rooms/host-handover`) |
+| Host handover when the host disappears | Merged |
 | M6 Release prep | Not started |
 
 Firebase project: `mindrush-dev`, **Spark (free) plan**. Firestore, Anonymous and Google sign-in are set up, and rules are deployed.
