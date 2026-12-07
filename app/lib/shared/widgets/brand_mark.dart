@@ -27,6 +27,7 @@ class _Bars extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final w = size.width;
     final h = size.height;
+    // The two bars span 96% of the width; start at 2% so they are centered.
     Path bar(double x) => Path()
       ..moveTo(x + w * 0.22, 0)
       ..lineTo(x + w * 0.46, 0)
@@ -34,8 +35,8 @@ class _Bars extends CustomPainter {
       ..lineTo(x, h)
       ..close();
     canvas
-      ..drawPath(bar(0), Paint()..color = a)
-      ..drawPath(bar(w * 0.5), Paint()..color = b);
+      ..drawPath(bar(w * 0.02), Paint()..color = a)
+      ..drawPath(bar(w * 0.52), Paint()..color = b);
   }
 
   @override
