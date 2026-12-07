@@ -67,7 +67,9 @@ class _IconArt extends StatelessWidget {
             )
           : null,
     ),
-    child: Center(child: BrandMark(size: markSize)),
+    child: markSize > 0
+        ? Center(child: BrandMark(size: markSize))
+        : const SizedBox.expand(),
   );
 }
 
@@ -89,12 +91,18 @@ void main() {
   testWidgets('launcher icon sources', (t) async {
     await _size(t, const Size(1024, 1024), 1);
     // Full icon (legacy launcher, iOS, Play hi-res icon).
-    await t.pumpWidget(_canvas(const _IconArt(markSize: 420)));
+    await t.pumpWidget(_canvas(const _IconArt(markSize: 500)));
     await expectLater(
       find.byType(_IconArt),
       matchesGoldenFile('../assets/branding/icon.png'),
     );
-    // Adaptive icon foreground: the mark inside the 66% safe zone.
+    // Adaptive icon: gradient background layer, and the mark filling the
+    // 66% safe zone (no extra inset, see pubspec).
+    await t.pumpWidget(_canvas(const _IconArt(markSize: 0)));
+    await expectLater(
+      find.byType(_IconArt),
+      matchesGoldenFile('../assets/branding/icon_background.png'),
+    );
     await t.pumpWidget(
       _canvas(
         const ColoredBox(
@@ -111,7 +119,7 @@ void main() {
 
   testWidgets('play hi-res icon 512', (t) async {
     await _size(t, const Size(512, 512), 1);
-    await t.pumpWidget(_canvas(const _IconArt(markSize: 210)));
+    await t.pumpWidget(_canvas(const _IconArt(markSize: 250)));
     await expectLater(
       find.byType(_IconArt),
       matchesGoldenFile('../../docs/store/play-icon-512.png'),

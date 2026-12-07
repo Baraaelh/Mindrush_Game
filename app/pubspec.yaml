@@ -66,8 +66,9 @@ flutter_launcher_icons:
   ios: true
   image_path: "assets/branding/icon.png"
   remove_alpha_ios: true
-  adaptive_icon_background: "#101224"
+  adaptive_icon_background: "assets/branding/icon_background.png"
   adaptive_icon_foreground: "assets/branding/icon_foreground.png"
+  adaptive_icon_foreground_inset: 0
   web:
     generate: true
     image_path: "assets/branding/icon.png"
