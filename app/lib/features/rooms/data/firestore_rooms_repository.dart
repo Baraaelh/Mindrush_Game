@@ -107,6 +107,7 @@ class FirestoreRoomsRepository implements RoomsRepository {
     'uid': uid,
     ...profile,
     'joinedAt': FieldValue.serverTimestamp(),
+    'lastSeen': FieldValue.serverTimestamp(),
     'ready': ready,
     'score': 0,
     'correctCount': 0,
@@ -569,6 +570,49 @@ class FirestoreRoomsRepository implements RoomsRepository {
   });
 
   @override
+  Future<Result<void>> heartbeat(String roomId) => _run(
+    (uid) =>
+        _member(roomId, uid).update({'lastSeen': FieldValue.serverTimestamp()}),
+  );
+
+  /// One transaction: drops [uids] from the room and deletes their member
+  /// docs; takes over as host if the host is among them. The rules accept
+  /// it only for members silent longer than [RoomPresence.staleAfter].
+  @override
+  Future<Result<void>> removeStale(String roomId, List<String> uids) =>
+      _run((uid) async {
+        await _db.runTransaction<void>((tx) async {
+          final r = (await tx.get(_room(roomId))).data();
+          if (r == null) return;
+          final members = [for (final u in r['memberUids'] as List) '$u'];
+          if (!members.contains(uid)) _reject(RoomErrorCodes.notFound);
+          final gone = <String>[];
+          for (final u in uids) {
+            if (u == uid || !members.contains(u)) continue;
+            final m = (await tx.get(_member(roomId, u))).data();
+            final seen = _ms(m?['lastSeen']) ?? _ms(m?['joinedAt']);
+            final now = (sync ?? const SystemClock()).now().millisecondsSinceEpoch;
+            if (m == null ||
+                seen == null ||
+                now - seen > RoomPresence.staleAfter.inMilliseconds) {
+              gone.add(u);
+            }
+          }
+          if (gone.isEmpty) return;
+          final rest = members.where((u) => !gone.contains(u)).toList();
+          for (final u in gone) {
+            tx.delete(_member(roomId, u));
+          }
+          tx.update(_room(roomId), {
+            'memberUids': rest,
+            'memberCount': rest.length,
+            'stateVersion': (r['stateVersion'] as int) + 1,
+            if (gone.contains(r['hostUid'])) 'hostUid': uid,
+          });
+        });
+      });
+
+  @override
   Future<Result<void>> rematch(String roomId) => _run((uid) async {
     await _db.runTransaction<void>((tx) async {
       final r = (await tx.get(_room(roomId))).data();
@@ -684,6 +728,7 @@ class FirestoreRoomsRepository implements RoomsRepository {
   static Map<String, dynamic> normalizeMember(Map<String, dynamic> m) => {
     ...m,
     'joinedAt': _ms(m['joinedAt']),
+    'lastSeen': _ms(m['lastSeen']),
   };
 }
 

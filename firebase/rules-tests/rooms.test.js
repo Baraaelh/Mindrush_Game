@@ -173,3 +173,53 @@ describe('answers', () => {
     await assertFails(setDoc(doc(as('bob'), 'rooms/r1/answers/1_0_bob'), answer('bob')));
   });
 });
+
+describe('presence and host handover', () => {
+  const old = () => Timestamp.fromMillis(Date.now() - 120000);
+  async function seedSilent(uid, extra = {}) {
+    await seed(baseRoom({ memberUids: ['alice', 'bob', 'carol'], memberCount: 3, settings: { ...settings, maxPlayers: 4 }, ...extra }));
+    await env.withSecurityRulesDisabled((ctx) =>
+      updateDoc(doc(ctx.firestore(), `rooms/r1/members/${uid}`), { joinedAt: old(), lastSeen: old() }));
+  }
+  function drop(db, gone, over = {}) {
+    const rest = ['alice', 'bob', 'carol'].filter((u) => u !== gone);
+    const b = writeBatch(db);
+    b.delete(doc(db, `rooms/r1/members/${gone}`));
+    b.update(doc(db, 'rooms/r1'), { memberUids: rest, memberCount: rest.length, stateVersion: 2, ...over });
+    return b.commit();
+  }
+
+  it('players stamp only their own presence, with server time', async () => {
+    await seed();
+    await assertSucceeds(updateDoc(doc(as('bob'), 'rooms/r1/members/bob'), { lastSeen: serverTimestamp() }));
+    await assertFails(updateDoc(doc(as('bob'), 'rooms/r1/members/alice'), { lastSeen: serverTimestamp() }));
+    await assertFails(updateDoc(doc(as('bob'), 'rooms/r1/members/bob'), { lastSeen: Timestamp.fromMillis(Date.now() + 600000) }));
+  });
+
+  it('a member takes over from a silent host and removes them', async () => {
+    await seedSilent('alice');
+    await assertSucceeds(drop(as('bob'), 'alice', { hostUid: 'bob' }));
+  });
+
+  it('nobody takes over from a host who is still here', async () => {
+    await seed(baseRoom({ memberUids: ['alice', 'bob', 'carol'], memberCount: 3, settings: { ...settings, maxPlayers: 4 } }));
+    await assertFails(updateDoc(doc(as('bob'), 'rooms/r1'), { hostUid: 'bob', stateVersion: 2 }));
+    await assertFails(drop(as('bob'), 'alice', { hostUid: 'bob' }));
+  });
+
+  it('a member can only make themselves host', async () => {
+    await seedSilent('alice');
+    await assertFails(drop(as('bob'), 'alice', { hostUid: 'carol' }));
+  });
+
+  it('the host removes a silent player, but not an active one', async () => {
+    await seedSilent('carol');
+    await assertFails(drop(as('alice'), 'bob'));
+    await assertSucceeds(drop(as('alice'), 'carol'));
+  });
+
+  it('the host can still hand over when leaving', async () => {
+    await seed(baseRoom({ memberUids: ['alice', 'bob', 'carol'], memberCount: 3, settings: { ...settings, maxPlayers: 4 } }));
+    await assertSucceeds(drop(as('alice'), 'alice', { hostUid: 'bob' }));
+  });
+});

@@ -128,6 +128,7 @@ class RoomMember {
     this.score = 0,
     this.correctCount = 0,
     this.answeredRound = -1,
+    this.lastSeen,
   });
 
   final String uid;
@@ -138,4 +139,45 @@ class RoomMember {
   final int score;
   final int correctCount;
   final int answeredRound;
+
+  /// Last presence heartbeat (server time); null before the first one.
+  final DateTime? lastSeen;
+
+  DateTime get seenAt => lastSeen ?? joinedAt;
+}
+
+/// Presence: members send a heartbeat while they are in the room. A player
+/// silent for longer than [staleAfter] (app closed, connection lost) is
+/// removed by the others, and a silent host is replaced by the earliest
+/// member still here. Mirrored in firestore.rules (90 s).
+abstract final class RoomPresence {
+  static const heartbeat = Duration(seconds: 20);
+  static const staleAfter = Duration(seconds: 90);
+
+  static bool isStale(RoomMember m, DateTime now) =>
+      now.difference(m.seenAt) > staleAfter;
+
+  /// Uids that [myUid] should remove now: silent members, when [myUid] is
+  /// the host, or when the host is silent and [myUid] is the earliest
+  /// member still active (who then becomes host). Empty otherwise.
+  static List<String> toRemove({
+    required List<RoomMember> members,
+    required String hostUid,
+    required String myUid,
+    required DateTime now,
+  }) {
+    final stale = [
+      for (final m in members)
+        if (m.uid != myUid && isStale(m, now)) m.uid,
+    ];
+    if (stale.isEmpty) return const [];
+    if (hostUid == myUid) return stale;
+    final hostPresent = members.any((m) => m.uid == hostUid);
+    if (hostPresent && !stale.contains(hostUid)) return const [];
+    final active = [
+      for (final m in members)
+        if (!stale.contains(m.uid) && m.uid != hostUid) m,
+    ]..sort((a, b) => a.joinedAt.compareTo(b.joinedAt));
+    return active.isNotEmpty && active.first.uid == myUid ? stale : const [];
+  }
 }

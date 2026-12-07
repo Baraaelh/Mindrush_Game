@@ -49,6 +49,13 @@ abstract interface class RoomsRepository {
   });
   Future<Result<void>> rematch(String roomId);
 
+  /// Marks the current player as present (see [RoomPresence]).
+  Future<Result<void>> heartbeat(String roomId);
+
+  /// Removes silent members ([RoomPresence.toRemove]). If the host is among
+  /// them, the current player becomes host.
+  Future<Result<void>> removeStale(String roomId, List<String> uids);
+
   /// Emits null if the room disappears or the user can no longer read it.
   Stream<Room?> watchRoom(String roomId);
   Stream<List<RoomMember>> watchMembers(String roomId);
