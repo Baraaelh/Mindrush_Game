@@ -11,7 +11,7 @@ Handoff note so any session can continue where the last one stopped.
 | M3 Accounts, profile, settings (Firebase Auth + Firestore), web support | Merged |
 | M4 Private rooms (free plan, Firestore only) | Merged |
 | M5 XP, coins, missions, leaderboard | Merged |
-| Coin shop (avatars, frames) | PR open (branch `shop/cosmetics`) |
+| Coin shop (avatars, frames) | Merged |
 | M6 Release prep | Not started |
 
 Firebase project: `mindrush-dev`, **Spark (free) plan**. Firestore, Anonymous and Google sign-in are set up, and rules are deployed.
