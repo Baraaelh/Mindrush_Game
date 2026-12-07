@@ -8,3 +8,6 @@
 firebase-debug.log
 firestore-debug.log
 ui-debug.log
+
+# FVM (per-project Flutter version; the pinned version lives in .fvmrc)
+.fvm/

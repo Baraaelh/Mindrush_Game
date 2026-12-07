@@ -566,5 +566,8 @@
   "rematchWaiting": "Waiting for the host to start a rematch…",
   "roomGoneTitle": "Room no longer available",
   "roomGoneBody": "The room was closed. You can join another room or play solo.",
-  "backToHome": "Back to Home"
+  "backToHome": "Back to Home",
+  "chooseNameTitle": "What should we call you?",
+  "chooseNameBody": "Your name shows in rooms and on leaderboards. You can change it later in Profile.",
+  "later": "Later"
 }

@@ -9,7 +9,7 @@ import '../features/game/domain/repositories/question_repository.dart';
 import '../features/game/domain/repositories/report_repository.dart';
 import '../features/profile/data/firestore_profile_repository.dart';
 import '../features/profile/domain/profile_repository.dart';
-import '../features/rooms/data/firebase_rooms_repository.dart';
+import '../features/rooms/data/firestore_rooms_repository.dart';
 import '../features/rooms/domain/rooms_repository.dart';
 
 /// Data sources and services the app runs on. Production uses Firebase and
@@ -33,14 +33,22 @@ class AppServices {
   }) {
     // One synced clock: room calls keep it aligned with the server.
     final clock = ServerSyncedClock();
+    final auth = FirebaseAuthRepository();
+    final questions = AssetQuestionRepository();
     return AppServices(
-      auth: FirebaseAuthRepository(),
+      auth: auth,
       profiles: FirestoreProfileRepository(),
-      questions: AssetQuestionRepository(),
+      questions: questions,
       bestScores: PrefsBestScoreRepository(prefs),
       reports: LocalReportRepository(),
       clock: clock,
-      rooms: FirebaseRoomsRepository(sync: clock),
+      // Free-plan rooms (Firestore only). FirebaseRoomsRepository is the
+      // Cloud Functions variant, for projects on the Blaze plan.
+      rooms: FirestoreRoomsRepository(
+        bank: questions,
+        uid: () => auth.currentUser?.uid,
+        sync: clock,
+      ),
       appVersion: appVersion,
     );
   }

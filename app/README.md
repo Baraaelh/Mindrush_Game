@@ -9,6 +9,16 @@ flutter pub get
 flutter run
 ```
 
+### Using FVM (if you need another Flutter version for other projects)
+
+The repo pins its Flutter version in [`.fvmrc`](../.fvmrc). With [FVM](https://fvm.app) installed (`dart pub global activate fvm`; on Windows also turn on Developer Mode), run once inside the repo:
+
+```bash
+fvm install
+```
+
+Then use `fvm flutter ...` instead of `flutter ...` in this project, e.g. `fvm flutter pub get` and `fvm flutter run`. Your global Flutter stays untouched.
+
 ## Everyday commands
 
 | Command | What it does |

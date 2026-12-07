@@ -63,22 +63,111 @@ service cloud.firestore {
       allow delete: if isOwner(uid);
     }
 
-    // Multiplayer rooms (M4). Every write goes through Cloud Functions;
-    // clients can only read rooms they are in. Answer keys (private/),
-    // submitted answers (answers/) and code lookups (roomCodes/) stay
-    // server-only, so nobody can see the correct answer before the reveal.
+    // Multiplayer rooms (M4), free plan: no server code. Members change the
+    // room with client transactions; these rules keep it honest:
+    // membership, one version step per change, fixed room settings, and
+    // answers accepted only before the deadline by the server's clock.
+    function roomPath(roomId) {
+      return /databases/$(database)/documents/rooms/$(roomId);
+    }
+    function memberPath(roomId, uid) {
+      return /databases/$(database)/documents/rooms/$(roomId)/members/$(uid);
+    }
     function isRoomMember(roomId) {
-      return signedIn()
-        && exists(/databases/$(database)/documents/rooms/$(roomId)/members/$(request.auth.uid));
+      return signedIn() && exists(memberPath(roomId, request.auth.uid));
+    }
+    function willBeRoomMember(roomId) {
+      return signedIn() && existsAfter(memberPath(roomId, request.auth.uid));
+    }
+
+    match /roomCodes/{code} {
+      // Look up one code at a time; codes cannot be listed.
+      allow get: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['roomId', 'createdAt'])
+        && getAfter(roomPath(request.resource.data.roomId)).data.hostUid == request.auth.uid
+        && getAfter(roomPath(request.resource.data.roomId)).data.code == code;
+      // Removed together with its room by the last player to leave.
+      allow delete: if signedIn() && !existsAfter(roomPath(resource.data.roomId));
     }
 
     match /rooms/{roomId} {
-      allow read: if isRoomMember(roomId);
-      allow write: if false;
+      // A joining player reads the room by id (ids come only from codes);
+      // rooms cannot be listed or queried by outsiders.
+      allow get: if signedIn();
+      allow list: if false;
+
+      allow create: if signedIn()
+        && request.resource.data.hostUid == request.auth.uid
+        && request.resource.data.phase == 'lobby'
+        && request.resource.data.stateVersion == 1
+        && request.resource.data.matchNo == 0
+        && request.resource.data.memberUids == [request.auth.uid]
+        && request.resource.data.memberCount == 1
+        && request.resource.data.settings.maxPlayers is int
+        && request.resource.data.settings.maxPlayers >= 2
+        && request.resource.data.settings.maxPlayers <= 8
+        && request.resource.data.settings.questionDurationMs is int
+        && request.resource.data.settings.questionDurationMs >= 5000
+        && request.resource.data.settings.questionDurationMs <= 60000
+        && existsAfter(memberPath(roomId, request.auth.uid));
+
+      // Members (or a player joining in the same transaction) advance the
+      // room one version at a time; settings and identity never change.
+      allow update: if (isRoomMember(roomId) || willBeRoomMember(roomId))
+        && request.resource.data.stateVersion == resource.data.stateVersion + 1
+        && request.resource.data.code == resource.data.code
+        && request.resource.data.settings == resource.data.settings
+        && request.resource.data.languageCode == resource.data.languageCode
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.memberCount == request.resource.data.memberUids.size()
+        && request.resource.data.memberCount <= resource.data.settings.maxPlayers
+        && request.resource.data.hostUid in request.resource.data.memberUids
+        // Only the host starts a match or a rematch.
+        && (request.resource.data.phase == resource.data.phase
+            || !(resource.data.phase in ['lobby', 'finished'])
+            || resource.data.hostUid == request.auth.uid);
+
+      // The last member leaving deletes the room.
+      allow delete: if isRoomMember(roomId) && resource.data.memberCount <= 1;
 
       match /members/{uid} {
         allow read: if isRoomMember(roomId);
-        allow write: if false;
+        // A joining player checks whether they are already in.
+        allow get: if signedIn() && request.auth.uid == uid;
+
+        // Join (or create) with zeroed scores, only while in the lobby.
+        allow create: if request.auth.uid == uid
+          && getAfter(roomPath(roomId)).data.phase == 'lobby'
+          && uid in getAfter(roomPath(roomId)).data.memberUids
+          && request.resource.data.uid == uid
+          && request.resource.data.score == 0
+          && request.resource.data.correctCount == 0
+          && request.resource.data.totalResponseMs == 0
+          && request.resource.data.joinedAt == request.time;
+
+        // Scores are written by whoever reveals a round; names and join
+        // times never change.
+        allow update: if isRoomMember(roomId)
+          && request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['ready', 'score', 'correctCount', 'totalResponseMs', 'answeredRound']);
+
+        allow delete: if request.auth.uid == uid;
+      }
+
+      match /answers/{answerId} {
+        allow read: if isRoomMember(roomId);
+
+        // One answer per player per round, before the deadline (server time).
+        allow create: if isRoomMember(roomId)
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.submittedAt == request.time
+          && answerId == string(get(roomPath(roomId)).data.matchNo) + '_'
+               + string(request.resource.data.round) + '_' + request.auth.uid
+          && get(roomPath(roomId)).data.phase == 'question'
+          && get(roomPath(roomId)).data.round == request.resource.data.round
+          && request.time <= get(roomPath(roomId)).data.questionStartedAt
+               + duration.value(get(roomPath(roomId)).data.settings.questionDurationMs + 800, 'ms');
       }
     }
 

@@ -14,7 +14,7 @@ import '../../domain/repositories/question_repository.dart';
 ///
 /// Development content for offline solo play until questions are served
 /// from the backend. Malformed entries are skipped rather than crashing.
-class AssetQuestionRepository implements QuestionRepository {
+class AssetQuestionRepository implements QuestionRepository, QuestionBank {
   AssetQuestionRepository({AssetBundle? bundle, Random? random})
     : _bundle = bundle ?? rootBundle,
       _random = random ?? Random();
@@ -22,6 +22,12 @@ class AssetQuestionRepository implements QuestionRepository {
   final AssetBundle _bundle;
   final Random _random;
   final Map<String, List<Question>> _cache = {};
+
+  @override
+  Future<List<Question>> all(String languageCode) async =>
+      _cache[languageCode] ??= parse(
+        await _bundle.loadString(assetPath(languageCode)),
+      );
 
   static String assetPath(String languageCode) =>
       'assets/questions/questions_$languageCode.json';

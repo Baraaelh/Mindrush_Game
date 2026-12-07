@@ -40,6 +40,11 @@ class SessionController extends GetxController {
   final user = Rxn<AppUser>();
   final profile = Rxn<PlayerProfile>();
 
+  /// True right after a guest account got a generated name, so the app can
+  /// ask the player what to call them. The UI resets it once handled.
+  final askForName = false.obs;
+  bool _newGuest = false;
+
   StreamSubscription<AppUser?>? _authSub;
   StreamSubscription<PlayerProfile?>? _profileSub;
   bool _creating = false;
@@ -94,7 +99,12 @@ class SessionController extends GetxController {
       locale: _settings.locale.value.languageCode,
     );
     _creating = false;
-    if (result is Err) status.value = SessionStatus.failed;
+    if (result is Err) {
+      status.value = SessionStatus.failed;
+    } else if (_newGuest) {
+      _newGuest = false;
+      askForName.value = true;
+    }
   }
 
   /// Retries after [SessionStatus.failed].
@@ -106,7 +116,11 @@ class SessionController extends GetxController {
     _onUser(u);
   }
 
-  Future<Result<AppUser>> signInAsGuest() => _auth.signInAsGuest();
+  Future<Result<AppUser>> signInAsGuest() {
+    _newGuest = true;
+    return _auth.signInAsGuest();
+  }
+
   Future<Result<AppUser>> signInWithGoogle() => _auth.signInWithGoogle();
   Future<Result<AppUser>> linkGoogle() => _auth.linkGoogle();
   Future<Result<void>> signOut() => _auth.signOut();

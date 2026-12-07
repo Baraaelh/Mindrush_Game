@@ -29,62 +29,67 @@ class CountdownView extends StatelessWidget {
         ? 0.0
         : remaining.inMilliseconds / total.inMilliseconds;
 
+    // Full width so every line is centered (a bare Column hugs its widest
+    // child and sticks to the start edge).
     return Padding(
       padding: const EdgeInsetsDirectional.symmetric(horizontal: MrSpace.s5),
-      child: Column(
-        children: [
-          const SizedBox(height: MrSpace.s10),
-          Text(
-            l10n.nextUp.toUpperCase(),
-            style: t.overline.copyWith(color: c.inkMuted),
-          ),
-          const SizedBox(height: MrSpace.s1),
-          Text(
-            l10n.questionXofY(1, state.total),
-            style: t.titleLg.copyWith(color: c.ink),
-          ),
-          const SizedBox(height: MrSpace.s3),
-          MrChip(
-            parts: [
-              categoryLabel(state.config.category, l10n),
-              difficultyLabel(state.config.difficulty, l10n),
-            ],
-          ),
-          const Spacer(),
-          Semantics(
-            liveRegion: true,
-            label: '$seconds',
-            child: SizedBox.square(
-              dimension: 192,
-              child: CustomPaint(
-                painter: _BigRing(
-                  progress: progress.clamp(0.0, 1.0),
-                  track: c.surface300,
-                  bar: c.secondary400,
-                  clockwise: Directionality.of(context) == TextDirection.ltr,
-                ),
-                child: Center(
-                  child: Text(
-                    '$seconds',
-                    style: t.numeric.copyWith(
-                      fontSize: 88,
-                      height: 1,
-                      color: c.ink,
+      child: SizedBox(
+        width: double.infinity,
+        child: Column(
+          children: [
+            const SizedBox(height: MrSpace.s10),
+            Text(
+              l10n.nextUp.toUpperCase(),
+              style: t.overline.copyWith(color: c.inkMuted),
+            ),
+            const SizedBox(height: MrSpace.s1),
+            Text(
+              l10n.questionXofY(1, state.total),
+              style: t.titleLg.copyWith(color: c.ink),
+            ),
+            const SizedBox(height: MrSpace.s3),
+            MrChip(
+              parts: [
+                categoryLabel(state.config.category, l10n),
+                difficultyLabel(state.config.difficulty, l10n),
+              ],
+            ),
+            const Spacer(),
+            Semantics(
+              liveRegion: true,
+              label: '$seconds',
+              child: SizedBox.square(
+                dimension: 192,
+                child: CustomPaint(
+                  painter: _BigRing(
+                    progress: progress.clamp(0.0, 1.0),
+                    track: c.surface300,
+                    bar: c.secondary400,
+                    clockwise: Directionality.of(context) == TextDirection.ltr,
+                  ),
+                  child: Center(
+                    child: Text(
+                      '$seconds',
+                      style: t.numeric.copyWith(
+                        fontSize: 88,
+                        height: 1,
+                        color: c.ink,
+                      ),
                     ),
                   ),
                 ),
               ),
             ),
-          ),
-          const SizedBox(height: MrSpace.s8),
-          Text(l10n.getReady, style: t.titleLg.copyWith(color: c.ink)),
-          const SizedBox(height: MrSpace.s1),
-          Text(
-            l10n.secondsOnClock(state.config.questionDuration.inSeconds),
-            style: t.body.copyWith(color: c.inkMuted),
-          ),
-          const Spacer(flex: 2),
-        ],
+            const SizedBox(height: MrSpace.s8),
+            Text(l10n.getReady, style: t.titleLg.copyWith(color: c.ink)),
+            const SizedBox(height: MrSpace.s1),
+            Text(
+              l10n.secondsOnClock(state.config.questionDuration.inSeconds),
+              style: t.body.copyWith(color: c.inkMuted),
+            ),
+            const Spacer(flex: 2),
+          ],
+        ),
       ),
     );
   }

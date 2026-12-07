@@ -121,7 +121,7 @@ You should see the splash screen, then onboarding. "Play as Guest" creates a pro
 
 ## Rules tests (Firestore emulator)
 
-Requires Node.js and Java 11 or newer.
+Requires Node.js and Java 21 or newer.
 
 ```bash
 cd firebase/rules-tests && npm install
@@ -131,52 +131,29 @@ cd firebase/rules-tests && npm install
 npm test
 ```
 
-## Multiplayer rooms (M4): Cloud Functions
+## Multiplayer rooms (M4): free plan
 
-Rooms run on Cloud Functions in `functions/` (TypeScript). The server owns phases, deadlines, answer keys and scores; the app only listens and sends answers.
+Rooms run on **Firestore alone**, so they work on the free Spark plan with no Cloud Functions and no card. Players change the room through client transactions, and `firebase/firestore.rules` keeps it honest:
+- only members read a room's details;
+- each change advances `stateVersion` by exactly one;
+- room settings cannot be edited after creation;
+- only the host starts a match or a rematch;
+- answers are accepted only before the deadline, using the server's clock.
 
-### Try rooms locally first (free, no Blaze needed)
-
-Requires Node.js 22 and Java 11 or newer.
-
-```bash
-cd functions && npm install && npm run build
-```
-
-From the repository root, start the emulators:
+The only deploy step is the rules, from the repository root:
 
 ```bash
-firebase emulators:start --only auth,firestore,functions
+firebase deploy --only firestore:rules
 ```
 
-In another terminal, run the app against them. On Chrome:
+Then run the app normally (`flutter run`) on two devices: one creates a room, the other enters the code.
 
-```bash
-cd app && flutter run -d chrome --dart-define=USE_EMULATORS=true
-```
+Trade-off: every device has the question bank, so a determined player could look up answers. That is acceptable for private rooms among friends.
 
-On an Android emulator, add `--dart-define=EMULATOR_HOST=10.0.2.2`. Open two browser windows (or Chrome and the Android emulator) to play against yourself. Emulator accounts and data are separate from the real project and reset when the emulators stop.
+### Optional: Cloud Functions variant
 
-### Deploy to the real project
-
-1. **Upgrade to Blaze.** Firebase console → the plan badge at the bottom left (**Spark**) → **Upgrade** → **Blaze**. Add a budget alert (for example 5 USD) when asked. Development traffic normally stays inside the free tier.
-2. **Check the region.** `functions/src/config.ts` (`REGION`) and `app/lib/core/config/backend_config.dart` (`functionsRegion`) are both `europe-west1`. If your Firestore database is elsewhere (Firestore → the location shown at the top), set both to the nearest Cloud Functions region and keep them identical.
-3. **Deploy functions and rules** from the repository root:
-
-```bash
-firebase deploy --only functions,firestore:rules
-```
-
-The first deploy enables the required Google Cloud APIs and can take a few minutes. `submitAnswer` and `advanceRound` keep one warm instance each (`minInstances: 1`) so answers are fast; this has a small monthly cost. Set `warm: false` in `functions/src/index.ts` to turn it off while testing.
-
-### Backend tests
-
-```bash
-cd functions && npm test
-```
-
-Unit tests run in Node; integration tests start the Auth, Firestore and Functions emulators and play real matches with shortened timers.
+`functions/` holds a server-authoritative version of the same rooms (hidden answer keys, server-side scoring). It needs the Blaze plan. To use it, deploy with `firebase deploy --only functions` and switch `AppServices.production` to `FirebaseRoomsRepository`. Its tests run locally: `cd functions && npm test` (Node.js 22+, Java 21+).
 
 ## Cost note
 
-M3 fits in the free Spark plan. Deploying the M4 Cloud Functions requires the pay-as-you-go **Blaze** plan (local emulator testing does not); set a budget alert when you upgrade.
+Everything the app uses (Auth, Firestore, rooms, web hosting) fits in the free Spark plan. Only the optional Cloud Functions variant needs Blaze.
