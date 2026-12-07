@@ -4,7 +4,7 @@
     "start_url": ".",
     "display": "standalone",
     "background_color": "#101224",
-    "theme_color": "#101224",
+    "theme_color": "#7565F6",
     "description": "Fast trivia battles. Play solo or challenge friends with a room code.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,

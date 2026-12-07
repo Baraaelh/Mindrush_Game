@@ -13,7 +13,7 @@ Handoff note so any session can continue where the last one stopped.
 | M5 XP, coins, missions, leaderboard | Merged |
 | Coin shop (avatars, frames) | Merged |
 | Host handover when the host disappears | Merged |
-| M6 Release prep | Not started |
+| M6 Release prep (Play) | In progress: `m6/play-release` |
 
 Firebase project: `mindrush-dev`, **Spark (free) plan**. Firestore, Anonymous and Google sign-in are set up, and rules are deployed.
 
@@ -40,10 +40,15 @@ Host handover (fixed): every member sends a presence heartbeat (`lastSeen`) ever
 - The leaderboard entry must show the profile's own avatar and frame.
 - Open the shop from the coin pill (Home, Profile, Missions) or by tapping the avatar on Profile.
 
+## M6 Play release
+
+Done on `m6/play-release`: release signing from `android/key.properties`, INTERNET permission, app name, launcher icons and splash, store icon/feature graphic/screenshots (`app/tool/store_assets_test.dart`), hosted privacy/terms/delete-account pages (`app/web/*.html`, `firebase.json` hosting), in-app links (`AppLinks`), store texts and Data safety answers (`docs/store/listing.md`). The owner's steps are in `docs/play-release.md`.
+
+Still open: the real support email (placeholder `CONTACT_EMAIL@example.com`), Play account, upload key, SHA-1s in Firebase, closed test.
+
 ## After that
 
-- Host claim when the host leaves a room.
-- **M6:** signed release build, app icon and store assets, privacy policy and terms pages, App Check, a separate production Firebase project, Firebase Hosting for the web build, and invite links that open a room directly.
+- App Check, a separate production Firebase project, and invite links that open a room directly.
 
 ## Costs to know
 

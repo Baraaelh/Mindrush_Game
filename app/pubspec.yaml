@@ -1,7 +1,7 @@
 name: mindrush
 description: "MindRush: multiplayer brain and trivia game."
 publish_to: 'none'
-version: 0.1.0+1
+version: 1.0.0+1
 
 environment:
   sdk: ^3.14.0
@@ -21,6 +21,7 @@ dependencies:
   package_info_plus: ^10.2.2
   share_plus: ^13.3.1
   shared_preferences: ^2.5.6
+  url_launcher: ^6.3.3
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -28,6 +29,8 @@ dev_dependencies:
   mocktail: ^1.0.5
   fake_cloud_firestore: ^4.5.0
   firebase_auth_mocks: ^0.16.0
+  flutter_launcher_icons: ^0.14.4
+  flutter_native_splash: ^2.4.8
 
 flutter:
   uses-material-design: true
@@ -53,3 +56,29 @@ flutter:
           weight: 600
         - asset: assets/fonts/IBMPlexSansArabic-Bold.ttf
           weight: 700
+
+# Launcher icons and splash: sources in assets/branding (rendered by
+# tool/store_assets_test.dart). Regenerate with:
+#   fvm dart run flutter_launcher_icons
+#   fvm dart run flutter_native_splash:create
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/branding/icon.png"
+  remove_alpha_ios: true
+  adaptive_icon_background: "#101224"
+  adaptive_icon_foreground: "assets/branding/icon_foreground.png"
+  web:
+    generate: true
+    image_path: "assets/branding/icon.png"
+    background_color: "#101224"
+    theme_color: "#7565F6"
+
+flutter_native_splash:
+  color: "#101224"
+  image: "assets/branding/icon_foreground.png"
+  android_12:
+    color: "#101224"
+    image: "assets/branding/icon_foreground.png"
+    icon_background_color: "#101224"
+  web: false

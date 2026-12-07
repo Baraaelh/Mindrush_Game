@@ -2215,6 +2215,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{key, select, none{No frame} violet{Violet} cyan{Cyan} ember{Ember} gold{Gold} aurora{Aurora} spectrum{Spectrum} other{?}}'**
   String frameName(String key);
+
+  /// No description provided for @linkFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the link.'**
+  String get linkFailed;
+
+  /// No description provided for @emailUs.
+  ///
+  /// In en, this message translates to:
+  /// **'Email us at {email}'**
+  String emailUs(String email);
 }
 
 class _AppLocalizationsDelegate

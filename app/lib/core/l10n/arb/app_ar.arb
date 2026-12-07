@@ -352,5 +352,7 @@
   "shopOffline": "ما في نت. اتصل عشان تشتري.",
   "shopFailed": "ما زبط الشراء، جرّب كمان مرة.",
   "avatarName": "{key, select, slash{برق} wave{موجة} peak{قمة} orbit{مدار} grid{شبكة} hex{سداسي} nova{نوفا} pulse{نبض} comet{مذنّب} prism{ماسة} atom{ذرّة} crown{تاج} other{?}}",
-  "frameName": "{key, select, none{بدون إطار} violet{بنفسجي} cyan{سماوي} ember{جمر} gold{ذهبي} aurora{شفق} spectrum{طيف} other{?}}"
+  "frameName": "{key, select, none{بدون إطار} violet{بنفسجي} cyan{سماوي} ember{جمر} gold{ذهبي} aurora{شفق} spectrum{طيف} other{?}}",
+  "linkFailed": "ما قدرنا نفتح الرابط.",
+  "emailUs": "راسلنا على {email}"
 }

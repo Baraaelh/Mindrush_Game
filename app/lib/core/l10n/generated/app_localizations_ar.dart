@@ -1249,4 +1249,12 @@ class AppLocalizationsAr extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get linkFailed => 'ما قدرنا نفتح الرابط.';
+
+  @override
+  String emailUs(String email) {
+    return 'راسلنا على $email';
+  }
 }

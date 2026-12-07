@@ -764,5 +764,14 @@
         "type": "String"
       }
     }
+  },
+  "linkFailed": "Couldn't open the link.",
+  "emailUs": "Email us at {email}",
+  "@emailUs": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
   }
 }
