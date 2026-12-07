@@ -336,6 +336,21 @@ service cloud.firestore {
     function willBeRoomMember(roomId) {
       return signedIn() && existsAfter(memberPath(roomId, request.auth.uid));
     }
+    // Presence (RoomPresence in the app): a member silent for more than
+    // 90 s may be removed by the others.
+    function staleMember(m) {
+      return m.get('lastSeen', m.joinedAt) < request.time - duration.value(90, 's');
+    }
+    // The host changes only when the host hands over (leaving), or when a
+    // member takes over from a host that is gone or silent.
+    function validHostChange(roomId) {
+      let oldHost = resource.data.hostUid;
+      return request.resource.data.hostUid == oldHost
+        || oldHost == request.auth.uid
+        || (request.resource.data.hostUid == request.auth.uid
+            && (!exists(memberPath(roomId, oldHost))
+                || staleMember(get(memberPath(roomId, oldHost)).data)));
+    }
 
     match /roomCodes/{code} {
       // Look up one code at a time; codes cannot be listed.
@@ -380,6 +395,7 @@ service cloud.firestore {
         && request.resource.data.memberCount == request.resource.data.memberUids.size()
         && request.resource.data.memberCount <= resource.data.settings.maxPlayers
         && request.resource.data.hostUid in request.resource.data.memberUids
+        && validHostChange(roomId)
         // Only the host starts a match or a rematch.
         && (request.resource.data.phase == resource.data.phase
             || !(resource.data.phase in ['lobby', 'finished'])
@@ -404,12 +420,18 @@ service cloud.firestore {
           && request.resource.data.joinedAt == request.time;
 
         // Scores are written by whoever reveals a round; names and join
-        // times never change.
+        // times never change. Each player stamps only their own presence.
         allow update: if isRoomMember(roomId)
           && request.resource.data.diff(resource.data).affectedKeys()
-               .hasOnly(['ready', 'score', 'correctCount', 'totalResponseMs', 'answeredRound']);
+               .hasOnly(['ready', 'score', 'correctCount', 'totalResponseMs',
+                         'answeredRound', 'lastSeen'])
+          && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['lastSeen'])
+              || (request.auth.uid == uid
+                  && request.resource.data.lastSeen == request.time));
 
-        allow delete: if request.auth.uid == uid;
+        // Leaving, or removed by another member after going silent.
+        allow delete: if request.auth.uid == uid
+          || (isRoomMember(roomId) && staleMember(resource.data));
       }
 
       match /answers/{answerId} {

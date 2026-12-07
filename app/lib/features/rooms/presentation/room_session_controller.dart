@@ -1,10 +1,12 @@
 import 'dart:async';
 
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:get/get.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../app/routes/app_routes.dart';
+import '../../../core/clock/clock.dart';
 import '../../../core/errors/failure.dart';
 import '../../../core/errors/result.dart';
 import '../../rewards/domain/progression.dart';
@@ -23,7 +25,10 @@ class RoomSessionController extends GetxController {
     required this.myUid,
     this.navigate = true,
     this.progression,
-  });
+    Clock? clock,
+  }) : _clock = clock ?? const SystemClock();
+
+  final Clock _clock;
 
   final RoomsRepository _rooms;
 
@@ -47,6 +52,9 @@ class RoomSessionController extends GetxController {
   StreamSubscription<List<RoomMember>>? _memberSub;
   bool _seenRoom = false;
   bool _leaving = false;
+  Timer? _presence;
+  AppLifecycleListener? _lifecycle;
+  bool _pruning = false;
 
   bool get isHost => room.value?.hostUid == myUid;
 
@@ -71,6 +79,7 @@ class RoomSessionController extends GetxController {
     _roomSub = _rooms.watchRoom(roomId).listen(_onRoom);
     _memberSub = _rooms.watchMembers(roomId).listen((ms) {
       members.assignAll(ms);
+      unawaited(_removeSilent());
       if (_seenRoom &&
           !_leaving &&
           ms.isNotEmpty &&
@@ -80,12 +89,50 @@ class RoomSessionController extends GetxController {
     });
   }
 
+  void _startPresence() {
+    if (_presence != null) return;
+    _presence = Timer.periodic(RoomPresence.heartbeat, (_) => _beat());
+    _lifecycle = AppLifecycleListener(onResume: _beat);
+    _beat();
+  }
+
+  /// Tells the others we are still here, then removes anyone gone silent
+  /// (taking over as host if the host left without saying so).
+  void _beat() {
+    if (_leaving || lost.value) return;
+    unawaited(_rooms.heartbeat(roomId));
+    unawaited(_removeSilent());
+  }
+
+  Future<void> _removeSilent() async {
+    final r = room.value;
+    if (r == null || _pruning || _leaving) return;
+    final uids = RoomPresence.toRemove(
+      members: members,
+      hostUid: r.hostUid,
+      myUid: myUid,
+      now: _clock.now(),
+    );
+    if (uids.isEmpty) return;
+    _pruning = true;
+    await _rooms.removeStale(roomId, uids);
+    _pruning = false;
+  }
+
+  void _stopPresence() {
+    _presence?.cancel();
+    _presence = null;
+    _lifecycle?.dispose();
+    _lifecycle = null;
+  }
+
   void _onRoom(Room? r) {
     if (r == null) {
       if (_seenRoom && !_leaving) _markLost();
       return;
     }
     _seenRoom = true;
+    _startPresence();
     final previous = room.value?.phase;
     room.value = r;
     _trackStreak(r);
@@ -155,6 +202,7 @@ class RoomSessionController extends GetxController {
   }
 
   void _markLost() {
+    _stopPresence();
     lost.value = true;
   }
 
@@ -195,6 +243,7 @@ class RoomSessionController extends GetxController {
   /// gone (they still read it during the exit transition).
   void exitToHome() {
     _leaving = true;
+    _stopPresence();
     unawaited(_roomSub?.cancel());
     unawaited(_memberSub?.cancel());
     if (navigate) Get.until((route) => route.isFirst);
@@ -214,6 +263,7 @@ class RoomSessionController extends GetxController {
 
   @override
   void onClose() {
+    _stopPresence();
     unawaited(_roomSub?.cancel());
     unawaited(_memberSub?.cancel());
     super.onClose();
@@ -237,6 +287,7 @@ void enterRoom({
       progression: Get.isRegistered<ProgressionRepository>()
           ? Get.find<ProgressionRepository>()
           : null,
+      clock: Get.isRegistered<Clock>() ? Get.find<Clock>() : null,
     ),
     permanent: true,
   );

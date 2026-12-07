@@ -134,6 +134,14 @@ class FirebaseRoomsRepository implements RoomsRepository {
   Future<Result<void>> rematch(String roomId) async =>
       (await _call('rematch', {'roomId': roomId})).map((_) {});
 
+  // The Cloud Functions variant tracks presence on the server.
+  @override
+  Future<Result<void>> heartbeat(String roomId) async => const Ok(null);
+
+  @override
+  Future<Result<void>> removeStale(String roomId, List<String> uids) async =>
+      const Ok(null);
+
   @override
   Stream<Room?> watchRoom(String roomId) => _db
       .collection('rooms')
@@ -258,5 +266,6 @@ class FirebaseRoomsRepository implements RoomsRepository {
     score: _int(m['score']),
     correctCount: _int(m['correctCount']),
     answeredRound: _int(m['answeredRound'], -1),
+    lastSeen: _time(m['lastSeen']),
   );
 }

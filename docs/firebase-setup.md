@@ -141,6 +141,7 @@ Rooms run on **Firestore alone**, so they work on the free Spark plan with no Cl
 - room settings cannot be edited after creation;
 - only the host starts a match or a rematch;
 - answers are accepted only before the deadline, using the server's clock.
+- a player silent for more than 90 s (app closed, connection lost) can be removed by the others, and a silent host is replaced by the earliest member still here.
 
 The only deploy step is rules and indexes, from the repository root:
 

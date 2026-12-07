@@ -245,6 +245,30 @@ void main() {
     );
   });
 
+  test('presence: heartbeat, and a silent host is replaced', () async {
+    final ref = await lobbyWithBob();
+    final aliceDoc = db.doc('rooms/${ref.roomId}/members/alice');
+    expect((await repo.heartbeat(ref.roomId)).isOk, isTrue);
+    expect(
+      (await db.doc('rooms/${ref.roomId}/members/bob').get())['lastSeen'],
+      isNotNull,
+    );
+
+    // Alice is still here: nothing happens.
+    expect((await repo.removeStale(ref.roomId, ['alice'])).isOk, isTrue);
+    expect((await room(ref.roomId))['hostUid'], 'alice');
+
+    // Alice went silent two minutes ago: Bob takes over.
+    final old = DateTime.now().toUtc().subtract(const Duration(minutes: 2));
+    await aliceDoc.update({'lastSeen': old, 'joinedAt': old});
+    expect((await repo.removeStale(ref.roomId, ['alice'])).isOk, isTrue);
+    final r = await room(ref.roomId);
+    expect(r['hostUid'], 'bob');
+    expect(r['memberUids'], ['bob']);
+    expect(r['memberCount'], 1);
+    expect((await aliceDoc.get()).exists, isFalse);
+  });
+
   test('response time is clamped against server time', () {
     expect(
       RoomLogic.responseMs(

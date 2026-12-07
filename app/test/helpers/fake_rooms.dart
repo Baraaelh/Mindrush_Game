@@ -428,6 +428,63 @@ class FakeRoomsRepository implements RoomsRepository {
     return const Ok(null);
   }
 
+  int heartbeats = 0;
+
+  @override
+  Future<Result<void>> heartbeat(String roomId) async {
+    heartbeats++;
+    final m = members[roomId]?[myUid];
+    if (m != null) members[roomId]![myUid] = _seen(m, clock.now());
+    return const Ok(null);
+  }
+
+  /// Sets when [uids] were last seen, in one update (tests use it to leave
+  /// the others silent).
+  void setLastSeen(String roomId, List<String> uids, DateTime at) {
+    for (final u in uids) {
+      members[roomId]![u] = _seen(members[roomId]![u]!, at);
+    }
+    _publish(roomId);
+  }
+
+  static RoomMember _seen(RoomMember m, DateTime at) => RoomMember(
+    uid: m.uid,
+    displayName: m.displayName,
+    avatarKey: m.avatarKey,
+    joinedAt: m.joinedAt,
+    ready: m.ready,
+    score: m.score,
+    correctCount: m.correctCount,
+    answeredRound: m.answeredRound,
+    lastSeen: at,
+  );
+
+  final removed = <String>[];
+
+  @override
+  Future<Result<void>> removeStale(String roomId, List<String> uids) async {
+    final room = rooms[roomId];
+    if (room == null) return const Ok(null);
+    final now = clock.now();
+    final gone = [
+      for (final u in uids)
+        if (members[roomId]![u] case final m? when RoomPresence.isStale(m, now))
+          u,
+    ];
+    if (gone.isEmpty) return const Ok(null);
+    for (final u in gone) {
+      members[roomId]!.remove(u);
+    }
+    removed.addAll(gone);
+    rooms[roomId] = _copy(
+      room,
+      hostUid: gone.contains(room.hostUid) ? myUid : null,
+      memberCount: members[roomId]!.length,
+    );
+    _publish(roomId);
+    return const Ok(null);
+  }
+
   void botLeave(String roomId, String uid) {
     final room = rooms[roomId];
     if (room == null) return;

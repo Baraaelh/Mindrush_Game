@@ -12,6 +12,7 @@ Handoff note so any session can continue where the last one stopped.
 | M4 Private rooms (free plan, Firestore only) | Merged |
 | M5 XP, coins, missions, leaderboard | Merged |
 | Coin shop (avatars, frames) | Merged |
+| Host handover when the host disappears | PR open (branch `rooms/host-handover`) |
 | M6 Release prep | Not started |
 
 Firebase project: `mindrush-dev`, **Spark (free) plan**. Firestore, Anonymous and Google sign-in are set up, and rules are deployed.
@@ -22,7 +23,7 @@ The owner will not upgrade to Blaze, so rooms run on Firestore alone (`Firestore
 
 M5 is merged and deployed (rules + weekly index).
 
-Known gap: if the host closes the app, the others can play the current match to the end (any member advances), but nobody can start a rematch. A later fix: let the earliest member claim host when the host's member doc is gone or stale.
+Host handover (fixed): every member sends a presence heartbeat (`lastSeen`) every 20 s. A player silent for more than 90 s is removed by the host; a silent host is removed by the earliest member still active, who becomes host. The rules check the 90 s against server time (`staleMember`, `validHostChange`).
 
 ## M5 design notes
 

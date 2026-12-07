@@ -9,6 +9,7 @@ import 'package:mindrush/features/home/presentation/home_page.dart';
 import 'package:mindrush/features/rooms/domain/room.dart';
 import 'package:mindrush/features/rooms/presentation/lobby_page.dart';
 import 'package:mindrush/features/rooms/presentation/match_results_page.dart';
+import 'package:mindrush/features/rooms/presentation/room_session_controller.dart';
 
 import '../../helpers/fake_rooms.dart';
 import '../../helpers/fakes.dart';
@@ -114,6 +115,8 @@ void main() {
     await step(t);
     expect(find.byType(LobbyPage), findsOneWidget);
     expect(rooms.rooms[roomId]!.phase, RoomPhase.lobby);
+    // Closing the session stops its presence heartbeat.
+    await Get.delete<RoomSessionController>(force: true);
   });
 
   testWidgets('guest: join errors, then join, ready, and leave', (t) async {
