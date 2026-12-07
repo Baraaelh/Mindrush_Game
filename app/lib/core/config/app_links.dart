@@ -12,7 +12,7 @@ abstract final class AppLinks {
 
   /// Shown in the policies and used by "Contact support". Replace before
   /// publishing (also in web/*.html).
-  static const supportEmail = 'CONTACT_EMAIL@example.com';
+  static const supportEmail = 'braalhdad701@gmail.com';
 
   /// Opens [url] in the browser; false if nothing could open it.
   static Future<bool> open(String url) async {

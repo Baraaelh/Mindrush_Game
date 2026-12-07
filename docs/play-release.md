@@ -2,14 +2,9 @@
 
 Steps in order. Commands run on your Windows PC: `fvm flutter ...` inside `app/`, `firebase ...` from the repo root.
 
-## 1. Before anything: your support email
+## 1. Support email (done)
 
-Replace `CONTACT_EMAIL@example.com` with the real support address in:
-
-- `app/lib/core/config/app_links.dart`
-- `app/web/privacy.html`, `app/web/terms.html`, `app/web/delete-account.html`
-
-Search for `CONTACT_EMAIL` to be sure none is left.
+The support address is `braalhdad701@gmail.com`, set in `app/lib/core/config/app_links.dart` and `app/web/*.html`. To change it later, edit those files and redeploy hosting.
 
 ## 2. Publish the privacy pages (free, Firebase Hosting)
 
