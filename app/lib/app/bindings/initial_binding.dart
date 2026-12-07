@@ -8,7 +8,9 @@ import '../../features/auth/presentation/session_controller.dart';
 import '../../features/game/domain/repositories/question_repository.dart';
 import '../../features/game/domain/repositories/report_repository.dart';
 import '../../features/game/presentation/game_feedback_service.dart';
+import '../../features/leaderboard/domain/leaderboard.dart';
 import '../../features/profile/domain/profile_repository.dart';
+import '../../features/rewards/domain/progression_repository.dart';
 import '../../features/rooms/domain/rooms_repository.dart';
 import '../app_services.dart';
 
@@ -42,6 +44,8 @@ class InitialBinding extends Bindings {
       ..put<BestScoreRepository>(services.bestScores, permanent: true)
       ..put<ReportRepository>(services.reports, permanent: true)
       ..put<RoomsRepository>(services.rooms, permanent: true)
+      ..put<ProgressionRepository>(services.progression, permanent: true)
+      ..put<LeaderboardRepository>(services.leaderboard, permanent: true)
       ..put<GameFeedbackService>(
         GameFeedbackService(
           events,
@@ -55,6 +59,7 @@ class InitialBinding extends Bindings {
           profiles: services.profiles,
           settings: settings,
           navigate: navigate,
+          leaderboard: services.leaderboard,
         ),
         permanent: true,
       );

@@ -87,6 +87,7 @@ class Room {
     this.answeredCount = 0,
     this.reveal,
     this.standings,
+    this.matchNo = 0,
   });
 
   final String id;
@@ -106,6 +107,9 @@ class Room {
   final int answeredCount;
   final RoomReveal? reveal;
   final List<MatchStanding>? standings;
+
+  /// Counts matches played in this room (rematches add one).
+  final int matchNo;
 
   bool get inMatch =>
       phase == RoomPhase.countdown ||

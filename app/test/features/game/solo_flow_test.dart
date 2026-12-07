@@ -106,6 +106,10 @@ void main() {
     expect(find.text('New personal best'), findsOneWidget);
     // 100 + bonus for 13.5 s left of 15 s = 145.
     expect(find.text('145'), findsOneWidget);
+    // Rewards are saved: 10 XP for playing + 5 per correct answer.
+    await t.scrollUntilVisible(find.byKey(const Key('reward-summary')), 200);
+    expect(find.text('+15 XP'), findsOneWidget);
+    expect(find.text('+2'), findsOneWidget);
 
     await t.tap(find.text('Play again'));
     await t.pump();

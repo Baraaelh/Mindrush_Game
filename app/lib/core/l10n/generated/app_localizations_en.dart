@@ -436,7 +436,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get changeCategory => 'Change category';
 
   @override
-  String get practiceNote => 'XP and coins arrive in a later update.';
+  String get practiceNote => 'Practice results stay on this device.';
 
   @override
   String questionShort(int number) {
@@ -1000,4 +1000,145 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get later => 'Later';
+
+  @override
+  String get missionsTitle => 'Missions & rewards';
+
+  @override
+  String get dailyRewardTitle => 'Daily reward';
+
+  @override
+  String dailyRewardReady(int day, int coins) {
+    return 'Day $day of 7 · +$coins coins today';
+  }
+
+  @override
+  String dailyRewardClaimed(int day, int next) {
+    return 'Day $day of 7 · back tomorrow for day $next';
+  }
+
+  @override
+  String dailyRewardShort(int day, int coins) {
+    return 'Day $day · +$coins coins';
+  }
+
+  @override
+  String dayNumber(int day) {
+    return 'Day $day';
+  }
+
+  @override
+  String get claim => 'Claim';
+
+  @override
+  String get claimed => 'Claimed';
+
+  @override
+  String get dailyMissions => 'Daily missions';
+
+  @override
+  String resetsIn(String time) {
+    return 'Resets in $time';
+  }
+
+  @override
+  String durationHoursMinutes(int h, int m) {
+    return '${h}h ${m}m';
+  }
+
+  @override
+  String durationDaysHours(int d, int h) {
+    return '${d}d ${h}h';
+  }
+
+  @override
+  String get missionCorrect15 => 'Answer 15 questions correctly';
+
+  @override
+  String get missionPlay3 => 'Play 3 games';
+
+  @override
+  String get missionStreak5 => 'Get 5 correct in a row';
+
+  @override
+  String get missionRoomWin1 => 'Win a private room match';
+
+  @override
+  String xpGain(int xp) {
+    return '+$xp XP';
+  }
+
+  @override
+  String get todayTitle => 'Today';
+
+  @override
+  String get allMissions => 'All missions';
+
+  @override
+  String get weeklyLeaderboard => 'Weekly leaderboard';
+
+  @override
+  String get seeAll => 'See all';
+
+  @override
+  String get missionComplete => 'Mission complete';
+
+  @override
+  String get xpLabel => 'XP';
+
+  @override
+  String get coinsLabel => 'Coins';
+
+  @override
+  String get collect => 'Collect';
+
+  @override
+  String get periodWeekly => 'Weekly';
+
+  @override
+  String get periodAllTime => 'All-time';
+
+  @override
+  String get allTimeSubtitle => 'Best totals since launch';
+
+  @override
+  String get leaderboardEmptyWeekTitle => 'No scores yet this week';
+
+  @override
+  String get leaderboardEmptyWeekBody =>
+      'The board just reset. Play a match to claim the top spot.';
+
+  @override
+  String get leaderboardEmptyTitle => 'No scores yet';
+
+  @override
+  String get leaderboardEmptyBody => 'Play a match to get on the board.';
+
+  @override
+  String get loadFailed => 'Couldn\'t load. Check your connection.';
+
+  @override
+  String get rewardsTitle => 'Rewards';
+
+  @override
+  String get rewardSaving => 'Saving your rewards…';
+
+  @override
+  String get rewardOffline =>
+      'No connection, so this game\'s rewards weren\'t saved.';
+
+  @override
+  String get rewardFailed => 'Rewards couldn\'t be saved this time.';
+
+  @override
+  String get dailyXpCapReached =>
+      'You reached today\'s XP limit from games. Coins still count.';
+
+  @override
+  String levelUp(int level) {
+    return 'Level up! You reached level $level';
+  }
+
+  @override
+  String get claimFailed => 'Couldn\'t claim. Try again.';
 }

@@ -851,7 +851,7 @@ abstract class AppLocalizations {
   /// No description provided for @practiceNote.
   ///
   /// In en, this message translates to:
-  /// **'XP and coins arrive in a later update.'**
+  /// **'Practice results stay on this device.'**
   String get practiceNote;
 
   /// No description provided for @questionShort.
@@ -1849,6 +1849,246 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Later'**
   String get later;
+
+  /// No description provided for @missionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Missions & rewards'**
+  String get missionsTitle;
+
+  /// No description provided for @dailyRewardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily reward'**
+  String get dailyRewardTitle;
+
+  /// No description provided for @dailyRewardReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day} of 7 · +{coins} coins today'**
+  String dailyRewardReady(int day, int coins);
+
+  /// No description provided for @dailyRewardClaimed.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day} of 7 · back tomorrow for day {next}'**
+  String dailyRewardClaimed(int day, int next);
+
+  /// No description provided for @dailyRewardShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day} · +{coins} coins'**
+  String dailyRewardShort(int day, int coins);
+
+  /// No description provided for @dayNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day}'**
+  String dayNumber(int day);
+
+  /// No description provided for @claim.
+  ///
+  /// In en, this message translates to:
+  /// **'Claim'**
+  String get claim;
+
+  /// No description provided for @claimed.
+  ///
+  /// In en, this message translates to:
+  /// **'Claimed'**
+  String get claimed;
+
+  /// No description provided for @dailyMissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily missions'**
+  String get dailyMissions;
+
+  /// No description provided for @resetsIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Resets in {time}'**
+  String resetsIn(String time);
+
+  /// No description provided for @durationHoursMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{h}h {m}m'**
+  String durationHoursMinutes(int h, int m);
+
+  /// No description provided for @durationDaysHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{d}d {h}h'**
+  String durationDaysHours(int d, int h);
+
+  /// No description provided for @missionCorrect15.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer 15 questions correctly'**
+  String get missionCorrect15;
+
+  /// No description provided for @missionPlay3.
+  ///
+  /// In en, this message translates to:
+  /// **'Play 3 games'**
+  String get missionPlay3;
+
+  /// No description provided for @missionStreak5.
+  ///
+  /// In en, this message translates to:
+  /// **'Get 5 correct in a row'**
+  String get missionStreak5;
+
+  /// No description provided for @missionRoomWin1.
+  ///
+  /// In en, this message translates to:
+  /// **'Win a private room match'**
+  String get missionRoomWin1;
+
+  /// No description provided for @xpGain.
+  ///
+  /// In en, this message translates to:
+  /// **'+{xp} XP'**
+  String xpGain(int xp);
+
+  /// No description provided for @todayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get todayTitle;
+
+  /// No description provided for @allMissions.
+  ///
+  /// In en, this message translates to:
+  /// **'All missions'**
+  String get allMissions;
+
+  /// No description provided for @weeklyLeaderboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly leaderboard'**
+  String get weeklyLeaderboard;
+
+  /// No description provided for @seeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get seeAll;
+
+  /// No description provided for @missionComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Mission complete'**
+  String get missionComplete;
+
+  /// No description provided for @xpLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'XP'**
+  String get xpLabel;
+
+  /// No description provided for @coinsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Coins'**
+  String get coinsLabel;
+
+  /// No description provided for @collect.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect'**
+  String get collect;
+
+  /// No description provided for @periodWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get periodWeekly;
+
+  /// No description provided for @periodAllTime.
+  ///
+  /// In en, this message translates to:
+  /// **'All-time'**
+  String get periodAllTime;
+
+  /// No description provided for @allTimeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Best totals since launch'**
+  String get allTimeSubtitle;
+
+  /// No description provided for @leaderboardEmptyWeekTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No scores yet this week'**
+  String get leaderboardEmptyWeekTitle;
+
+  /// No description provided for @leaderboardEmptyWeekBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The board just reset. Play a match to claim the top spot.'**
+  String get leaderboardEmptyWeekBody;
+
+  /// No description provided for @leaderboardEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No scores yet'**
+  String get leaderboardEmptyTitle;
+
+  /// No description provided for @leaderboardEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Play a match to get on the board.'**
+  String get leaderboardEmptyBody;
+
+  /// No description provided for @loadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load. Check your connection.'**
+  String get loadFailed;
+
+  /// No description provided for @rewardsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rewards'**
+  String get rewardsTitle;
+
+  /// No description provided for @rewardSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving your rewards…'**
+  String get rewardSaving;
+
+  /// No description provided for @rewardOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection, so this game\'s rewards weren\'t saved.'**
+  String get rewardOffline;
+
+  /// No description provided for @rewardFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Rewards couldn\'t be saved this time.'**
+  String get rewardFailed;
+
+  /// No description provided for @dailyXpCapReached.
+  ///
+  /// In en, this message translates to:
+  /// **'You reached today\'s XP limit from games. Coins still count.'**
+  String get dailyXpCapReached;
+
+  /// No description provided for @levelUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Level up! You reached level {level}'**
+  String levelUp(int level);
+
+  /// No description provided for @claimFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t claim. Try again.'**
+  String get claimFailed;
 }
 
 class _AppLocalizationsDelegate

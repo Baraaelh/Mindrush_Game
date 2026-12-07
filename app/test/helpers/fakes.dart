@@ -9,11 +9,14 @@ import 'package:mindrush/features/auth/domain/auth_repository.dart';
 import 'package:mindrush/features/game/data/repositories/asset_question_repository.dart';
 import 'package:mindrush/features/game/data/repositories/local_report_repository.dart';
 import 'package:mindrush/features/game/domain/repositories/question_repository.dart';
+import 'package:mindrush/features/leaderboard/domain/leaderboard.dart';
 import 'package:mindrush/features/profile/domain/player_profile.dart';
 import 'package:mindrush/features/profile/domain/profile_repository.dart';
+import 'package:mindrush/features/rewards/domain/progression_repository.dart';
 import 'package:mindrush/features/rooms/domain/rooms_repository.dart';
 import 'package:mindrush/shared/widgets/mr_avatar.dart';
 
+import 'fake_progression.dart';
 import 'fake_rooms.dart';
 
 /// Scriptable auth: set [nextResult] to make the next sign-in fail.
@@ -121,6 +124,12 @@ class InMemoryProfileRepository implements ProfileRepository {
     return f == null ? null : Err(f);
   }
 
+  /// Replaces a profile and notifies watchers.
+  void put(PlayerProfile p) {
+    docs[p.uid] = p;
+    _changes.add(p.uid);
+  }
+
   @override
   Stream<PlayerProfile?> watch(String uid) {
     StreamSubscription<String>? sub;
@@ -192,11 +201,16 @@ AppServices fakeServices({
   QuestionRepository? questions,
   Clock? clock,
   RoomsRepository? rooms,
+  ProgressionRepository? progression,
+  LeaderboardRepository? leaderboard,
 }) {
   final c = clock ?? FakeClock(DateTime.utc(2026));
+  final a = auth ?? FakeAuthRepository();
+  final p = profiles ?? InMemoryProfileRepository();
+  final board = leaderboard ?? FakeLeaderboardRepository();
   return AppServices(
-    auth: auth ?? FakeAuthRepository(),
-    profiles: profiles ?? InMemoryProfileRepository(),
+    auth: a,
+    profiles: p,
     questions: questions ?? AssetQuestionRepository(),
     bestScores: InMemoryBestScoreRepository(),
     reports: LocalReportRepository(),
@@ -207,6 +221,15 @@ AppServices fakeServices({
           clock: c is FakeClock ? c : FakeClock(DateTime.utc(2026)),
           myUid: auth?.currentUser?.uid ?? 'me',
         ),
+    progression:
+        progression ??
+        InMemoryProgressionRepository(
+          profiles: p,
+          uid: () => a.currentUser?.uid,
+          clock: c,
+          leaderboard: board is FakeLeaderboardRepository ? board : null,
+        ),
+    leaderboard: board,
     appVersion: '1.0.0',
   );
 }

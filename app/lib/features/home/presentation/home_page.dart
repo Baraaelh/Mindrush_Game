@@ -5,15 +5,19 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/ui/material.dart';
 import '../../../shared/widgets/mr_avatar.dart';
 import '../../../shared/widgets/mr_button.dart';
+import '../../../shared/widgets/player_row.dart';
 import '../../../shared/widgets/xp_bar.dart';
 import '../../game/domain/entities/game_config.dart';
+import '../../leaderboard/presentation/leaderboard_controller.dart';
 import '../../profile/domain/player_profile.dart';
 import '../../profile/presentation/profile_page.dart';
+import '../../rewards/presentation/missions_page.dart';
+import '../../rewards/presentation/widgets/reward_widgets.dart';
 import '../../rooms/presentation/private_room_sheet.dart';
 import 'home_controller.dart';
 
-/// Home tab. Profile, coins, daily reward and leaderboard teaser join here
-/// with accounts (M3) and progression (M5).
+/// Home tab: profile and level, play actions, today's reward and mission,
+/// and the weekly leaderboard teaser.
 class HomePage extends GetView<HomeController> {
   const HomePage({super.key});
 
@@ -109,6 +113,115 @@ class HomePage extends GetView<HomeController> {
               ),
             ],
           ),
+        ),
+        const SizedBox(height: MrSpace.s6),
+        _SectionHeader(
+          title: l10n.todayTitle,
+          action: l10n.allMissions,
+          onAction: controller.openMissions,
+        ),
+        const SizedBox(height: MrSpace.s3),
+        Obx(() {
+          final rewards = controller.rewards;
+          if (rewards.profile == null) return const SizedBox.shrink();
+          final busy = rewards.busy.value != null;
+          final featured = rewards.featured;
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              DailyRewardCard(
+                streak: rewards.daily,
+                today: rewards.today,
+                busy: busy,
+                onClaim: () => claimDailyWithReveal(context, rewards),
+              ),
+              if (featured != null) ...[
+                const SizedBox(height: MrSpace.s3),
+                MissionTile(
+                  mission: featured,
+                  progress: rewards.progress,
+                  busy: busy,
+                  onClaim: () =>
+                      claimMissionWithReveal(context, rewards, featured),
+                ),
+              ],
+            ],
+          );
+        }),
+        const SizedBox(height: MrSpace.s6),
+        _SectionHeader(
+          title: l10n.weeklyLeaderboard,
+          action: l10n.seeAll,
+          onAction: controller.openLeaderboard,
+        ),
+        const SizedBox(height: MrSpace.s3),
+        Obx(() {
+          final board = controller.leaderboard;
+          final state = board.weekly;
+          if (state is! BoardLoaded) return const SizedBox.shrink();
+          final view = state.view;
+          if (view.isEmpty) {
+            return Text(
+              l10n.leaderboardEmptyWeekBody,
+              style: t.body.copyWith(color: c.inkMuted),
+            );
+          }
+          final top = view.top.take(3).toList();
+          final me = view.me;
+          final showMe = me != null && !top.any((e) => e.uid == me.uid);
+          return Column(
+            children: [
+              for (var i = 0; i < top.length; i++) ...[
+                PlayerRow(
+                  rank: i + 1,
+                  name: top[i].name,
+                  meta: l10n.levelLabel(top[i].level),
+                  score: top[i].score,
+                  avatar: top[i].avatar,
+                  isMe: top[i].uid == board.myUid,
+                ),
+                const SizedBox(height: MrSpace.s2),
+              ],
+              if (showMe && view.myRank != null)
+                PlayerRow(
+                  rank: view.myRank!,
+                  name: me.name,
+                  meta: l10n.levelLabel(me.level),
+                  score: me.score,
+                  avatar: me.avatar,
+                  isMe: true,
+                ),
+            ],
+          );
+        }),
+      ],
+    );
+  }
+}
+
+class _SectionHeader extends StatelessWidget {
+  const _SectionHeader({
+    required this.title,
+    required this.action,
+    required this.onAction,
+  });
+
+  final String title;
+  final String action;
+  final VoidCallback onAction;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.mrColors;
+    final t = context.mrText;
+    return Row(
+      children: [
+        Expanded(
+          child: Text(title, style: t.titleMd.copyWith(color: c.ink)),
+        ),
+        TextButton(
+          onPressed: onAction,
+          child: Text(action, style: t.label.copyWith(color: c.primary300)),
         ),
       ],
     );

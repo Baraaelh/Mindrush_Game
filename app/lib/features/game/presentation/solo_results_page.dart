@@ -8,6 +8,7 @@ import '../../../shared/widgets/mr_button.dart';
 import '../../../shared/widgets/mr_chip.dart';
 import '../../../shared/widgets/mr_icon_button.dart';
 import '../../../shared/widgets/stat_tile.dart';
+import '../../rewards/presentation/widgets/reward_summary.dart';
 import '../domain/entities/match_state.dart';
 import 'category_visuals.dart';
 import 'solo_results_controller.dart';
@@ -112,10 +113,8 @@ class SoloResultsPage extends GetView<SoloResultsController> {
                           ),
                         ),
                         const SizedBox(height: MrSpace.s4),
-                        Text(
-                          l10n.practiceNote,
-                          textAlign: TextAlign.center,
-                          style: t.caption.copyWith(color: c.inkMuted),
+                        Obx(
+                          () => RewardSummary(status: controller.reward.value),
                         ),
                       ],
                     ),

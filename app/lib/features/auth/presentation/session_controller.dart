@@ -7,6 +7,7 @@ import '../../../app/routes/app_routes.dart';
 import '../../../core/config/app_settings_controller.dart';
 import '../../../core/errors/result.dart';
 import '../../../shared/widgets/mr_avatar.dart';
+import '../../leaderboard/domain/leaderboard.dart';
 import '../../profile/domain/display_name.dart';
 import '../../profile/domain/player_profile.dart';
 import '../../profile/domain/profile_repository.dart';
@@ -25,8 +26,12 @@ class SessionController extends GetxController {
     required this._profiles,
     required this._settings,
     this.navigate = true,
+    this.leaderboard,
     Random? random,
   }) : _random = random ?? Random();
+
+  /// Gets the new name or avatar after a profile edit.
+  final LeaderboardRepository? leaderboard;
 
   final AuthRepository _auth;
   final ProfileRepository _profiles;
@@ -148,9 +153,25 @@ class SessionController extends GetxController {
     return result;
   }
 
-  Future<Result<void>> updateProfile({String? displayName, AvatarKey? avatar}) {
+  Future<Result<void>> updateProfile({
+    String? displayName,
+    AvatarKey? avatar,
+  }) async {
     final uid = user.value!.uid;
-    return _profiles.update(uid, displayName: displayName, avatar: avatar);
+    final r = await _profiles.update(
+      uid,
+      displayName: displayName,
+      avatar: avatar,
+    );
+    final p = profile.value;
+    if (r is Ok && p != null && leaderboard != null) {
+      unawaited(
+        leaderboard!.syncProfile(
+          p.copyWith(displayName: displayName, avatar: avatar),
+        ),
+      );
+    }
+    return r;
   }
 
   void _route(SessionStatus s) {

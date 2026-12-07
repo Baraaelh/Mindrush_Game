@@ -7,6 +7,9 @@ import 'package:share_plus/share_plus.dart';
 import '../../../app/routes/app_routes.dart';
 import '../../../core/errors/failure.dart';
 import '../../../core/errors/result.dart';
+import '../../rewards/domain/progression.dart';
+import '../../rewards/domain/progression_repository.dart';
+import '../../rewards/presentation/reward_status.dart';
 import '../domain/room.dart';
 import '../domain/rooms_repository.dart';
 
@@ -19,9 +22,16 @@ class RoomSessionController extends GetxController {
     required this.roomId,
     required this.myUid,
     this.navigate = true,
+    this.progression,
   });
 
   final RoomsRepository _rooms;
+
+  /// Claims XP and coins when a match finishes.
+  final ProgressionRepository? progression;
+
+  /// Rewards of the last finished match.
+  final reward = Rx<RewardStatus>(const RewardSaving());
   final String roomId;
   final String myUid;
   final bool navigate;
@@ -78,6 +88,8 @@ class RoomSessionController extends GetxController {
     _seenRoom = true;
     final previous = room.value?.phase;
     room.value = r;
+    _trackStreak(r);
+    _maybeClaim(r);
     if (navigate && previous != r.phase) _route(r.phase);
   }
 
@@ -90,6 +102,56 @@ class RoomSessionController extends GetxController {
       RoomPhase.finished => AppRoutes.roomResults,
     };
     if (Get.currentRoute != target) unawaited(Get.offNamed<void>(target));
+  }
+
+  // My longest run of correct answers in the current match, from reveals.
+  int _streakMatch = -1;
+  int _countedRound = -1;
+  int _run = 0;
+  int _bestRun = 0;
+  int _claimedMatch = -1;
+
+  void _trackStreak(Room r) {
+    if (r.matchNo != _streakMatch) {
+      _streakMatch = r.matchNo;
+      _countedRound = -1;
+      _run = 0;
+      _bestRun = 0;
+    }
+    final reveal = r.reveal;
+    if (r.phase != RoomPhase.reveal || reveal == null) return;
+    if (r.round <= _countedRound) return;
+    _countedRound = r.round;
+    _run = (reveal.results[myUid]?.correct ?? false) ? _run + 1 : 0;
+    if (_run > _bestRun) _bestRun = _run;
+  }
+
+  void _maybeClaim(Room r) {
+    final repo = progression;
+    final standings = r.standings;
+    if (repo == null || r.phase != RoomPhase.finished || standings == null) {
+      return;
+    }
+    if (r.matchNo == _claimedMatch) return;
+    final mine = standings.firstWhereOrNull((s) => s.uid == myUid);
+    if (mine == null) return;
+    _claimedMatch = r.matchNo;
+    reward.value = const RewardSaving();
+    final outcome = MatchOutcome(
+      kind: MatchKind.room,
+      score: mine.score,
+      correct: mine.correctCount,
+      questions: r.settings.questionCount,
+      bestStreak: _bestRun.clamp(0, mine.correctCount),
+      won: standings.length >= 2 && standings.first.uid == myUid,
+      roomId: r.id,
+      matchNo: r.matchNo,
+    );
+    unawaited(
+      claimMatchReward(repo, outcome).then((s) {
+        if (!isClosed) reward.value = s;
+      }),
+    );
   }
 
   void _markLost() {
@@ -168,7 +230,14 @@ void enterRoom({
     Get.delete<RoomSessionController>(force: true);
   }
   Get.put(
-    RoomSessionController(rooms: rooms, roomId: ref.roomId, myUid: myUid),
+    RoomSessionController(
+      rooms: rooms,
+      roomId: ref.roomId,
+      myUid: myUid,
+      progression: Get.isRegistered<ProgressionRepository>()
+          ? Get.find<ProgressionRepository>()
+          : null,
+    ),
     permanent: true,
   );
   unawaited(Get.offNamed<void>(AppRoutes.lobby));

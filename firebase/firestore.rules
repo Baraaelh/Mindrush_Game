@@ -1,9 +1,11 @@
 rules_version = '2';
 
 // MindRush Firestore rules (BRD 10.4, 11).
-// Principle: clients may only write fields they own and that cannot affect
-// fairness. Level, XP, coins, stats, scores and leaderboards are written by
-// trusted backend code (Cloud Functions, admin SDK), which bypasses rules.
+// The project runs on the free plan, without server code, so clients write
+// their own progress. These rules keep that honest: XP, coins, stats,
+// mission counters and leaderboard scores change only together with a new,
+// immutable reward document whose amounts are capped (and, for rooms,
+// checked against the room). Numbers mirror RewardRules in the app.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -31,35 +33,240 @@ service cloud.firestore {
       return locale == null || locale in ['en', 'ar'];
     }
 
+    // ---------------------------------------------------------- progression
+
+    function userPath(uid) {
+      return /databases/$(database)/documents/users/$(uid);
+    }
+    function rewardPath(uid, rewardId) {
+      return /databases/$(database)/documents/users/$(uid)/rewards/$(rewardId);
+    }
+
+    // Day and week numbers in UTC, as GameCalendar computes them.
+    function today() {
+      return math.floor(request.time.toMillis() / 86400000);
+    }
+    function thisWeek() {
+      return math.floor((today() + 3) / 7);
+    }
+    function nearToday(day) {
+      return day is int && day >= today() - 1 && day <= today() + 1;
+    }
+
+    function missionTable() {
+      return {
+        'correct15': {'metric': 'correct', 'target': 15, 'xp': 50, 'coins': 30},
+        'play3': {'metric': 'games', 'target': 3, 'xp': 40, 'coins': 20},
+        'streak5': {'metric': 'streak', 'target': 5, 'xp': 60, 'coins': 40},
+        'roomWin1': {'metric': 'roomWins', 'target': 1, 'xp': 80, 'coins': 50}
+      };
+    }
+
+    function oldMissions() {
+      return resource.data.get('missions', {'day': -1});
+    }
+    function oldStats() {
+      return resource.data.get('stats', {'gamesPlayed': 0, 'wins': 0, 'bestScore': 0});
+    }
+
+    // XP and coins move by exactly the reward's amounts.
+    function paysReward(r) {
+      return request.resource.data.get('totalXp', 0) == resource.data.get('totalXp', 0) + r.xp
+        && request.resource.data.coins == resource.data.get('coins', 0) + r.coins;
+    }
+
+    // Room results are checked against the room: it is finished, the match
+    // number matches, and the score is the player's own member score.
+    function validRoomResult(uid, rid, r) {
+      let room = get(roomPath(r.roomId)).data;
+      let member = get(memberPath(r.roomId, uid)).data;
+      return r.roomId is string && r.matchNo is int
+        && rid == 'r_' + r.roomId + '_' + string(r.matchNo)
+        && room.phase == 'finished'
+        && room.matchNo == r.matchNo
+        && r.questions == room.settings.questionCount
+        && member.score == r.score
+        && member.correctCount == r.correct
+        && r.won == (room.standings.size() >= 2 && room.standings[0].uid == uid);
+    }
+
+    function validMatchResult(uid, rid, r) {
+      return r.correct is int && r.questions is int && r.score is int
+        && r.bestStreak is int && r.won is bool
+        && r.questions >= 1 && r.questions <= 20
+        && r.correct >= 0 && r.correct <= r.questions
+        && r.score >= 0 && r.score <= r.correct * 150
+        && r.bestStreak >= 0 && r.bestStreak <= r.correct
+        && (r.kind == 'room'
+              ? validRoomResult(uid, rid, r)
+              : (r.won == false && rid.matches('m_[A-Za-z0-9]{8,32}')));
+    }
+
+    function matchXpCap(r) {
+      let perfect = r.questions >= 5 && r.correct == r.questions;
+      return 10 + 5 * r.correct + (perfect ? 20 : 0) + (r.won ? 20 : 0);
+    }
+
+    // A finished match: capped XP and coins, one reward per 20 seconds, at
+    // most 2000 match XP a day, and the stats and today's counters move by
+    // the result.
+    function validMatchReward(uid, rid, r) {
+      let n = request.resource.data;
+      let m0 = oldMissions();
+      let m1 = n.missions;
+      let same = m1.day == m0.day;
+      let s0 = oldStats();
+      return validMatchResult(uid, rid, r)
+        && r.xp is int && r.coins is int
+        && r.xp >= 0 && r.xp <= matchXpCap(r)
+        && r.coins >= 0 && r.coins <= 2 * r.correct + (r.won ? 10 : 0)
+        && n.diff(resource.data).affectedKeys().hasOnly(
+             ['totalXp', 'coins', 'stats', 'missions', 'lastRewardId', 'lastMatchAt'])
+        && n.lastMatchAt == request.time
+        && (resource.data.get('lastMatchAt', null) == null
+            || request.time > resource.data.lastMatchAt + duration.value(20, 's'))
+        && n.stats.keys().hasOnly(['gamesPlayed', 'wins', 'bestScore'])
+        && n.stats.gamesPlayed == s0.gamesPlayed + 1
+        && n.stats.wins == s0.wins + (r.won ? 1 : 0)
+        && n.stats.bestScore == (r.score > s0.bestScore ? r.score : s0.bestScore)
+        && m1.keys().hasOnly(['day', 'correct', 'games', 'streak', 'roomWins', 'matchXp', 'claimed'])
+        && nearToday(m1.day) && m1.day >= m0.day
+        && m1.correct == (same ? m0.get('correct', 0) : 0) + r.correct
+        && m1.games == (same ? m0.get('games', 0) : 0) + 1
+        && m1.streak == (same && m0.get('streak', 0) > r.bestStreak ? m0.get('streak', 0) : r.bestStreak)
+        && m1.roomWins == (same ? m0.get('roomWins', 0) : 0) + (r.kind == 'room' && r.won ? 1 : 0)
+        && m1.matchXp == (same ? m0.get('matchXp', 0) : 0) + r.xp
+        && m1.matchXp <= 2000
+        && m1.claimed == (same ? m0.get('claimed', []) : []);
+    }
+
+    // The daily reward: once a day, coins by the day of a 7-day streak.
+    function validDailyReward(rid, r) {
+      let n = request.resource.data;
+      let d0 = resource.data.get('daily', {'day': -1, 'streak': 0});
+      let d1 = n.daily;
+      return n.diff(resource.data).affectedKeys().hasOnly(['coins', 'daily', 'lastRewardId'])
+        && d1.keys().hasOnly(['day', 'streak'])
+        && nearToday(d1.day) && d1.day > d0.day
+        && rid == 'd_' + string(d1.day)
+        && d1.streak == (d1.day == d0.day + 1 ? d0.streak % 7 + 1 : 1)
+        && r.xp == 0
+        && r.coins == [20, 30, 40, 50, 60, 80, 150][d1.streak - 1];
+    }
+
+    // A completed daily mission, claimed once.
+    function validMissionReward(rid, r) {
+      let n = request.resource.data;
+      let m0 = oldMissions();
+      let claimed = m0.get('claimed', []);
+      let m = missionTable()[r.missionId];
+      return r.missionId is string && r.missionId in missionTable()
+        && n.diff(resource.data).affectedKeys().hasOnly(['totalXp', 'coins', 'missions', 'lastRewardId'])
+        && nearToday(m0.day)
+        && rid == 'q_' + string(m0.day) + '_' + r.missionId
+        && m0.get(m.metric, 0) >= m.target
+        && !(r.missionId in claimed)
+        && n.missions.diff(m0).affectedKeys().hasOnly(['claimed'])
+        && n.missions.claimed == claimed.concat([r.missionId])
+        && r.xp == m.xp
+        && r.coins == m.coins;
+    }
+
+    // The update that comes with a new reward document in the same batch.
+    function validRewardUpdate(uid) {
+      let rid = request.resource.data.lastRewardId;
+      let r = getAfter(rewardPath(uid, rid)).data;
+      return rid is string
+        && rid != resource.data.get('lastRewardId', '')
+        && !exists(rewardPath(uid, rid))
+        && paysReward(r)
+        && (r.kind == 'solo' || r.kind == 'room'
+              ? validMatchReward(uid, rid, r)
+              : r.kind == 'daily'
+                ? validDailyReward(rid, r)
+                : r.kind == 'mission' && validMissionReward(rid, r));
+    }
+
     match /users/{uid} {
       allow read: if isOwner(uid);
 
       // The starting profile: exact fields, zeroed progression.
       allow create: if isOwner(uid)
         && request.resource.data.keys().hasOnly([
-             'displayName', 'avatarKey', 'locale', 'level', 'xp', 'coins',
+             'displayName', 'avatarKey', 'locale', 'totalXp', 'coins',
              'stats', 'createdAt'])
         && request.resource.data.keys().hasAll([
-             'displayName', 'avatarKey', 'level', 'xp', 'coins', 'stats',
+             'displayName', 'avatarKey', 'totalXp', 'coins', 'stats',
              'createdAt'])
         && validName(request.resource.data.displayName)
         && validAvatar(request.resource.data.avatarKey)
         && validLocale(request.resource.data.get('locale', null))
-        && request.resource.data.level == 1
-        && request.resource.data.xp == 0
+        && request.resource.data.totalXp == 0
         && request.resource.data.coins == 0
         && request.resource.data.stats == {'gamesPlayed': 0, 'wins': 0, 'bestScore': 0}
         && request.resource.data.createdAt == request.time;
 
-      // Only cosmetic, self-describing fields can change.
+      // Either a profile edit (name, avatar, language) or progress that
+      // comes with a reward document.
       allow update: if isOwner(uid)
-        && request.resource.data.diff(resource.data).affectedKeys()
-             .hasOnly(['displayName', 'avatarKey', 'locale'])
-        && validName(request.resource.data.displayName)
-        && validAvatar(request.resource.data.avatarKey)
-        && validLocale(request.resource.data.get('locale', null));
+        && ((request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['displayName', 'avatarKey', 'locale'])
+             && validName(request.resource.data.displayName)
+             && validAvatar(request.resource.data.avatarKey)
+             && validLocale(request.resource.data.get('locale', null)))
+            || validRewardUpdate(uid));
 
       // Account deletion (BRD 11).
+      allow delete: if isOwner(uid);
+
+      // Reward history. Created once, with the profile update that pays it;
+      // never changed. Removed only with the account.
+      match /rewards/{rewardId} {
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid)
+          && getAfter(userPath(uid)).data.lastRewardId == rewardId
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.kind in ['solo', 'room', 'daily', 'mission']
+          && request.resource.data.keys().hasOnly([
+               'kind', 'xp', 'coins', 'score', 'correct', 'questions',
+               'bestStreak', 'won', 'roomId', 'matchNo', 'missionId',
+               'createdAt']);
+        allow delete: if isOwner(uid) && !existsAfter(userPath(uid));
+      }
+    }
+
+    // Leaderboard: one entry per player with an all-time score and the
+    // score of one week (`week` is the week number). Scores grow only by the
+    // score of a match reward created in the same batch.
+    function newMatchScore(uid) {
+      let n = request.resource.data;
+      let old = resource == null
+        ? {'score': 0, 'week': -1, 'weekScore': 0, 'rewardId': ''}
+        : resource.data;
+      let r = getAfter(rewardPath(uid, n.rewardId)).data;
+      return n.rewardId is string && n.rewardId != old.rewardId
+        && !exists(rewardPath(uid, n.rewardId))
+        && (r.kind == 'solo' || r.kind == 'room')
+        && (n.week == thisWeek() || n.week == thisWeek() - 1)
+        && n.score == old.score + r.score
+        && n.weekScore == (old.week == n.week ? old.weekScore : 0) + r.score;
+    }
+
+    match /leaderboard/{uid} {
+      allow read: if signedIn();
+      allow create, update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(
+             ['name', 'avatarKey', 'totalXp', 'score', 'week', 'weekScore',
+              'rewardId', 'updatedAt'])
+        && validName(request.resource.data.name)
+        && validAvatar(request.resource.data.avatarKey)
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.totalXp == getAfter(userPath(uid)).data.get('totalXp', 0)
+        // A name or avatar change refreshes the entry without new score.
+        && ((resource != null
+             && request.resource.data.diff(resource.data).affectedKeys()
+                  .hasOnly(['name', 'avatarKey', 'totalXp', 'updatedAt']))
+            || newMatchScore(uid));
       allow delete: if isOwner(uid);
     }
 

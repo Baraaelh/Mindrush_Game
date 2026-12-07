@@ -75,6 +75,7 @@ class FakeRoomsRepository implements RoomsRepository {
     int? answeredCount,
     RoomReveal? Function()? reveal,
     List<MatchStanding>? Function()? standings,
+    int? matchNo,
   }) => Room(
     id: r.id,
     code: r.code,
@@ -95,6 +96,7 @@ class FakeRoomsRepository implements RoomsRepository {
     answeredCount: answeredCount ?? r.answeredCount,
     reveal: reveal != null ? reveal() : r.reveal,
     standings: standings != null ? standings() : r.standings,
+    matchNo: matchNo ?? r.matchNo,
   );
 
   PublicQuestion _question(int round) => PublicQuestion(
@@ -248,6 +250,7 @@ class FakeRoomsRepository implements RoomsRepository {
       room,
       phase: RoomPhase.countdown,
       phaseEndsAt: () => clock.now().add(room.settings.countdownDuration),
+      matchNo: room.matchNo + 1,
     );
     _publish(roomId);
     return const Ok(null);

@@ -12,6 +12,7 @@ import '../../features/game/domain/scoring/scoring_strategy.dart';
 import '../../features/game/presentation/category_select_controller.dart';
 import '../../features/game/presentation/game_controller.dart';
 import '../../features/game/presentation/solo_results_controller.dart';
+import '../../features/rewards/domain/progression_repository.dart';
 
 class CategorySelectBinding extends Bindings {
   @override
@@ -52,6 +53,7 @@ class SoloResultsBinding extends Bindings {
       SoloResultsController(
         result: Get.arguments as SoloResult,
         bestScores: Get.find<BestScoreRepository>(),
+        progression: Get.find<ProgressionRepository>(),
       ),
     );
   }

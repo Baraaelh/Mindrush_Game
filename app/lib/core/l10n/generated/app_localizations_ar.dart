@@ -447,7 +447,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get changeCategory => 'تغيير الفئة';
 
   @override
-  String get practiceNote => 'نقاط الخبرة والعملات تأتي في تحديث لاحق.';
+  String get practiceNote => 'نتائج التدريب بتضل على هالجهاز.';
 
   @override
   String questionShort(int number) {
@@ -1005,4 +1005,144 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get later => 'لاحقًا';
+
+  @override
+  String get missionsTitle => 'المهام والمكافآت';
+
+  @override
+  String get dailyRewardTitle => 'المكافأة اليومية';
+
+  @override
+  String dailyRewardReady(int day, int coins) {
+    return 'اليوم $day من 7 · ‎+$coins كوينز اليوم';
+  }
+
+  @override
+  String dailyRewardClaimed(int day, int next) {
+    return 'اليوم $day من 7 · ارجع بكرة لليوم $next';
+  }
+
+  @override
+  String dailyRewardShort(int day, int coins) {
+    return 'اليوم $day · ‎+$coins كوينز';
+  }
+
+  @override
+  String dayNumber(int day) {
+    return 'اليوم $day';
+  }
+
+  @override
+  String get claim => 'استلم';
+
+  @override
+  String get claimed => 'تم الاستلام';
+
+  @override
+  String get dailyMissions => 'المهام اليومية';
+
+  @override
+  String resetsIn(String time) {
+    return 'بتتجدد بعد $time';
+  }
+
+  @override
+  String durationHoursMinutes(int h, int m) {
+    return '$hس $mد';
+  }
+
+  @override
+  String durationDaysHours(int d, int h) {
+    return '$dي $hس';
+  }
+
+  @override
+  String get missionCorrect15 => 'جاوب 15 سؤال صح';
+
+  @override
+  String get missionPlay3 => 'العب 3 جولات';
+
+  @override
+  String get missionStreak5 => 'جاوب 5 صح ورا بعض';
+
+  @override
+  String get missionRoomWin1 => 'اربح مباراة بغرفة خاصة';
+
+  @override
+  String xpGain(int xp) {
+    return '+$xp XP';
+  }
+
+  @override
+  String get todayTitle => 'اليوم';
+
+  @override
+  String get allMissions => 'كل المهام';
+
+  @override
+  String get weeklyLeaderboard => 'ترتيب الأسبوع';
+
+  @override
+  String get seeAll => 'عرض الكل';
+
+  @override
+  String get missionComplete => 'خلصت المهمة!';
+
+  @override
+  String get xpLabel => 'XP';
+
+  @override
+  String get coinsLabel => 'كوينز';
+
+  @override
+  String get collect => 'تمام';
+
+  @override
+  String get periodWeekly => 'أسبوعي';
+
+  @override
+  String get periodAllTime => 'كل الأوقات';
+
+  @override
+  String get allTimeSubtitle => 'أعلى المجاميع من البداية';
+
+  @override
+  String get leaderboardEmptyWeekTitle => 'لسا ما في نقاط هالأسبوع';
+
+  @override
+  String get leaderboardEmptyWeekBody =>
+      'الترتيب بلّش من جديد. العب جولة وخد المركز الأول.';
+
+  @override
+  String get leaderboardEmptyTitle => 'لسا ما في نقاط';
+
+  @override
+  String get leaderboardEmptyBody => 'العب جولة عشان تطلع بالترتيب.';
+
+  @override
+  String get loadFailed => 'ما قدرنا نحمّل. تأكد من النت.';
+
+  @override
+  String get rewardsTitle => 'المكافآت';
+
+  @override
+  String get rewardSaving => 'عم نحفظ مكافآتك…';
+
+  @override
+  String get rewardOffline => 'ما في نت، فمكافآت هالجولة ما انحفظت.';
+
+  @override
+  String get rewardFailed => 'ما قدرنا نحفظ المكافآت هالمرة.';
+
+  @override
+  String get dailyXpCapReached =>
+      'وصلت حد الـ XP اليومي من الجولات. الكوينز لسا بتنحسب.';
+
+  @override
+  String levelUp(int level) {
+    return 'طلعت مستوى! صرت بالمستوى $level';
+  }
+
+  @override
+  String get claimFailed => 'ما زبط الاستلام. جرّب كمان مرة.';
 }

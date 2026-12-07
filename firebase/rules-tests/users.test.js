@@ -21,8 +21,7 @@ const starting = (overrides = {}) => ({
   displayName: 'Player 1234',
   avatarKey: 'wave',
   locale: 'en',
-  level: 1,
-  xp: 0,
+  totalXp: 0,
   coins: 0,
   stats: { gamesPlayed: 0, wins: 0, bestScore: 0 },
   createdAt: serverTimestamp(),
@@ -37,8 +36,7 @@ async function seed(uid, data = {}) {
       displayName: 'Lina',
       avatarKey: 'orbit',
       locale: 'ar',
-      level: 3,
-      xp: 120,
+      totalXp: 1620,
       coins: 50,
       stats: { gamesPlayed: 4, wins: 1, bestScore: 900 },
       createdAt: new Date(),
@@ -78,8 +76,8 @@ describe('create', () => {
   });
 
   for (const [field, value] of [
+    ['totalXp', 9999],
     ['level', 50],
-    ['xp', 9999],
     ['coins', 1000000],
     ['stats', { gamesPlayed: 0, wins: 99, bestScore: 0 }],
   ]) {
@@ -142,8 +140,7 @@ describe('update', () => {
   });
 
   for (const [field, value] of [
-    ['level', 99],
-    ['xp', 100000],
+    ['totalXp', 100000],
     ['coins', 999999],
     ['stats.wins', 500],
     ['createdAt', new Date(0)],

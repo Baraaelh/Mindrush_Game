@@ -24,8 +24,8 @@ void main() {
     expect(data['displayName'], 'Lina');
     expect(data['avatarKey'], 'orbit');
     expect(data['locale'], 'ar');
-    expect(data['level'], 1);
-    expect(data['xp'], 0);
+    expect(data['totalXp'], 0);
+    expect(data.containsKey('level'), isFalse);
     expect(data['coins'], 0);
     expect(data['stats'], {'gamesPlayed': 0, 'wins': 0, 'bestScore': 0});
     expect(data.containsKey('createdAt'), isTrue);
