@@ -1,3 +1,4 @@
+import '../../../core/config/app_links.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/ui/material.dart';
@@ -41,8 +42,12 @@ class PrivacyPage extends StatelessWidget {
         ],
       ),
     );
-    void soon() =>
-        showMrToast(context, l10n.comingSoon, icon: Icons.schedule_rounded);
+    Future<void> open(String url) async {
+      if (!await AppLinks.open(url) && context.mounted) {
+        showMrToast(context, l10n.linkFailed, icon: Icons.link_off_rounded);
+      }
+    }
+
     return MrPage(
       title: l10n.privacy,
       children: [
@@ -72,7 +77,7 @@ class PrivacyPage extends StatelessWidget {
             SettingsRow(
               icon: Icons.shield_outlined,
               title: l10n.privacyPolicy,
-              onTap: soon,
+              onTap: () => open(AppLinks.privacy),
               trailing: Icon(
                 Icons.open_in_new_rounded,
                 size: 18,
@@ -82,7 +87,7 @@ class PrivacyPage extends StatelessWidget {
             SettingsRow(
               icon: Icons.info_outline_rounded,
               title: l10n.termsOfService,
-              onTap: soon,
+              onTap: () => open(AppLinks.terms),
               trailing: Icon(
                 Icons.open_in_new_rounded,
                 size: 18,
@@ -178,11 +183,16 @@ class HelpPage extends StatelessWidget {
                 label: l10n.contactSupport,
                 variant: MrButtonVariant.secondary,
                 size: MrButtonSize.medium,
-                onPressed: () => showMrToast(
-                  context,
-                  l10n.comingSoon,
-                  icon: Icons.schedule_rounded,
-                ),
+                onPressed: () async {
+                  final ok = await AppLinks.emailSupport('MindRush support');
+                  if (!ok && context.mounted) {
+                    showMrToast(
+                      context,
+                      l10n.emailUs(AppLinks.supportEmail),
+                      icon: Icons.mail_outline_rounded,
+                    );
+                  }
+                },
               ),
             ],
           ),

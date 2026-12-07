@@ -1245,4 +1245,12 @@ class AppLocalizationsEn extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get linkFailed => 'Couldn\'t open the link.';
+
+  @override
+  String emailUs(String email) {
+    return 'Email us at $email';
+  }
 }
