@@ -10,7 +10,7 @@ Handoff note so any session can continue where the last one stopped.
 | M2 Solo game | Merged |
 | M3 Accounts, profile, settings (Firebase Auth + Firestore), web support | Merged |
 | M4 Private rooms (free plan, Firestore only) | Merged |
-| M5 XP, coins, missions, leaderboard | PR open (branch `m5/progression`) |
+| M5 XP, coins, missions, leaderboard | Merged |
 | M6 Release prep | Not started |
 
 Firebase project: `mindrush-dev`, **Spark (free) plan**. Firestore, Anonymous and Google sign-in are set up, and rules are deployed.
@@ -19,7 +19,7 @@ Firebase project: `mindrush-dev`, **Spark (free) plan**. Firestore, Anonymous an
 
 The owner will not upgrade to Blaze, so rooms run on Firestore alone (`FirestoreRoomsRepository`, `RoomLogic`) with strict rules. `functions/` is kept as an optional Blaze variant.
 
-Remaining for M5: deploy rules and indexes (`firebase deploy --only firestore`), test claims on a device, then merge the M5 PR.
+M5 is merged and deployed (rules + weekly index).
 
 Known gap: if the host closes the app, the others can play the current match to the end (any member advances), but nobody can start a rematch. A later fix: let the earliest member claim host when the host's member doc is gone or stale.
 
