@@ -1141,4 +1141,108 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get claimFailed => 'Couldn\'t claim. Try again.';
+
+  @override
+  String get shopTitle => 'Shop';
+
+  @override
+  String get shopTooltip => 'Open the shop';
+
+  @override
+  String get shopAvatars => 'Avatars';
+
+  @override
+  String get shopFrames => 'Frames';
+
+  @override
+  String get shopYourLook => 'Your look';
+
+  @override
+  String get shopPickHint => 'Tap an item to preview it';
+
+  @override
+  String get shopEquipped => 'Equipped';
+
+  @override
+  String get shopEquip => 'Equip';
+
+  @override
+  String get shopOwned => 'Owned';
+
+  @override
+  String get shopFree => 'Free';
+
+  @override
+  String shopPrice(String price) {
+    return '$price coins';
+  }
+
+  @override
+  String shopBuyFor(String price) {
+    return 'Unlock for $price';
+  }
+
+  @override
+  String get shopBuy => 'Unlock';
+
+  @override
+  String shopNeedMore(String missing) {
+    return 'Need $missing more coins';
+  }
+
+  @override
+  String shopConfirmTitle(String name) {
+    return 'Unlock $name?';
+  }
+
+  @override
+  String shopConfirmBody(String price) {
+    return '$price coins will come off your balance.';
+  }
+
+  @override
+  String shopUnlocked(String name) {
+    return '$name unlocked';
+  }
+
+  @override
+  String get shopOffline => 'You\'re offline. Connect to buy.';
+
+  @override
+  String get shopFailed => 'Couldn\'t complete the purchase. Try again.';
+
+  @override
+  String avatarName(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      'slash': 'Bolt',
+      'wave': 'Wave',
+      'peak': 'Peak',
+      'orbit': 'Orbit',
+      'grid': 'Grid',
+      'hex': 'Hex',
+      'nova': 'Nova',
+      'pulse': 'Pulse',
+      'comet': 'Comet',
+      'prism': 'Prism',
+      'atom': 'Atom',
+      'crown': 'Crown',
+      'other': '?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String frameName(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      'none': 'No frame',
+      'violet': 'Violet',
+      'cyan': 'Cyan',
+      'ember': 'Ember',
+      'gold': 'Gold',
+      'aurora': 'Aurora',
+      'spectrum': 'Spectrum',
+      'other': '?',
+    });
+    return '$_temp0';
+  }
 }

@@ -1145,4 +1145,108 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get claimFailed => 'ما زبط الاستلام. جرّب كمان مرة.';
+
+  @override
+  String get shopTitle => 'المتجر';
+
+  @override
+  String get shopTooltip => 'افتح المتجر';
+
+  @override
+  String get shopAvatars => 'أفاتارات';
+
+  @override
+  String get shopFrames => 'إطارات';
+
+  @override
+  String get shopYourLook => 'شكلك الحالي';
+
+  @override
+  String get shopPickHint => 'اضغط على أي قطعة عشان تشوفها عليك';
+
+  @override
+  String get shopEquipped => 'مفعّل';
+
+  @override
+  String get shopEquip => 'فعّله';
+
+  @override
+  String get shopOwned => 'عندك';
+
+  @override
+  String get shopFree => 'مجاني';
+
+  @override
+  String shopPrice(String price) {
+    return '$price كوينز';
+  }
+
+  @override
+  String shopBuyFor(String price) {
+    return 'افتحه بـ $price';
+  }
+
+  @override
+  String get shopBuy => 'افتح';
+
+  @override
+  String shopNeedMore(String missing) {
+    return 'بدك $missing كوينز كمان';
+  }
+
+  @override
+  String shopConfirmTitle(String name) {
+    return 'تفتح $name؟';
+  }
+
+  @override
+  String shopConfirmBody(String price) {
+    return 'رح ينخصم $price كوينز من رصيدك.';
+  }
+
+  @override
+  String shopUnlocked(String name) {
+    return 'فتحت $name!';
+  }
+
+  @override
+  String get shopOffline => 'ما في نت. اتصل عشان تشتري.';
+
+  @override
+  String get shopFailed => 'ما زبط الشراء، جرّب كمان مرة.';
+
+  @override
+  String avatarName(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      'slash': 'برق',
+      'wave': 'موجة',
+      'peak': 'قمة',
+      'orbit': 'مدار',
+      'grid': 'شبكة',
+      'hex': 'سداسي',
+      'nova': 'نوفا',
+      'pulse': 'نبض',
+      'comet': 'مذنّب',
+      'prism': 'ماسة',
+      'atom': 'ذرّة',
+      'crown': 'تاج',
+      'other': '?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String frameName(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      'none': 'بدون إطار',
+      'violet': 'بنفسجي',
+      'cyan': 'سماوي',
+      'ember': 'جمر',
+      'gold': 'ذهبي',
+      'aurora': 'شفق',
+      'spectrum': 'طيف',
+      'other': '?',
+    });
+    return '$_temp0';
+  }
 }

@@ -146,6 +146,7 @@ class _Board extends StatelessWidget {
                     meta: l10n.levelLabel(top[i].level),
                     score: top[i].score,
                     avatar: top[i].avatar,
+                    frame: top[i].frame,
                     isMe: top[i].uid == myUid,
                   ),
                   const SizedBox(height: MrSpace.s2),
@@ -174,6 +175,7 @@ class _Board extends StatelessWidget {
                 meta: l10n.levelLabel(me.level),
                 score: me.score,
                 avatar: me.avatar,
+                frame: me.frame,
                 isMe: true,
               ),
             ),
@@ -250,6 +252,7 @@ class _Pillar extends StatelessWidget {
           if (rank == 1) Icon(Icons.workspace_premium_rounded, color: c.coin),
           MrAvatar(
             avatar: entry.avatar,
+            frame: entry.frame,
             size: rank == 1 ? 68 : 54,
             ring: rank == 1 ? c.coin : (isMe ? c.primary400 : null),
           ),

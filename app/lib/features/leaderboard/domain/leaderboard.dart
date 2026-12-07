@@ -12,11 +12,13 @@ class LeaderboardEntry {
     required this.avatar,
     required this.totalXp,
     required this.score,
+    this.frame = FrameKey.none,
   });
 
   final String uid;
   final String name;
   final AvatarKey avatar;
+  final FrameKey frame;
   final int totalXp;
   final int score;
 

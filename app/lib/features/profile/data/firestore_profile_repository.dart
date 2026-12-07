@@ -4,6 +4,7 @@ import '../../../core/errors/failure.dart';
 import '../../../core/errors/result.dart';
 import '../../../shared/widgets/mr_avatar.dart';
 import '../../rewards/domain/progression.dart';
+import '../../shop/domain/cosmetics.dart';
 import '../domain/player_profile.dart';
 import '../domain/profile_repository.dart';
 
@@ -46,12 +47,30 @@ class FirestoreProfileRepository implements ProfileRepository {
     String uid, {
     String? displayName,
     AvatarKey? avatar,
+    FrameKey? frame,
     String? locale,
   }) => _run(
     () => _doc(uid).update({
       'displayName': ?displayName,
       'avatarKey': ?avatar?.name,
+      'frameKey': ?frame?.name,
       'locale': ?locale,
+    }),
+  );
+
+  /// One transaction: the rules accept it only when [item] is appended to
+  /// `unlocked` and its exact price comes off `coins`.
+  @override
+  Future<Result<void>> unlock(String uid, ShopItem item) => _run(
+    () => _db.runTransaction((tx) async {
+      final snap = await tx.get(_doc(uid));
+      final p = fromMap(uid, snap.data() ?? const {});
+      if (p.unlocked.contains(item.id)) throw const _Rejection('already-owned');
+      if (p.coins < item.price) throw const _Rejection('not-enough-coins');
+      tx.update(_doc(uid), {
+        'coins': p.coins - item.price,
+        'unlocked': [...p.unlocked, item.id],
+      });
     }),
   );
 
@@ -97,6 +116,12 @@ class FirestoreProfileRepository implements ProfileRepository {
         day: asInt(daily['day'], -1),
         streak: asInt(daily['streak']),
       ),
+      frame: FrameKey.values.asNameMap()[m['frameKey']] ?? FrameKey.none,
+      unlocked: [
+        for (final id
+            in m['unlocked'] is List ? m['unlocked'] as List : const [])
+          if (id is String) id,
+      ],
       today: DayProgress(
         day: asInt(today['day'], -1),
         correct: asInt(today['correct']),
@@ -128,6 +153,8 @@ class FirestoreProfileRepository implements ProfileRepository {
     try {
       await action();
       return const Ok(null);
+    } on _Rejection catch (e) {
+      return Err(RejectedFailure(e.code));
     } on FirebaseException catch (e, st) {
       return switch (e.code) {
         'unavailable' || 'deadline-exceeded' => const Err(NetworkFailure()),
@@ -138,4 +165,9 @@ class FirestoreProfileRepository implements ProfileRepository {
       return Err(UnexpectedFailure(e, st));
     }
   }
+}
+
+class _Rejection implements Exception {
+  const _Rejection(this.code);
+  final String code;
 }

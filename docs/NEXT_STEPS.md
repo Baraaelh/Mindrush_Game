@@ -11,6 +11,7 @@ Handoff note so any session can continue where the last one stopped.
 | M3 Accounts, profile, settings (Firebase Auth + Firestore), web support | Merged |
 | M4 Private rooms (free plan, Firestore only) | Merged |
 | M5 XP, coins, missions, leaderboard | Merged |
+| Coin shop (avatars, frames) | PR open (branch `shop/cosmetics`) |
 | M6 Release prep | Not started |
 
 Firebase project: `mindrush-dev`, **Spark (free) plan**. Firestore, Anonymous and Google sign-in are set up, and rules are deployed.
@@ -31,9 +32,15 @@ Known gap: if the host closes the app, the others can play the current match to 
 - Room results are checked against the room doc. Solo results can't be verified without a server, so they rely on the caps. The leaderboard is not fully cheat-proof.
 - Leaderboard: one doc per player with `score` (all-time) and `week` + `weekScore`; the weekly query needs the composite index in `firebase/firestore.indexes.json`.
 
+## Shop design notes
+
+- 6 free avatars, plus 6 avatars and 6 frames bought with coins (300 to 1,500). The catalog is `Cosmetics` in the app; prices are mirrored in `shopPrices()` in the rules, and a test checks that they match.
+- A purchase is one transaction on `users/{uid}`: it appends the item id (`avatar:crown`, `frame:gold`) to `unlocked` and takes its exact price off `coins`. Equipping is a normal profile edit; the rules allow only owned avatars and frames (`avatarKey`, `frameKey`).
+- The leaderboard entry must show the profile's own avatar and frame.
+- Open the shop from the coin pill (Home, Profile, Missions) or by tapping the avatar on Profile.
+
 ## After that
 
-- Coin shop (cosmetics such as avatars and frames) so coins have a use.
 - Host claim when the host leaves a room.
 - **M6:** signed release build, app icon and store assets, privacy policy and terms pages, App Check, a separate production Firebase project, Firebase Hosting for the web build, and invite links that open a room directly.
 
