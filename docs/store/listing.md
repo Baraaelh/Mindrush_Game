@@ -90,7 +90,7 @@ MindRush لعبة أسئلة سريعة بالعربي والإنجليزي. ك�
 
 - **Category:** Game → Trivia
 - **Tags:** Trivia, Quiz, Multiplayer, Casual
-- **Contact email:** the support address (also in `app/lib/core/config/app_links.dart`)
+- **Contact email:** `braalhdad701@gmail.com`
 - **Website:** `https://mindrush-dev.web.app`
 - **Privacy policy URL:** `https://mindrush-dev.web.app/privacy.html`
 
