@@ -7,8 +7,12 @@ import '../features/game/data/repositories/asset_question_repository.dart';
 import '../features/game/data/repositories/local_report_repository.dart';
 import '../features/game/domain/repositories/question_repository.dart';
 import '../features/game/domain/repositories/report_repository.dart';
+import '../features/leaderboard/data/firestore_leaderboard_repository.dart';
+import '../features/leaderboard/domain/leaderboard.dart';
 import '../features/profile/data/firestore_profile_repository.dart';
 import '../features/profile/domain/profile_repository.dart';
+import '../features/rewards/data/firestore_progression_repository.dart';
+import '../features/rewards/domain/progression_repository.dart';
 import '../features/rooms/data/firestore_rooms_repository.dart';
 import '../features/rooms/domain/rooms_repository.dart';
 
@@ -23,6 +27,8 @@ class AppServices {
     required this.reports,
     required this.clock,
     required this.rooms,
+    required this.progression,
+    required this.leaderboard,
     this.appVersion = '',
   });
 
@@ -49,6 +55,14 @@ class AppServices {
         uid: () => auth.currentUser?.uid,
         sync: clock,
       ),
+      progression: FirestoreProgressionRepository(
+        uid: () => auth.currentUser?.uid,
+        clock: clock,
+      ),
+      leaderboard: FirestoreLeaderboardRepository(
+        uid: () => auth.currentUser?.uid,
+        clock: clock,
+      ),
       appVersion: appVersion,
     );
   }
@@ -60,5 +74,7 @@ class AppServices {
   final ReportRepository reports;
   final Clock clock;
   final RoomsRepository rooms;
+  final ProgressionRepository progression;
+  final LeaderboardRepository leaderboard;
   final String appVersion;
 }

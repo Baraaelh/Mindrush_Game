@@ -194,6 +194,7 @@ class FirebaseRoomsRepository implements RoomsRepository {
       memberCount: _int(m['memberCount'], 1),
       round: _int(m['round'], -1),
       roundCount: _int(m['roundCount'], 10),
+      matchNo: _int(m['matchNo'], 0),
       question: q == null
           ? null
           : PublicQuestion(

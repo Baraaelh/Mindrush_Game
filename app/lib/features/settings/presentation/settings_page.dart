@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 
 import '../../../app/routes/app_routes.dart';
@@ -123,6 +124,15 @@ class SettingsPage extends GetView<SettingsController> {
             l10n.versionLabel(controller.version),
             textAlign: TextAlign.center,
             style: t.caption.copyWith(color: c.inkMuted),
+          ),
+        ],
+        if (kDebugMode) ...[
+          const SizedBox(height: MrSpace.s3),
+          MrButton(
+            label: l10n.openGallery,
+            variant: MrButtonVariant.ghost,
+            icon: Icons.widgets_outlined,
+            onPressed: () => Get.toNamed<void>(AppRoutes.gallery),
           ),
         ],
       ],

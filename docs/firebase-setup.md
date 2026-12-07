@@ -106,8 +106,10 @@ firebase use --add mindrush-dev
 ```
 
 ```bash
-firebase deploy --only firestore:rules
+firebase deploy --only firestore
 ```
+
+This deploys the rules (`firebase/firestore.rules`) and the indexes (`firebase/firestore.indexes.json`, needed by the weekly leaderboard). A new index takes a few minutes to build; until then the weekly tab shows an error.
 
 The rules live in `firebase/firestore.rules`. Every change to them should pass the rules tests first (below).
 
@@ -140,10 +142,10 @@ Rooms run on **Firestore alone**, so they work on the free Spark plan with no Cl
 - only the host starts a match or a rematch;
 - answers are accepted only before the deadline, using the server's clock.
 
-The only deploy step is the rules, from the repository root:
+The only deploy step is rules and indexes, from the repository root:
 
 ```bash
-firebase deploy --only firestore:rules
+firebase deploy --only firestore
 ```
 
 Then run the app normally (`flutter run`) on two devices: one creates a room, the other enters the code.

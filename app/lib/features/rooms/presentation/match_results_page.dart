@@ -10,6 +10,7 @@ import '../../../shared/widgets/mr_chip.dart';
 import '../../../shared/widgets/player_row.dart';
 import '../../../shared/widgets/stat_tile.dart';
 import '../../game/domain/entities/match_standing.dart';
+import '../../rewards/presentation/widgets/reward_summary.dart';
 import 'room_gone_view.dart';
 import 'room_session_controller.dart';
 
@@ -83,6 +84,10 @@ class MatchResultsPage extends GetView<RoomSessionController> {
                           total: standings.length,
                           rounds: room.roundCount,
                         ),
+                        if (controller.progression != null) ...[
+                          const SizedBox(height: MrSpace.s3),
+                          RewardSummary(status: controller.reward.value),
+                        ],
                       ],
                       const SizedBox(height: MrSpace.s3),
                       for (final s in rest) ...[

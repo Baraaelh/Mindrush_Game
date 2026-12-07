@@ -1,4 +1,5 @@
 import '../../../shared/widgets/mr_avatar.dart';
+import '../../rewards/domain/progression.dart';
 
 class PlayerStats {
   const PlayerStats({this.gamesPlayed = 0, this.wins = 0, this.bestScore = 0});
@@ -10,30 +11,41 @@ class PlayerStats {
 
 /// The player's profile document (`users/{uid}`, BRD 10.4).
 ///
-/// Level, XP, coins and stats are written by trusted backend code only
-/// (from M5); the client can change [displayName], [avatar] and [locale].
+/// The player edits [displayName], [avatar] and [locale]. XP, coins, stats
+/// and the daily counters change only together with a reward document, as
+/// firestore.rules require (M5).
 class PlayerProfile {
   const PlayerProfile({
     required this.uid,
     required this.displayName,
     required this.avatar,
-    this.level = 1,
-    this.xp = 0,
+    this.totalXp = 0,
     this.coins = 0,
     this.stats = const PlayerStats(),
     this.locale,
+    this.daily = const DailyStreak(),
+    this.today = const DayProgress(),
   });
 
   final String uid;
   final String displayName;
   final AvatarKey avatar;
-  final int level;
 
-  /// XP earned within the current level.
-  final int xp;
+  /// All XP ever earned; the level is derived from it.
+  final int totalXp;
   final int coins;
   final PlayerStats stats;
   final String? locale;
+  final DailyStreak daily;
+
+  /// Mission counters of the day stored; use [DayProgress.forDay] to read.
+  final DayProgress today;
+
+  LevelProgress get progress => Leveling.fromTotal(totalXp);
+  int get level => progress.level;
+
+  /// XP earned within the current level.
+  int get xp => progress.xpIntoLevel;
 
   PlayerProfile copyWith({
     String? displayName,
@@ -43,14 +55,14 @@ class PlayerProfile {
     uid: uid,
     displayName: displayName ?? this.displayName,
     avatar: avatar ?? this.avatar,
-    level: level,
-    xp: xp,
+    totalXp: totalXp,
     coins: coins,
     stats: stats,
     locale: locale ?? this.locale,
+    daily: daily,
+    today: today,
   );
 }
 
-/// XP needed to finish [level]. Product tuning value (BRD 7); the backend
-/// uses the same curve when it grants XP (M5).
-int xpForLevel(int level) => 500 + (level - 1) * 250;
+/// XP needed to finish [level] (BRD 7).
+int xpForLevel(int level) => Leveling.xpForLevel(level);

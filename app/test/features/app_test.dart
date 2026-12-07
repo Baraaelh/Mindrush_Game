@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:mindrush/app/mindrush_app.dart';
+import 'package:mindrush/app/routes/app_routes.dart';
 import 'package:mindrush/core/config/app_settings_controller.dart';
 import 'package:mindrush/core/ui/material.dart';
 import 'package:mindrush/features/gallery/presentation/gallery_page.dart';
@@ -46,9 +49,14 @@ void main() {
     );
     await t.pumpAndSettle();
 
-    await t.tap(find.text('Leaderboard'));
+    // Debug builds link the gallery at the bottom of Settings.
+    unawaited(Get.toNamed<void>(AppRoutes.settings));
     await t.pumpAndSettle();
-    await t.tap(find.text('Component gallery'));
+    final link = find.text('Component gallery');
+    await t.scrollUntilVisible(link, 200);
+    await t.ensureVisible(link);
+    await t.pumpAndSettle();
+    await t.tap(link);
     await t.pumpAndSettle();
 
     expect(find.byType(GalleryPage), findsOneWidget);

@@ -280,7 +280,7 @@
   "homeButton": "Home",
   "playAgain": "Play again",
   "changeCategory": "Change category",
-  "practiceNote": "XP and coins arrive in a later update.",
+  "practiceNote": "Practice results stay on this device.",
   "questionShort": "Q{number}",
   "@questionShort": {
     "placeholders": {
@@ -569,5 +569,123 @@
   "backToHome": "Back to Home",
   "chooseNameTitle": "What should we call you?",
   "chooseNameBody": "Your name shows in rooms and on leaderboards. You can change it later in Profile.",
-  "later": "Later"
+  "later": "Later",
+  "missionsTitle": "Missions & rewards",
+  "dailyRewardTitle": "Daily reward",
+  "dailyRewardReady": "Day {day} of 7 · +{coins} coins today",
+  "@dailyRewardReady": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyRewardClaimed": "Day {day} of 7 · back tomorrow for day {next}",
+  "@dailyRewardClaimed": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "next": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyRewardShort": "Day {day} · +{coins} coins",
+  "@dailyRewardShort": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
+  "dayNumber": "Day {day}",
+  "@dayNumber": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "claim": "Claim",
+  "claimed": "Claimed",
+  "dailyMissions": "Daily missions",
+  "resetsIn": "Resets in {time}",
+  "@resetsIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "durationHoursMinutes": "{h}h {m}m",
+  "@durationHoursMinutes": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "durationDaysHours": "{d}d {h}h",
+  "@durationDaysHours": {
+    "placeholders": {
+      "d": {
+        "type": "int"
+      },
+      "h": {
+        "type": "int"
+      }
+    }
+  },
+  "missionCorrect15": "Answer 15 questions correctly",
+  "missionPlay3": "Play 3 games",
+  "missionStreak5": "Get 5 correct in a row",
+  "missionRoomWin1": "Win a private room match",
+  "xpGain": "+{xp} XP",
+  "@xpGain": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "todayTitle": "Today",
+  "allMissions": "All missions",
+  "weeklyLeaderboard": "Weekly leaderboard",
+  "seeAll": "See all",
+  "missionComplete": "Mission complete",
+  "xpLabel": "XP",
+  "coinsLabel": "Coins",
+  "collect": "Collect",
+  "periodWeekly": "Weekly",
+  "periodAllTime": "All-time",
+  "allTimeSubtitle": "Best totals since launch",
+  "leaderboardEmptyWeekTitle": "No scores yet this week",
+  "leaderboardEmptyWeekBody": "The board just reset. Play a match to claim the top spot.",
+  "leaderboardEmptyTitle": "No scores yet",
+  "leaderboardEmptyBody": "Play a match to get on the board.",
+  "loadFailed": "Couldn't load. Check your connection.",
+  "rewardsTitle": "Rewards",
+  "rewardSaving": "Saving your rewards…",
+  "rewardOffline": "No connection, so this game's rewards weren't saved.",
+  "rewardFailed": "Rewards couldn't be saved this time.",
+  "dailyXpCapReached": "You reached today's XP limit from games. Coins still count.",
+  "levelUp": "Level up! You reached level {level}",
+  "@levelUp": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "claimFailed": "Couldn't claim. Try again."
 }
