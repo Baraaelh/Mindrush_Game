@@ -20,64 +20,70 @@ class SplashPage extends GetView<SessionController> {
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsetsDirectional.all(MrSpace.s6),
-          child: Column(
-            children: [
-              const Spacer(flex: 3),
-              const BrandMark(size: 56),
-              const SizedBox(height: MrSpace.s5),
-              Text(l10n.appTitle, style: t.displayLg.copyWith(color: c.ink)),
-              const SizedBox(height: MrSpace.s2),
-              Text(
-                l10n.splashTagline,
-                style: t.body.copyWith(color: c.inkMuted),
-              ),
-              const Spacer(flex: 2),
-              Obx(() {
-                if (controller.status.value == SessionStatus.failed) {
+          // Full width, so the column is centered and not pinned to the
+          // start edge (the Scaffold body gives loose constraints).
+          child: SizedBox(
+            width: double.infinity,
+            child: Column(
+              children: [
+                const Spacer(flex: 3),
+                const BrandMark(size: 56),
+                const SizedBox(height: MrSpace.s5),
+                Text(l10n.appTitle, style: t.displayLg.copyWith(color: c.ink)),
+                const SizedBox(height: MrSpace.s2),
+                Text(
+                  l10n.splashTagline,
+                  textAlign: TextAlign.center,
+                  style: t.body.copyWith(color: c.inkMuted),
+                ),
+                const Spacer(flex: 2),
+                Obx(() {
+                  if (controller.status.value == SessionStatus.failed) {
+                    return Column(
+                      children: [
+                        Text(
+                          l10n.splashErrorTitle,
+                          style: t.titleMd.copyWith(color: c.ink),
+                        ),
+                        const SizedBox(height: MrSpace.s1),
+                        Text(
+                          l10n.connectionErrorBody,
+                          textAlign: TextAlign.center,
+                          style: t.caption.copyWith(color: c.inkMuted),
+                        ),
+                        const SizedBox(height: MrSpace.s4),
+                        MrButton(
+                          label: l10n.tryAgain,
+                          icon: Icons.refresh_rounded,
+                          onPressed: controller.retry,
+                        ),
+                      ],
+                    );
+                  }
                   return Column(
                     children: [
-                      Text(
-                        l10n.splashErrorTitle,
-                        style: t.titleMd.copyWith(color: c.ink),
+                      SizedBox(
+                        width: 240,
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(MrRadius.pill),
+                          child: LinearProgressIndicator(
+                            minHeight: 4,
+                            color: c.secondary400,
+                            backgroundColor: c.surface300,
+                          ),
+                        ),
                       ),
-                      const SizedBox(height: MrSpace.s1),
+                      const SizedBox(height: MrSpace.s3),
                       Text(
-                        l10n.connectionErrorBody,
-                        textAlign: TextAlign.center,
+                        l10n.splashLoading,
                         style: t.caption.copyWith(color: c.inkMuted),
-                      ),
-                      const SizedBox(height: MrSpace.s4),
-                      MrButton(
-                        label: l10n.tryAgain,
-                        icon: Icons.refresh_rounded,
-                        onPressed: controller.retry,
                       ),
                     ],
                   );
-                }
-                return Column(
-                  children: [
-                    SizedBox(
-                      width: 240,
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(MrRadius.pill),
-                        child: LinearProgressIndicator(
-                          minHeight: 4,
-                          color: c.secondary400,
-                          backgroundColor: c.surface300,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: MrSpace.s3),
-                    Text(
-                      l10n.splashLoading,
-                      style: t.caption.copyWith(color: c.inkMuted),
-                    ),
-                  ],
-                );
-              }),
-              const SizedBox(height: MrSpace.s6),
-            ],
+                }),
+                const SizedBox(height: MrSpace.s6),
+              ],
+            ),
           ),
         ),
       ),
