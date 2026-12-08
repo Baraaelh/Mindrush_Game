@@ -21,7 +21,7 @@ val keystoreProperties = Properties().apply {
 }
 
 android {
-    namespace = "com.mindrush.mindrush"
+    namespace = "com.baraaalhaddad.mindrush"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -32,7 +32,7 @@ android {
 
     defaultConfig {
         // Permanent on Google Play: never change after the first upload.
-        applicationId = "com.mindrush.mindrush"
+        applicationId = "com.baraaalhaddad.mindrush"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

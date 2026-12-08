@@ -6,6 +6,10 @@ Steps in order. Commands run on your Windows PC: `fvm flutter ...` inside `app/`
 
 The support address is `braalhdad701@gmail.com`, set in `app/lib/core/config/app_links.dart` and `app/web/*.html`. To change it later, edit those files and redeploy hosting.
 
+## Package name
+
+The Android package name is **`com.baraaalhaddad.mindrush`** (`com.mindrush.mindrush` was already taken on Google Play). It is fixed forever once the app exists in Play Console. The Firebase Android app must use the same name: register it in Firebase (Project settings → Add app → Android), add the upload key SHA-1/SHA-256, download its `google-services.json` into `app/android/app/`, and run `flutterfire configure` so `lib/firebase_options.dart` gets the new Android app id. The iOS bundle id is unchanged.
+
 ## 2. Publish the privacy pages (free, Firebase Hosting)
 
 ```
@@ -51,7 +55,7 @@ Google Sign-In only works when Firebase knows the app's SHA-1 fingerprints.
    ```
    keytool -list -v -keystore app/android/upload-keystore.jks -alias upload
    ```
-2. Firebase Console → Project settings → Your apps → Android app `com.mindrush.mindrush` → **Add fingerprint**, paste SHA-1 (and SHA-256).
+2. Firebase Console → Project settings → Your apps → Android app `com.baraaalhaddad.mindrush` → **Add fingerprint**, paste SHA-1 (and SHA-256).
 3. After the first upload to Play (step 7), also add the **App signing key** SHA-1 from Play Console → Test and release → Setup → App signing. The app installed from Play is signed with this key, not the upload key.
 4. Download the new `google-services.json` and replace `app/android/app/google-services.json`.
 
