@@ -1,5 +1,7 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../core/audio/audio_backend.dart';
+import '../core/audio/audioplayers_backend.dart';
 import '../core/clock/clock.dart';
 import '../features/auth/data/firebase_auth_repository.dart';
 import '../features/auth/domain/auth_repository.dart';
@@ -30,6 +32,7 @@ class AppServices {
     required this.progression,
     required this.leaderboard,
     this.appVersion = '',
+    this.audio,
   });
 
   /// Requires Firebase.initializeApp to have completed.
@@ -64,6 +67,7 @@ class AppServices {
         clock: clock,
       ),
       appVersion: appVersion,
+      audio: AudioPlayersBackend(),
     );
   }
 
@@ -77,4 +81,7 @@ class AppServices {
   final ProgressionRepository progression;
   final LeaderboardRepository leaderboard;
   final String appVersion;
+
+  /// Plays sound and music; silent when null (tests).
+  final AudioBackend? audio;
 }

@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 
+import '../core/audio/audio_controller.dart';
 import '../core/config/app_settings_controller.dart';
 import '../core/l10n/delegates.dart';
 import '../core/l10n/generated/app_localizations.dart';
@@ -38,6 +39,11 @@ class MindRushApp extends StatelessWidget {
         ),
         initialRoute: AppRoutes.splash,
         getPages: AppPages.pages,
+        routingCallback: (routing) {
+          if (Get.isRegistered<AudioController>()) {
+            Get.find<AudioController>().onRoute(routing?.current);
+          }
+        },
         locale: settings.locale.value,
         supportedLocales: AppLocalizations.supportedLocales,
         localizationsDelegates: appLocalizationsDelegates,

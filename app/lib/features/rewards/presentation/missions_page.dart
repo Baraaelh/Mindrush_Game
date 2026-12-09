@@ -1,6 +1,8 @@
 import 'package:get/get.dart';
 
 import '../../../app/routes/app_routes.dart';
+import '../../../core/audio/audio_controller.dart';
+import '../../../core/audio/sounds.dart';
 import '../../../core/errors/result.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_theme.dart';
@@ -141,6 +143,7 @@ Future<void> _reveal(
 }) async {
   switch (r) {
     case Ok(:final value):
+      Sounds.play(value.leveledUp ? Sfx.levelUp : Sfx.coin);
       await showRewardReveal(
         context,
         title: title,

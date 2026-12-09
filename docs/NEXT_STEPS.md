@@ -13,6 +13,7 @@ Handoff note so any session can continue where the last one stopped.
 | M5 XP, coins, missions, leaderboard | Merged |
 | Coin shop (avatars, frames) | Merged |
 | Host handover when the host disappears | Merged |
+| Music and sound effects | In review: `feat/audio` |
 | M6 Release prep (Play) | In progress: `m6/play-release` |
 
 Firebase project: `mindrush-dev`, **Spark (free) plan**. Firestore, Anonymous and Google sign-in are set up, and rules are deployed.
@@ -45,6 +46,13 @@ Host handover (fixed): every member sends a presence heartbeat (`lastSeen`) ever
 Done on `m6/play-release`: release signing from `android/key.properties`, INTERNET permission, app name, launcher icons and splash, store icon/feature graphic/screenshots (`app/tool/store_assets_test.dart`), hosted privacy/terms/delete-account pages (`app/web/*.html`, `firebase.json` hosting), in-app links (`AppLinks`), store texts and Data safety answers (`docs/store/listing.md`). The owner's steps are in `docs/play-release.md`.
 
 Support email: `braalhdad701@gmail.com`. Still open: Play account, upload key, SHA-1s in Firebase, closed test.
+
+## Audio notes
+
+- All music and effects are original, synthesized by `app/tool/audio/generate_audio.py` (numpy only). Edit and rerun it to change a sound; output goes to `app/assets/audio/` (WAV, so music loops are gapless on every platform).
+- `AudioController` (in `lib/core/audio/`) decides what plays: effects only when *Sound effects* is on, the menu loop or the game loop (`/game`, `/room/game`) when *Music* is on (on by default), nothing while the app is in the background. It retries music after the first tap on the web (autoplay rule).
+- Effects: tap (buttons, room answers), correct / wrong / timeout (from `AnswerResolved`), 3-2-1 + go, ticks in the last 5 s, finish fanfare on results screens, coin and level up on claims, purchase in the shop.
+- `AudioPlayersBackend` plays through the `audioplayers` package; tests use `SilentAudioBackend`.
 
 ## After that
 

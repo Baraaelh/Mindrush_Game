@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:get/get.dart';
 
 import '../../../app/routes/app_routes.dart';
+import '../../../core/audio/audio_controller.dart';
+import '../../../core/audio/sounds.dart';
 import '../../../core/clock/clock.dart';
 import '../../../core/errors/result.dart';
 import '../domain/engine/game_engine.dart';
@@ -19,6 +21,7 @@ class GameController extends GetxController {
     this.navigateOnFinish = true,
     this.multiplayer = false,
     this.onQuit,
+    this._audio,
   });
 
   /// Room match: quitting leaves the room; results come from the room.
@@ -30,6 +33,7 @@ class GameController extends GetxController {
   final GameEngine _engine;
   final ReportRepository _reports;
   final Clock _clock;
+  final AudioController? _audio;
 
   /// Tests can disable navigation to the results route.
   final bool navigateOnFinish;
@@ -50,10 +54,10 @@ class GameController extends GetxController {
   void onInit() {
     super.onInit();
     _sub = _engine.states.listen(_onState);
-    _frame = Timer.periodic(
-      const Duration(milliseconds: 100),
-      (_) => now.value = _clock.now(),
-    );
+    _frame = Timer.periodic(const Duration(milliseconds: 100), (_) {
+      now.value = _clock.now();
+      _cue();
+    });
     now.value = _clock.now();
     unawaited(start());
   }
@@ -67,13 +71,54 @@ class GameController extends GetxController {
 
   void _onState(MatchState s) {
     now.value = _clock.now();
+    final before = state.value;
     state.value = s;
+    if (before is MatchCountdown && s is QuestionActive) _audio?.play(Sfx.go);
+    _cue();
     if (s is MatchFinished && navigateOnFinish) {
       unawaited(Get.offNamed<void>(AppRoutes.results, arguments: s.result));
     }
   }
 
-  void select(int index) => _engine.submitAnswer(index);
+  void select(int index) {
+    // Room answers resolve later, at the reveal; confirm the tap now.
+    if (multiplayer) _audio?.play(Sfx.tap);
+    _engine.submitAnswer(index);
+  }
+
+  /// Which countdown the last cue belonged to, and its second.
+  Object? _cueKey;
+  int? _cueSecond;
+
+  /// Beeps 3-2-1 before the match and ticks in a question's last seconds.
+  void _cue() {
+    final audio = _audio;
+    if (audio == null) return;
+    final (key, until, from, sfx) = switch (state.value) {
+      MatchCountdown(:final endsAt) => ('countdown', endsAt, 3, Sfx.countdown),
+      QuestionActive(:final index, :final deadline, selectedIndex: null) => (
+        index,
+        deadline,
+        tickFrom,
+        Sfx.tick,
+      ),
+      _ => (null, null, 0, null),
+    };
+    if (key != _cueKey) {
+      _cueKey = key;
+      _cueSecond = null;
+    }
+    if (until == null || sfx == null) return;
+    final ms = remaining(until).inMilliseconds;
+    final second = (ms / 1000).ceil();
+    if (second > 0 && second <= from && second != _cueSecond) {
+      _cueSecond = second;
+      audio.play(sfx);
+    }
+  }
+
+  /// Ticks start this many seconds before a question's deadline.
+  static const tickFrom = 5;
 
   Future<void> quit() async {
     final custom = onQuit;

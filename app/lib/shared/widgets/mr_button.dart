@@ -1,3 +1,5 @@
+import '../../core/audio/audio_controller.dart';
+import '../../core/audio/sounds.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/ui/material.dart';
 
@@ -127,7 +129,12 @@ class MrButton extends StatelessWidget {
               shape: shape,
               clipBehavior: Clip.antiAlias,
               child: InkWell(
-                onTap: onPressed,
+                onTap: onPressed == null
+                    ? null
+                    : () {
+                        Sounds.play(Sfx.tap);
+                        onPressed!();
+                      },
                 highlightColor: pressed,
                 splashColor: fg.withValues(alpha: 0.08),
                 child: SizedBox(

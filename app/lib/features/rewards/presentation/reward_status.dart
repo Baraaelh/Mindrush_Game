@@ -1,3 +1,5 @@
+import '../../../core/audio/audio_controller.dart';
+import '../../../core/audio/sounds.dart';
 import '../../../core/errors/failure.dart';
 import '../../../core/errors/result.dart';
 import '../domain/progression.dart';
@@ -36,6 +38,7 @@ Future<RewardStatus> claimMatchReward(
   MatchOutcome outcome,
 ) async {
   final r = await repo.claimMatch(outcome);
+  if (r case Ok(:final value) when value.leveledUp) Sounds.play(Sfx.levelUp);
   return switch (r) {
     Ok(:final value) => RewardGranted(value, capped: value.xp < outcome.xp),
     Err(failure: NetworkFailure()) => const RewardOffline(),
