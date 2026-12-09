@@ -26,7 +26,7 @@ class AppSettingsController extends GetxController {
            (initialThemeMode ?? _themeFrom(store?.themeMode) ?? ThemeMode.dark)
                .obs,
        soundEnabled = (store?.sound ?? true).obs,
-       musicEnabled = (store?.music ?? false).obs,
+       musicEnabled = (store?.music ?? true).obs,
        hapticsEnabled = (store?.haptics ?? true).obs;
 
   static const supportedLanguageCodes = ['en', 'ar'];

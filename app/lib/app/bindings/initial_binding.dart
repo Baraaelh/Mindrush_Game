@@ -1,5 +1,7 @@
 import 'package:get/get.dart';
 
+import '../../core/audio/audio_backend.dart';
+import '../../core/audio/audio_controller.dart';
 import '../../core/clock/clock.dart';
 import '../../core/config/app_settings_controller.dart';
 import '../../core/events/domain_event.dart';
@@ -33,11 +35,17 @@ class InitialBinding extends Bindings {
   @override
   void dependencies() {
     final events = EventBus();
+    final audio = AudioController(
+      services.audio ?? SilentAudioBackend(),
+      sound: settings.soundEnabled,
+      music: settings.musicEnabled,
+    );
     Get
       ..put<AppSettingsController>(settings, permanent: true)
       ..put<AppServices>(services, permanent: true)
       ..put<Clock>(services.clock, permanent: true)
       ..put<EventBus>(events, permanent: true)
+      ..put<AudioController>(audio, permanent: true)
       ..put<AuthRepository>(services.auth, permanent: true)
       ..put<ProfileRepository>(services.profiles, permanent: true)
       ..put<QuestionRepository>(services.questions, permanent: true)
@@ -50,6 +58,7 @@ class InitialBinding extends Bindings {
         GameFeedbackService(
           events,
           hapticsEnabled: () => settings.hapticsEnabled.value,
+          audio: audio,
         ),
         permanent: true,
       )

@@ -1,5 +1,7 @@
 import 'package:get/get.dart';
 
+import '../../core/audio/audio_controller.dart';
+
 import '../../core/clock/clock.dart';
 import '../../core/config/app_settings_controller.dart';
 import '../../core/events/domain_event.dart';
@@ -54,6 +56,7 @@ class RoomGameBinding extends Bindings {
         ),
         reports: Get.find<ReportRepository>(),
         clock: Get.find<Clock>(),
+        audio: Get.find<AudioController>(),
         navigateOnFinish: false,
         multiplayer: true,
         onQuit: room.leave,

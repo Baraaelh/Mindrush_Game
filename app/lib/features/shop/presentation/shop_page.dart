@@ -1,5 +1,7 @@
 import 'package:get/get.dart';
 
+import '../../../core/audio/audio_controller.dart';
+import '../../../core/audio/sounds.dart';
 import '../../../core/errors/failure.dart';
 import '../../../core/errors/result.dart';
 import '../../../core/l10n/l10n.dart';
@@ -250,6 +252,7 @@ class _Preview extends GetView<ShopController> {
     if (!context.mounted) return;
     switch (r) {
       case Ok():
+        Sounds.play(Sfx.purchase);
         showMrToast(
           context,
           l10n.shopUnlocked(name),
