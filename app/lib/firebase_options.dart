@@ -59,7 +59,7 @@ class DefaultFirebaseOptions {
     messagingSenderId: '312576504347',
     projectId: 'mindrush-dev',
     storageBucket: 'mindrush-dev.firebasestorage.app',
-    androidClientId: '312576504347-ob2vodvlip9u1d3jr7bseeljdjbd7jms.apps.googleusercontent.com',
+    androidClientId: '312576504347-h7epgtlqnlo7gfmgg4ibkejkfr1srtnc.apps.googleusercontent.com',
     iosClientId: '312576504347-5gfiro1uqc5lrih05tb3h8jipe99g65k.apps.googleusercontent.com',
     iosBundleId: 'com.mindrush.mindrush',
   );
