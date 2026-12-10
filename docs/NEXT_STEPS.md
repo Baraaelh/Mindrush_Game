@@ -45,7 +45,7 @@ Host handover (fixed): every member sends a presence heartbeat (`lastSeen`) ever
 
 Done on `m6/play-release`: release signing from `android/key.properties`, INTERNET permission, app name, launcher icons and splash, store icon/feature graphic/screenshots (`app/tool/store_assets_test.dart`), hosted privacy/terms/delete-account pages (`app/web/*.html`, `firebase.json` hosting), in-app links (`AppLinks`), store texts and Data safety answers (`docs/store/listing.md`). The owner's steps are in `docs/play-release.md`.
 
-Support email: `braalhdad701@gmail.com`. Still open: Play account, upload key, SHA-1s in Firebase, closed test.
+Support email: `braalhdad701@gmail.com`. Android package: `com.baraaalhaddad.mindrush` (app created in Play Console). Still open: Play account, upload key, SHA-1s in Firebase, closed test.
 
 ## Audio notes
 

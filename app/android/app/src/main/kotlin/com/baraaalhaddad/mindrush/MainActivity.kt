@@ -1,4 +1,4 @@
-package com.mindrush.mindrush
+package com.baraaalhaddad.mindrush
 
 import io.flutter.embedding.android.FlutterActivity
 

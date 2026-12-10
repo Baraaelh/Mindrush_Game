@@ -7,12 +7,56 @@
   "client": [
     {
       "client_info": {
+        "mobilesdk_app_id": "1:312576504347:android:79bfb6d52d7e4244967ebe",
+        "android_client_info": {
+          "package_name": "com.baraaalhaddad.mindrush"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "312576504347-6cfi8qak7uth7fvg2p3t7nfli5q8gqcc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB1PmqlaS61HaFQENz7cEHkFQ6uSRirfkw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "312576504347-6cfi8qak7uth7fvg2p3t7nfli5q8gqcc.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "312576504347-5gfiro1uqc5lrih05tb3h8jipe99g65k.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mindrush.mindrush"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:312576504347:android:676628d6aa2ddfcb967ebe",
         "android_client_info": {
           "package_name": "com.mindrush.mindrush"
         }
       },
       "oauth_client": [
+        {
+          "client_id": "312576504347-h7epgtlqnlo7gfmgg4ibkejkfr1srtnc.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mindrush.mindrush",
+            "certificate_hash": "d3d44f22d364f8dcceb3d97a678d43cc2cdddb55"
+          }
+        },
         {
           "client_id": "312576504347-ob2vodvlip9u1d3jr7bseeljdjbd7jms.apps.googleusercontent.com",
           "client_type": 1,
