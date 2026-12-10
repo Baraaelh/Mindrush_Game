@@ -48,7 +48,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyB1PmqlaS61HaFQENz7cEHkFQ6uSRirfkw',
-    appId: '1:312576504347:android:676628d6aa2ddfcb967ebe',
+    appId: '1:312576504347:android:79bfb6d52d7e4244967ebe',
     messagingSenderId: '312576504347',
     projectId: 'mindrush-dev',
     storageBucket: 'mindrush-dev.firebasestorage.app',
